@@ -1,0 +1,162 @@
+# DAY 7 – TYPESCRIPT ADVANCED TYPES
+
+# 1. Intersection Types (&)
+
+Intersection types combine multiple types into one.
+
+Example:
+
+type Person = {
+    name: string;
+};
+
+type Employee = {
+    salary: number;
+};
+
+type Staff = Person & Employee;
+
+let emp: Staff = {
+    name: "Rahul",
+    salary: 30000
+};
+
+console.log(emp);
+
+# 2. Type Narrowing
+
+Type narrowing means checking the type of a variable before performing an operation.
+
+Example:
+
+function display(value: string | number) {
+
+    if (typeof value === "string") {
+        console.log(value.toUpperCase());
+    }
+    else {
+        console.log(value.toFixed(2));
+    }
+
+}
+
+display("hello");
+display(100);
+
+# 3. Type Guards
+
+Type guards help us identify the actual type of a variable.
+
+Example:
+
+function check(value: string | number) {
+
+    if (typeof value === "number") {
+        console.log("Number:", value);
+    }
+    else {
+        console.log("String:", value);
+    }
+
+}
+
+check(100);
+check("Hello");
+
+# 4. keyof Operator
+
+The keyof operator extracts the property names of an object type as a union of string literal types.
+
+Example:
+
+type Student = {
+    name: string;
+    age: number;
+    marks: number;
+};
+
+type StudentKeys = keyof Student;
+
+// StudentKeys = "name" | "age" | "marks"
+
+let key: StudentKeys = "name";
+
+# 5. typeof Operator
+
+The typeof operator can be used to obtain the type of an existing variable.
+
+Example:
+
+let username = "Bhavana";
+
+type UserName = typeof username;
+
+let anotherName: UserName = "Rahul";
+
+# 6. Indexed Access Types
+
+We can access the type of a particular property using its key.
+
+Example:
+
+type Student = {
+    name: string;
+    age: number;
+};
+
+type StudentName = Student["name"];
+
+let name1: StudentName = "Rahul";
+
+# 7. Optional Chaining (?.)
+
+Optional chaining safely accesses properties that might be null or undefined.
+
+Example:
+
+let student = {
+    name: "Rahul",
+    address: {
+        city: "Bangalore"
+    }
+};
+
+console.log(student.address?.city);
+
+# 8. Nullish Coalescing (??)
+
+It provides a default value when the left side is null or undefined.
+
+Example:
+
+let username: string | null = null;
+
+let result = username ?? "Guest";
+
+console.log(result);
+
+// Output: Guest
+
+# 9. Non-null Assertion Operator (!)
+
+It tells TypeScript that a value is not null or undefined.
+
+Example:
+
+let username: string | null = "Bhavana";
+
+console.log(username!.toUpperCase());
+
+Note: Use it only when you are sure the value is not null or undefined.
+
+# 10. Never Type
+
+The never type represents a value that never occurs.
+
+Example:
+
+function errorMessage(message: string): never {
+    throw new Error(message);
+}
+
+errorMessage("Something went wrong");
