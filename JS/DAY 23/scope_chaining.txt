@@ -1,0 +1,92 @@
+JAVASCRIPT - DAY 23: SCOPE CHAINING
+
+WHAT IS SCOPE CHAINING?
+
+When JavaScript needs a variable, it looks in the current scope first.If it doesn't find it, it moves outward to the parent scope, then the parent's parent, and so on until it reaches the global scope.
+
+That linked path of scopes is the SCOPE CHAIN.
+If the variable isn't found even in global scope, you get a ReferenceError.
+
+
+EXAMPLE
+-------
+const a = "global";
+
+function outer() {
+  const b = "outer";
+
+  function inner() {
+    const c = "inner";
+    console.log(a, b, c); // global outer inner
+  }
+
+  inner();
+}
+
+outer();
+
+When inner runs:
+- c is found in its own scope.
+- b isn't there, so JS checks outer's scope and finds it.
+- a isn't in either, so JS checks the global scope and finds it.
+
+Chain: inner -> outer -> global
+
+
+KEY RULES
+---------
+
+1. Lookup goes outward only.
+   An inner function can read outer variables, but an outer function can't read an inner function's variables.
+
+   function outer() {
+     function inner() {
+       const secret = 42;
+     }
+     console.log(secret); // ReferenceError
+   }
+
+2. The chain is decided by where code is WRITTEN, not where it is CALLED. This is called lexical scoping.
+
+   const name = "global";
+
+   function show() {
+     console.log(name);
+   }
+
+   function test() {
+     const name = "local";
+     show(); // prints "global", not "local"
+   }
+
+   test();
+
+   show was written in global scope, so its chain is show -> global. It never looks inside test.
+
+
+HOW IT CONNECTS TO CLOSURES
+---------------------------
+Each function keeps a hidden reference to the scope where it was created (often called [Environment]). That reference forms the chain, and it is also why closures work: a function remembers its outer variables even
+after the outer function has finished.
+
+function counter() {
+  let count = 0;
+  return function () {
+    count++;
+    return count;
+  };
+}
+
+const next = counter();
+console.log(next()); // 1
+console.log(next()); // 2
+
+count stays alive because the returned function's scope chain still points to it.
+
+
+QUICK RECAP
+-----------
+- Scope chain = current scope -> parent -> ... -> global.
+- Lookup moves outward, never inward.
+- Determined by code position (lexical), not call position.
+- Closures are built on top of scope chaining.
