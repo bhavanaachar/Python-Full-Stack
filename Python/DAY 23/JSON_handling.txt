@@ -1,0 +1,143 @@
+PYTHON - DAY 23: JSON HANDLING
+
+JSON = JavaScript Object Notation
+A lightweight, text-based format for storing and exchanging data.
+
+Python has a built-in module for it:
+  import json
+
+1. JSON vs PYTHON DATA TYPES
+
+  JSON            Python
+  --------------  ----------
+  object {}       dict
+  array []        list
+  string "..."    str
+  number (int)    int
+  number (float)  float
+  true / false    True / False
+  null            None
+
+Note: JSON keys must be strings and use DOUBLE quotes.Python tuples become JSON arrays.
+
+2. THE FOUR MAIN FUNCTIONS
+
+  json.loads(string)        JSON string  -> Python object
+  json.dumps(object)        Python object -> JSON string
+  json.load(file)           JSON file    -> Python object
+  json.dump(object, file)   Python object -> JSON file
+
+Memory trick: the "s" means STRING.
+  loads/dumps = work with strings
+  load/dump   = work with files
+
+3. JSON STRING -> PYTHON OBJECT (json.loads)
+
+import json
+
+data = '{"name": "Asha", "age": 21, "skills": ["Python", "CSS"]}'
+
+person = json.loads(data)
+
+print(person["name"])        # Asha
+print(person["skills"][0])   # Python
+print(type(person))          # <class 'dict'>
+
+4. PYTHON OBJECT -> JSON STRING (json.dumps)
+
+import json
+
+person = {
+    "name": "Asha",
+    "age": 21,
+    "is_student": True,
+    "address": None
+}
+
+result = json.dumps(person)
+print(result)
+# {"name": "Asha", "age": 21, "is_student": true, "address": null}
+
+print(type(result))   # <class 'str'>
+
+5. READING A JSON FILE (json.load)
+
+Suppose data.json contains:
+
+  {
+      "name": "Asha",
+      "marks": [85, 90, 78]
+  }
+
+Code:
+
+import json
+
+with open("data.json", "r") as f:
+    data = json.load(f)
+
+print(data["name"])
+print(sum(data["marks"]) / len(data["marks"]))
+
+7. WRITING A JSON FILE (json.dump)
+
+import json
+
+student = {
+    "name": "Ravi",
+    "marks": [70, 88, 92],
+    "passed": True
+}
+
+with open("student.json", "w") as f:
+    json.dump(student, f, indent=4)
+
+Always use "with open(...)" so the file closes automatically.
+
+8. WORKING WITH NESTED JSON
+
+import json
+
+raw = """
+{
+    "company": "TechCorp",
+    "employees": [
+        {"name": "Asha", "role": "Dev"},
+        {"name": "Ravi", "role": "Designer"}
+    ]
+}
+"""
+
+data = json.loads(raw)
+
+for emp in data["employees"]:
+    print(emp["name"], "-", emp["role"])
+
+# Safe access (no KeyError if missing)
+print(data.get("location", "Unknown"))
+
+9. MODIFYING JSON DATA
+
+with open("student.json", "r") as f:
+    data = json.load(f)
+
+data["marks"].append(95)       # add to list
+data["city"] = "Bengaluru"     # add new key
+del data["passed"]             # remove a key
+
+with open("student.json", "w") as f:
+    json.dump(data, f, indent=4)
+
+Pattern: READ -> MODIFY -> WRITE BACK.
+
+10. QUICK CHEAT SHEET
+  json.loads(s)              string -> Python
+  json.dumps(obj)            Python -> string
+  json.load(f)               file -> Python
+  json.dump(obj, f)          Python -> file
+  indent=4                   pretty print
+  sort_keys=True             sort keys
+  ensure_ascii=False         keep Unicode characters
+  default=func               handle custom types
+  json.JSONDecodeError       invalid JSON error
+
