@@ -1,0 +1,106 @@
+CSS - DAY 23: CSS UNITS
+
+CSS units tell the browser HOW BIG a value is. They fall into two families:
+
+  1. ABSOLUTE units  -> fixed size, never change
+  2. RELATIVE units  -> size depends on something else (parent, root, screen, font)
+
+1. ABSOLUTE UNITS
+
+  px   Pixel. The most used absolute unit. 1px = 1/96 of an inch.
+  cm   Centimeter
+  mm   Millimeter
+  in   Inch (1in = 96px = 2.54cm)
+  pt   Point (1pt = 1/72 inch)
+  pc   Pica (1pc = 12pt)
+
+Example:
+  p { font-size: 16px; }
+  .box { width: 300px; height: 5cm; }
+
+Note: Except for px, the others (cm, mm, in, pt, pc) are mostly used for PRINT stylesheets, rarely for screens.
+
+2. RELATIVE UNITS
+
+A FONT-RELATIVE UNITS
+
+  em    Relative to the font-size of the PARENT element
+        1em = current font size.
+
+  rem   Relative to the font-size of the ROOT element.
+        Default root size is 16px, so 1rem = 16px.
+
+  ex    Relative to the height of the lowercase "x" of the font.
+  ch    Relative to the width of the "0" (zero) character.
+        Great for setting readable text widths (e.g. max-width: 60ch).
+  lh    Relative to the line-height of the element.
+
+em vs rem:
+  - em  compounds (nested elements multiply: 1.2em inside 1.2em...)
+  - rem is predictable (always based on the root)
+  -> Prefer rem for font sizes and spacing.
+
+
+B VIEWPORT-RELATIVE UNITS
+
+The viewport = visible area of the browser window.
+  vw    1% of viewport WIDTH
+  vh    1% of viewport HEIGHT
+  vmin  1% of the SMALLER of viewport width/height
+  vmax  1% of the LARGER of viewport width/height
+
+C PERCENTAGE (%)
+
+  %     Relative to the PARENT element's corresponding value
+        (width -> parent width, height -> parent height, etc.).
+
+D CONTAINER QUERY UNITS
+
+  cqw, cqh, cqi, cqb, cqmin, cqmax
+  Relative to the size of a CONTAINER (an element with container-type set), not the viewport.
+
+3. OTHER USEFUL UNITS
+
+  fr    Fraction unit, used ONLY in CSS Grid.
+        grid-template-columns: 1fr 2fr 1fr;
+
+  deg, rad, turn, grad   Angle units (rotate, gradients)
+        transform: rotate(45deg);   /* 0.125turn is the same */
+
+  s, ms   Time units (transitions, animations)
+        transition: all 0.3s ease;  /* 300ms */
+
+  dpi, dpcm, dppx (x)   Resolution units (media queries)
+
+4. WHICH UNIT SHOULD I USE?
+
+  Font sizes ................ rem (or clamp() for fluid text)
+  Spacing (margin/padding) .. rem or em
+  Borders / thin lines ...... px
+  Full-screen sections ...... vh / dvh, vw
+  Layout widths ............. %, fr (grid), or min()/max()
+  Readable text width ....... ch  (max-width: 65ch)
+  Print stylesheets ......... pt, cm, mm, in
+  Animations ................ s / ms
+  Rotations ................. deg / turn
+
+7. QUICK COMPARISON TABLE
+
+  Unit | Type      | Relative to
+  -----+-----------+-----------------------
+  px   | Absolute  | Fixed (1/96 inch)
+  cm   | Absolute  | Physical centimeter
+  mm   | Absolute  | Physical millimeter
+  in   | Absolute  | Physical inch
+  pt   | Absolute  | 1/72 inch
+  pc   | Absolute  | 12 points
+  em   | Relative  | Parent font-size
+  rem  | Relative  | Root (html) font-size
+  ch   | Relative  | Width of "0"
+  ex   | Relative  | Height of "x"
+  vw   | Relative  | 1% viewport width
+  vh   | Relative  | 1% viewport height
+  vmin | Relative  | 1% smaller viewport side
+  vmax | Relative  | 1% larger viewport side
+  %    | Relative  | Parent's value
+  fr   | Relative  | Free grid space
