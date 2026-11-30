@@ -1,0 +1,71 @@
+DAY 24 OF CSS: RESPONSIVE WEB DESIGN
+
+WHAT IS IT?
+Your website should look good on every screen: phone, tablet, laptop.
+Same website, layout changes with screen size.
+
+STEP 1: ADD THIS IN HTML <head>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+Without this, your site will look tiny on phones.
+
+STEP 2: MAKE IMAGES FLEXIBLE
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+Image never goes outside the screen.
+
+STEP 3: USE FLEXIBLE SIZES 
+
+Bad  : width: 1200px;
+Good : width: 90%;
+Good : max-width: 1200px;
+
+Use these units:
+  %    = percent of parent
+  rem  = based on main font size
+  vw   = percent of screen width
+
+
+STEP 4: MEDIA QUERY
+
+It means: "If the screen is this big, apply these styles."
+
+/* Phone styles first (default) */
+.box {
+  width: 100%;
+}
+
+/* Screen 768px or wider (tablet/laptop) */
+@media (min-width: 768px) {
+  .box {
+    width: 50%;
+  }
+}
+
+STEP 5: FLEXBOX 
+
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.card {
+  flex: 1 1 250px;
+}
+
+
+STEP 6: GRID 
+
+.container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+Cards automatically move to the next line when there is no space. No media query needed
