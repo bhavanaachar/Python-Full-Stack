@@ -1,0 +1,68 @@
+DAY 24 OF PYTHON: COLLECTIONS 
+  
+PART 1: WHAT IS A MODULE?
+
+A module is just a Python file (.py) with code you can reuse.
+Python comes with many ready-made modules (math, random, os, datetime...).
+ 
+Ways to import:
+ 
+  import math                    # use as math.sqrt(16)
+  from math import sqrt          # use directly: sqrt(16)
+  from math import sqrt, pi      # import many things
+  import math as m               # short name: m.sqrt(16)
+  from math import *             # import everything (avoid this)
+ 
+Example:
+  import math
+  print(math.sqrt(16))    # 4.0
+  print(math.pi)          # 3.141592653589793
+  print(math.ceil(4.2))   # 5
+  print(math.floor(4.8))  # 4
+ 
+ 
+MAKE YOUR OWN MODULE
+
+File: mytools.py
+  def greet(name):
+      return "Hello " + name
+ 
+File: main.py
+  import mytools
+  print(mytools.greet("Sam"))     # Hello Sam
+ 
+Both files must be in the same folder.
+ 
+ 
+USEFUL BUILT-IN MODULES
+
+  math       -> sqrt, pi, ceil, floor, pow
+  random     -> random.randint(1, 10), random.choice(list)
+  datetime   -> current date and time
+  os         -> work with files and folders
+  sys        -> system info
+  json       -> read/write JSON data
+ 
+Example:
+  import random
+  print(random.randint(1, 10))
+  print(random.choice(["a", "b", "c"]))
+ 
+  from datetime import datetime
+  print(datetime.now())
+ 
+See everything inside a module:
+  print(dir(math))
+ 
+ 
+__name__ == "__main__"
+
+Runs code only when the file is run directly,not when it is imported.
+ 
+  def main():
+      print("Running directly")
+ 
+  if __name__ == "__main__":
+      main()
+ 
+ 
