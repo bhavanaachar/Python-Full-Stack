@@ -1,0 +1,117 @@
+1. CLASS
+
+A class is a blueprint or template used to create objects.
+
+It contains properties and methods.
+
+Example:
+
+class Student {
+
+    name: string = "Bhavana";
+    age: number = 22;
+
+    display(): void {
+        console.log(this.name);
+        console.log(this.age);
+    }
+}
+
+OUTPUT:
+(No output until the method is called)
+
+
+2. OBJECT
+
+An object is an instance of a class.
+
+We use the new keyword to create an object.
+
+Example:
+
+class Student {
+
+    name: string = "Bhavana";
+    age: number = 22;
+
+}
+
+let s1 = new Student();
+
+console.log(s1.name);
+console.log(s1.age);
+
+OUTPUT:
+Bhavana
+22
+
+
+3. CONSTRUCTOR
+
+A constructor is a special method inside a class.
+
+It executes automatically whenever an object is created.
+
+It is used to initialize object properties.
+
+Example:
+
+class Student {
+
+    name: string;
+    age: number;
+
+    constructor(name: string, age: number) {
+        this.name = name;
+        this.age = age;
+    }
+
+    display(): void {
+        console.log(this.name);
+        console.log(this.age);
+    }
+}
+
+let s1 = new Student("Bhavana", 22);
+let s2 = new Student("Vaish", 23);
+
+s1.display();
+s2.display();
+
+OUTPUT:
+Bhavana
+22
+Vaish
+23
+
+
+4. THIS KEYWORD
+
+The this keyword refers to the current object of a class.
+
+It is used to access properties and methods of the current object.
+
+Example:
+
+class Student {
+
+    name: string;
+
+    constructor(name: string) {
+        this.name = name;
+    }
+
+    display(): void {
+        console.log(this.name);
+    }
+}
+
+let s1 = new Student("Bhavana");
+let s2 = new Student("Vaish");
+
+s1.display();
+s2.display();
+
+OUTPUT:
+Bhavana
+Vaish
