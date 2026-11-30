@@ -1,0 +1,90 @@
+DAY 24 OF JS: CLOSURES (SIMPLE)
+
+WHAT IS A CLOSURE?
+
+A closure is a function that REMEMBERS the variables from the place where it was created, even after that outer place has finished running.
+
+Simple line:
+  Function + its surrounding variables = Closure
+
+
+FIRST EXAMPLE
+
+  function outer() {
+    let name = "Sam";
+
+    function inner() {
+      console.log(name);
+    }
+
+    return inner;
+  }
+
+  const fn = outer();   // outer() is finished now
+  fn();                 // Sam  (inner still remembers name)
+
+outer() is done, but inner() still has access to "name".
+That memory is the closure.
+
+
+WHY DOES IT WORK? 
+
+JavaScript uses LEXICAL SCOPE:
+a function can use variables from where it was WRITTEN, not where it is called.
+
+  Inner function can see:
+    1. its own variables
+    2. its parent's variables
+    3. global variables
+
+This chain of scopes is called the SCOPE CHAIN.
+
+EXAMPLE 2: COUNTER 
+  function createCounter() {
+    let count = 0;
+
+    return function () {
+      count++;
+      return count;
+    };
+  }
+
+  const counter = createCounter();
+  console.log(counter());   // 1
+  console.log(counter());   // 2
+  console.log(counter());   // 3
+
+  const another = createCounter();
+  console.log(another());   // 1   (its own separate count)
+
+Each call to createCounter() makes a NEW private "count".
+
+
+EXAMPLE 3: DATA PRIVACY
+
+You cannot touch "balance" from outside. Only through your functions.
+
+  function bankAccount(startBalance) {
+    let balance = startBalance;
+
+    return {
+      deposit(amount) {
+        balance += amount;
+        return balance;
+      },
+      withdraw(amount) {
+        if (amount > balance) return "Not enough money";
+        balance -= amount;
+        return balance;
+      },
+      getBalance() {
+        return balance;
+      }
+    };
+  }
+
+  const acc = bankAccount(100);
+  acc.deposit(50);                 // 150
+  acc.withdraw(30);                // 120
+  console.log(acc.balance);        // undefined (hidden!)
+  console.log(acc.getBalance());   // 120
