@@ -1,0 +1,108 @@
+DAY 25 - JAVASCRIPT: SCOPE CHAINING
+
+1. WHAT IS A SCOPE?
+
+Scope decides where a variable can be accessed in your code.
+
+Types of scope:
+  - Global scope   : declared outside any function/block
+  - Function scope : declared inside a function (var, let, const)
+  - Block scope    : declared inside { } with let / const
+ 
+2. WHAT IS SCOPE CHAINING?
+
+When JS needs a variable, it looks for it in this order:
+
+  1. Current scope
+  2. Parent (outer) scope
+  3. Grandparent scope
+  4. ... up to the Global scope
+  5. Not found anywhere -> ReferenceError
+
+This linked series of scopes is the SCOPE CHAIN.
+
+Key idea: the lookup goes OUTWARD only, never inward. An inner function can see outer variables. An outer function can NOT see inner variables.
+
+
+3. BASIC EXAMPLE
+
+let a = "global";
+
+function outer() {
+  let b = "outer";
+
+  function inner() {
+    let c = "inner";
+    console.log(a, b, c);   // global outer inner
+  }
+
+  inner();
+  // console.log(c);        // ReferenceError: c is not defined
+}
+
+outer();
+
+Chain for inner():
+  inner scope  ->  outer scope  ->  global scope  ->  (end)
+
+
+4. LEXICAL SCOPING 
+
+The chain is decided by WHERE a function is WRITTEN, not by where it is CALLED.
+
+Example:
+  let x = "global";
+
+  function show() {
+    console.log(x);
+  }
+
+  function test() {
+    let x = "local";
+    show();             // prints "global", NOT "local"
+  }
+
+  test();
+
+show() was written in the global scope, so its parent is global. Calling it from inside test() does not change its chain.
+
+6. BLOCK SCOPE IN THE CHAIN
+
+let and const create a new scope for every { } block.
+
+  let a = 1;
+  {
+    let b = 2;
+    console.log(a, b);  // 1 2
+  }
+  // console.log(b);    // ReferenceError
+
+var ignores block scope (it is function scoped):
+
+  if (true) {
+    var v = "I leak out";
+    let l = "I stay in";
+  }
+  console.log(v);       // works
+  // console.log(l);    // ReferenceError
+
+
+7. SCOPE CHAIN + CLOSURES
+
+A closure is a function that remembers its scope chain even after the outer function has finished running.
+
+  function counter() {
+    let count = 0;
+    return function () {
+      count++;
+      return count;
+    };
+  }
+
+  const inc = counter();
+  console.log(inc());   // 1
+  console.log(inc());   // 2
+  console.log(inc());   // 3
+
+The inner function still has `count` in its chain, so the value stays alive. Closures ARE the scope chain being kept in memory.
+
