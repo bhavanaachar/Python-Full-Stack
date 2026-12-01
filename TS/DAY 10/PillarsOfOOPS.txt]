@@ -1,0 +1,118 @@
+4 pillars of OOPS:
+
+1.Inheritance
+2. Polymorphism
+3. abstarction
+4. encapsulation
+
+
+1. INHERITANCE
+
+Inheritance is a concept in OOP where one class acquires the properties and methods of another class.
+
+It helps in code reusability.
+
+Syntax:
+
+class Parent {
+    // properties and methods
+}
+
+class Child extends Parent {
+    // properties and methods
+}
+
+
+Example:
+
+class Animal {
+    eat(): void {
+        console.log("Animal is eating");
+    }
+}
+
+class Dog extends Animal {
+    bark(): void {
+        console.log("Dog is barking");
+    }
+}
+
+let obj = new Dog();
+
+obj.eat();
+obj.bark();
+
+
+Output:
+Animal is eating
+Dog is barking
+
+
+2. POLYMORPHISM
+
+Polymorphism means one name with many forms.
+
+In TypeScript, method overriding is one way to achieve polymorphism.
+
+Example:
+
+class Animal {
+    sound(): void {
+        console.log("Animal makes a sound");
+    }
+}
+
+class Dog extends Animal {
+    sound(): void {
+        console.log("Dog barks");
+    }
+}
+
+class Cat extends Animal {
+    sound(): void {
+        console.log("Cat meows");
+    }
+}
+
+let obj1 = new Dog();
+let obj2 = new Cat();
+
+obj1.sound();
+obj2.sound();
+
+
+Output:
+Dog barks
+Cat meows
+
+
+3. METHOD OVERRIDING
+
+When a child class provides its own implementation of a method already present in the parent class, it is called method overriding.
+
+Example:
+
+class Parent {
+    display(): void {
+        console.log("Parent class");
+    }
+}
+
+class Child extends Parent {
+    override display(): void {
+        console.log("Child class");
+    }
+}
+
+let obj = new Child();
+obj.display();
+
+
+Output:
+Child class
+
+IMPORTANT KEYWORDS
+
+extends  - Used to inherit a class.
+super    - Used to access parent class constructor or methods.
+override - Used to override a parent method.
