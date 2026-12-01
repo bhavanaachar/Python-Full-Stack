@@ -1,0 +1,54 @@
+STACKING CONTEXT AND Z-INDEX IN CSS
+
+1. WHAT z-index DOES
+
+z-index controls which element appears in front when elements overlap. A higher number sits in front of a lower number.
+
+It only works on positioned elements (position: relative, absolute, fixed, sticky) and on flex or grid items.
+
+    .box {
+      position: relative;
+      z-index: 10;
+    }
+
+If you forget the position, z-index is ignored on normal block elements.
+
+2. THE DEFAULT PAINTING ORDER
+
+With no z-index at all, the browser paints in this order, back to front:
+
+  1. Background and borders of the root element
+  2. Negative z-index children
+  3. Normal block elements
+  4. Floated elements
+  5. Inline content (text, images)
+  6. Positioned elements with z-index auto or 0, in HTML order
+  7. Positive z-index children, lowest first
+
+So a positioned element appears above a non-positioned one, and when two are positioned, the later one in the HTML wins.
+
+
+3. WHAT IS A STACKING CONTEXT
+
+A stacking context is an isolated group of layers. Everything inside it is stacked relative to each other, and the whole group is then treated as one single layer in its parent.
+
+Think of folders: each folder has files ordered inside it, but the folder
+itself gets one position among other folders.
+
+The root <html> element is always the first stacking context.
+
+
+4. WHAT CREATES A NEW STACKING CONTEXT
+
+  - The root element (html)
+  - position: relative or absolute with a z-index other than auto
+  - position: fixed or sticky (always)
+  - A flex or grid child with a z-index other than auto
+  - opacity less than 1
+  - transform (any value other than none)
+  - filter, backdrop-filter, perspective, clip-path, mask
+  - mix-blend-mode other than normal
+  - isolation: isolate
+  - will-change for any of the properties above
+  - contain: layout or paint
+
