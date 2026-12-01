@@ -1,0 +1,116 @@
+PYTHON DATE AND TIME MODULES
+
+Python handles dates and times mainly through three modules:
+
+  - datetime  : dates, times, differences, formatting (most used)
+  - time      : low-level time, timestamps, sleep
+  - calendar  : month/year calendars, leap years
+
+1. THE datetime MODULE
+
+It has five main classes:
+  date       -> year, month, day
+  time       -> hour, minute, second, microsecond
+  datetime   -> date + time combined
+  timedelta  -> a duration (difference between two moments)
+  timezone   -> fixed UTC offset
+
+    import datetime
+    from datetime import date, time, datetime, timedelta, timezone
+
+
+2. CURRENT DATE AND TIME
+
+    from datetime import date, datetime
+
+    print(date.today())        # 2026-12-01
+    print(datetime.now())      # 2026-12-01 08:16:42.123456
+    print(datetime.utcnow())   # UTC time (deprecated, see section 10)
+
+Reading individual parts:
+
+    now = datetime.now()
+    print(now.year)
+    print(now.month)
+    print(now.day)
+    print(now.hour)
+    print(now.minute)
+    print(now.second)
+    print(now.microsecond)
+    print(now.weekday())       # Monday = 0 ... Sunday = 6
+    print(now.isoweekday())    # Monday = 1 ... Sunday = 7
+
+
+3. CREATING DATES AND TIMES
+
+    from datetime import date, time, datetime
+
+    d = date(2026, 12, 25)
+    t = time(14, 30, 45)
+    dt = datetime(2026, 12, 25, 14, 30, 45)
+
+    print(d)     # 2026-12-25
+    print(t)     # 14:30:45
+    print(dt)    # 2026-12-25 14:30:45
+
+Combine and split:
+
+    dt = datetime.combine(d, t)
+    print(dt.date())
+    print(dt.time())
+
+Replace a part (returns a new object, original is unchanged):
+
+    new_dt = dt.replace(year=2027, hour=9)
+
+
+3. THE time MODULE
+
+    import time
+
+    print(time.time())         # seconds since Jan 1, 1970 (the Unix epoch)
+    print(time.ctime())        # Tue Dec  1 08:16:42 2026
+    time.sleep(2)              # pause the program for 2 seconds
+
+Local time as a struct:
+
+    t = time.localtime()
+    print(t.tm_year, t.tm_mon, t.tm_mday)
+    print(t.tm_hour, t.tm_min, t.tm_sec)
+
+Formatting with the time module:
+
+    print(time.strftime("%d-%m-%Y %H:%M:%S", time.localtime()))
+
+Measuring how long code takes:
+
+    start = time.perf_counter()
+    total = sum(range(1_000_000))
+    end = time.perf_counter()
+    print(f"Took {end - start:.4f} seconds")
+
+Use perf_counter() for timing code, time() for wall-clock timestamps.
+
+Timestamp conversion:
+
+    ts = time.time()
+    dt = datetime.fromtimestamp(ts)     # timestamp -> datetime
+    back = dt.timestamp()               # datetime -> timestamp
+
+8. THE calendar MODULE
+
+    import calendar
+
+    print(calendar.month(2026, 12))     # text calendar for December 2026
+    print(calendar.calendar(2026))      # whole year
+    print(calendar.isleap(2028))        # True
+    print(calendar.leapdays(2000, 2030))# leap years in range
+    print(calendar.monthrange(2026, 2)) # (weekday of 1st, days in month)
+    print(calendar.day_name[0])         # Monday
+    print(calendar.month_name[12])      # December
+
+monthrange example: number of days in a month
+
+    days = calendar.monthrange(2028, 2)[1]
+    print(days)      # 29
+
