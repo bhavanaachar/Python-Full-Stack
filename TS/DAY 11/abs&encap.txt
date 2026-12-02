@@ -1,0 +1,79 @@
+DAY 11: ABSTRACTION AND ENCAPSULATION
+
+1. ABSTRACTION
+
+Abstraction means hiding unnecessary implementation details and showing only the essential features to the user.
+
+Real-world example:
+
+ATM Machine
+
+- We insert the ATM card.
+- Enter the PIN.
+- Select the amount.
+- Withdraw money.
+
+We don't need to know how the ATM processes the transaction internally.
+
+Example:
+
+class ATM {
+    withdraw(amount) {
+        console.log(`Withdrawing Rs.${amount}`);
+    }
+}
+
+let obj = new ATM();
+
+obj.withdraw(500);
+
+Output: Withdrawing Rs.500
+
+2. ENCAPSULATION
+
+Encapsulation means wrapping data and methods together inside a single unit (class).
+
+It also helps protect data from direct access.
+
+Real-world example:
+
+Bank Account
+
+We cannot directly change our bank balance. We use methods like deposit() and withdraw().
+
+Example:
+
+class BankAccount {
+
+    #balance = 1000;
+
+    deposit(amount) {
+        this.#balance += amount;
+        console.log("Amount Deposited");
+    }
+
+    getBalance() {
+        console.log(this.#balance);
+    }
+}
+
+let account = new BankAccount();
+
+account.deposit(500);
+account.getBalance();
+
+Output:
+Amount Deposited
+1500
+
+4. DIFFERENCE BETWEEN ABSTRACTION AND ENCAPSULATION
+
+Abstraction:
+- Hides implementation details.
+- Shows essential features.
+- Focuses on what an object does.
+
+Encapsulation:
+- Wraps data and methods together.
+- Protects data from direct access.
+- Focuses on controlling access to data.
