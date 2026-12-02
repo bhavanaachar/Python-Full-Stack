@@ -1,0 +1,47 @@
+CSS DAY 26: BOX-SHADOW AND TEXT-SHADOW
+
+PART 1: BOX-SHADOW
+
+Adds a shadow around an element's box (div, button, card, image, etc.).
+
+Syntax:
+    box-shadow: offset-x offset-y blur-radius spread-radius color;
+
+Values:
+    offset-x  : horizontal shift (positive = right, negative = left)
+    offset-y  : vertical shift   (positive = down,  negative = up)
+    blur      : how soft the edge is (0 = sharp). Optional.
+    spread    : grows or shrinks the shadow size. Optional.
+    color     : shadow color (use rgba for transparency)
+    inset     : optional keyword, puts the shadow inside the box
+
+Basic example:
+    .box {
+        width: 200px;
+        height: 120px;
+        background: white;
+        box-shadow: 5px 5px 10px gray;
+    }
+
+PART 2: TEXT-SHADOW
+
+Adds a shadow to text only.
+
+Syntax:
+    text-shadow: offset-x offset-y blur-radius color;
+
+Basic example:
+    h1 { text-shadow: 2px 2px 4px gray; }
+
+PART 3: DIFFERENCES
+
+    box-shadow                       text-shadow
+    ------------------------------   ------------------------------
+    Applies to the element's box     Applies to the text only
+    Supports spread                  No spread
+    Supports inset                   No inset
+    Follows border-radius            Follows the shape of letters
+    Multiple shadows allowed         Multiple shadows allowed
+
+Note: to shadow the actual shape of a transparent image (PNG), use filter: drop-shadow(4px 4px 6px gray);
+instead of box-shadow.
