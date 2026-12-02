@@ -1,0 +1,100 @@
+DAY 26 OF JS: PASS BY VALUE vs PASS BY REFERENCE
+
+1. THE BIG IDEA
+
+JavaScript has two kinds of data types:
+
+  PRIMITIVES (copied by value): number, string, boolean, null, undefined, symbol, bigint
+
+  NON-PRIMITIVES / OBJECTS (copied by reference): object, array, function, Date, Map, Set, etc.
+
+Rule of thumb:
+  - Primitives -> the actual value is copied.
+  - Objects    -> the memory address (reference) is copied.
+
+
+2. PASS BY VALUE 
+
+When you assign or pass a primitive, JS makes an independent copy. Changing one does NOT affect the other.
+
+  let a = 10;
+  let b = a;      // b gets a COPY of 10
+  b = 20;
+
+  console.log(a); // 10  (unchanged)
+  console.log(b); // 20
+
+In functions:
+
+  function change(x) {
+    x = 100;
+  }
+
+  let num = 5;
+  change(num);
+  console.log(num); // 5  (original untouched)
+
+Memory picture:
+
+  a -> [10]
+  b -> [20]      (two separate boxes)
+
+
+3. PASS BY REFERENCE
+
+When you assign or pass an object, JS copies the REFERENCE (address), not the object. Both variables point to the SAME object in memory.
+
+  let obj1 = { name: "Ravi" };
+  let obj2 = obj1;        // copies the reference
+  obj2.name = "Amit";
+
+  console.log(obj1.name); // "Amit"  (changed too!)
+  console.log(obj2.name); // "Amit"
+
+In functions:
+
+  function rename(person) {
+    person.name = "Sam";  // mutates the original object
+  }
+
+  let user = { name: "Ravi" };
+  rename(user);
+  console.log(user.name); // "Sam"
+
+Arrays behave the same way:
+
+  let arr1 = [1, 2, 3];
+  let arr2 = arr1;
+  arr2.push(4);
+
+  console.log(arr1); // [1, 2, 3, 4]
+
+Memory picture:
+
+  obj1 --\
+          >--> { name: "Amit" }   (one object, two pointers)
+  obj2 --/
+
+4. COMPARISON
+
+  Primitives:  let a = 5;  let b = 5;
+               a === b          // true  (compares values)
+
+  Objects:     let x = { n: 1 };  let y = { n: 1 };
+               x === y          // false (different references)
+
+               let z = x;
+               x === z          // true  (same reference)
+
+
+5. QUICK SUMMARY TABLE
+
+
+  Feature              | Primitives        | Objects/Arrays
+  ---------------------|-------------------|--------------------------
+  What is copied       | The value         | The reference (address)
+  Independent copies?  | Yes               | No (shared)
+  Change affects other | No                | Yes (if mutated)
+  Comparison (===)     | By value          | By reference
+  Stored in            | Stack (typically) | Heap (variable holds ref)
+
