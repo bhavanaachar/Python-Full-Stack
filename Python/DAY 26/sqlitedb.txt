@@ -1,0 +1,75 @@
+PYTHON + SQLITE DATABASE (sqlite3)
+
+SQLite is a small, file-based database built into Python (module: sqlite3). No server or installation needed.
+
+1. CONNECT TO A DATABASE
+
+import sqlite3
+
+conn = sqlite3.connect("school.db")   # creates the file if it doesn't exist
+cur = conn.cursor()
+
+2. CREATE A TABLE
+
+cur.execute("""
+    CREATE TABLE IF NOT EXISTS students (
+        id    INTEGER PRIMARY KEY AUTOINCREMENT,
+        name  TEXT    NOT NULL,
+        age   INTEGER,
+        grade TEXT
+    )
+""")
+conn.commit()
+
+
+3. INSERT DATA
+
+cur.execute("INSERT INTO students (name, age, grade) VALUES (?, ?, ?)", ("Asha", 16, "A"))
+
+# many rows at once
+rows = [("Ravi", 17, "B"), ("Meena", 15, "A"), ("Kiran", 16, "C")]
+cur.executemany("INSERT INTO students (name, age, grade) VALUES (?, ?, ?)", rows)
+conn.commit()
+
+Always use ? placeholders. Never build SQL with f-strings or + (that allows SQL injection).
+
+4. READ (SELECT) DATA
+
+cur.execute("SELECT * FROM students")
+for row in cur.fetchall():
+    print(row)
+
+# other fetch methods
+cur.execute("SELECT * FROM students WHERE grade = ?", ("A",))
+print(cur.fetchone())      # first matching row
+print(cur.fetchmany(2))    # next 2 rows
+
+# sorting and filtering
+cur.execute("SELECT name, age FROM students WHERE age >= ? ORDER BY age DESC", (16,))
+
+5. UPDATE DATA
+
+cur.execute("UPDATE students SET grade = ? WHERE name = ?", ("A", "Kiran"))
+conn.commit()
+print(cur.rowcount, "row(s) updated")
+
+6. DELETE DATA
+
+cur.execute("DELETE FROM students WHERE name = ?", ("Ravi",))
+conn.commit()
+
+7. USEFUL QUERIES
+
+SELECT COUNT(*) FROM students;
+SELECT AVG(age) FROM students;
+SELECT grade, COUNT(*) FROM students GROUP BY grade;
+SELECT * FROM students WHERE name LIKE 'A%';
+
+
+8. ACCESS COLUMNS BY NAME
+
+conn.row_factory = sqlite3.Row
+cur = conn.cursor()
+cur.execute("SELECT * FROM students")
+for row in cur.fetchall():
+    print(row["name"], row["age"])
