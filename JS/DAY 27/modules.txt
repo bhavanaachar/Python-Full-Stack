@@ -1,0 +1,51 @@
+DAY 27 OF JAVASCRIPT : MODULES
+CommonJS (CJS) and ES6 Modules (ESM)
+
+
+1. WHAT IS A MODULE?
+
+A module is a separate JavaScript file with its own scope. It shares only what it exports, and other files import it.
+
+Why use modules?
+- Organised code (one file, one job)
+- Reusability
+- No global variable clashes
+- Easier testing and maintenance
+
+2. TYPES OF MODULES
+
+Main two (covered today):
+  a CommonJS   -> require() / module.exports
+  b ES Modules -> import / export  (added in ES6, 2015)
+
+Older formats (just know the names):
+  - IIFE pattern : a function that runs immediately to hide variables
+  - AMD          : asynchronous loading for browsers (RequireJS)
+  - UMD          : works with AMD, CommonJS and globals
+
+
+3. COMMONJS (CJS)
+
+Traditional module system of Node.js.
+
+--- math.js ---
+const add = (a, b) => a + b;
+const sub = (a, b) => a - b;
+
+module.exports = { add, sub };
+
+--- app.js ---
+const { add, sub } = require("./math");
+
+console.log(add(5, 3));   // 8
+console.log(sub(5, 3));   // 2
+
+Other ways to export:
+
+  // one by one
+  exports.add = add;
+  exports.sub = sub;
+
+  // single value
+  module.exports = add;
+  // usage: const add = require("./math");
