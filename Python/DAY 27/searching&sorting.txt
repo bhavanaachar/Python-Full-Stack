@@ -1,0 +1,45 @@
+DAY 27 OF PYTHON: LINEAR SEARCH AND BINARY SEARCH
+
+1. LINEAR SEARCH
+
+Linear search checks each element of a list one by one, from the start, until the target is found or the list ends. The list does not need to be sorted.
+
+Example:
+
+def linear_search(items, target):
+    for i in range(len(items)):
+        if items[i] == target:
+            return i
+    return -1
+
+numbers = [42, 7, 19, 3, 25]
+print(linear_search(numbers, 19))
+
+Output:
+2
+
+
+2. BINARY SEARCH
+
+Binary search finds a target in a SORTED list by checking the middle element and discarding the half that cannot contain the target. This repeats until the target is found or nothing is left.
+
+Example:
+
+def binary_search(items, target):
+    low = 0
+    high = len(items) - 1
+    while low <= high:
+        mid = (low + high) // 2
+        if items[mid] == target:
+            return mid
+        elif items[mid] < target:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return -1
+
+numbers = [3, 7, 19, 25, 42]
+print(binary_search(numbers, 25))
+
+Output:
+3
