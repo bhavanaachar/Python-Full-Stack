@@ -1,0 +1,130 @@
+TYPESCRIPT – DAY 12
+
+TOPIC: STATIC MEMBERS, ACCESS MODIFIERS & GETTERS/SETTERS
+
+1. STATIC MEMBERS
+
+- Static members belong to the class, not to objects.
+- Access them using the class name.
+
+Example:
+
+class Student {
+    static college = "DSU";
+
+    static display() {
+        console.log("Welcome to DSU");
+    }
+}
+
+console.log(Student.college);
+Student.display();
+
+Output:
+
+DSU
+
+Welcome to DSU
+
+2. ACCESS MODIFIERS
+
+TypeScript provides three main access modifiers.
+
+1. public
+   - Accessible everywhere.
+   - Default access modifier.
+
+2. private
+   - Accessible only inside the class.
+
+3. protected
+   - Accessible inside the class and its child classes.
+
+Example:
+
+class Employee {
+    public name: string = "Rahul";
+    private salary: number = 30000;
+    protected department: string = "IT";
+
+    display() {
+        console.log(this.name);
+        console.log(this.salary);
+        console.log(this.department);
+    }
+}
+
+let emp = new Employee();
+
+console.log(emp.name);
+// console.log(emp.salary); // Error
+// console.log(emp.department); // Error
+
+Output:
+
+Rahul
+
+3. GETTERS
+
+- Getter is used to access a private property.
+- It uses the get keyword.
+
+Example:
+
+class Bank {
+    private balance: number = 5000;
+
+    get getBalance() {
+        return this.balance;
+    }
+}
+
+let b = new Bank();
+
+console.log(b.getBalance);
+
+Output:
+
+5000
+
+ 4. SETTERS
+
+- Setter is used to modify a private property.
+- It uses the set keyword.
+
+Example:
+
+class Bank {
+    private balance: number = 5000;
+
+    set updateBalance(amount: number) {
+        this.balance = amount;
+    }
+
+    get getBalance() {
+        return this.balance;
+    }
+}
+
+let b = new Bank();
+
+b.updateBalance = 10000;
+
+console.log(b.getBalance);
+
+Output:
+
+10000
+
+5. STATIC VS NON-STATIC
+
+STATIC:
+- Belongs to class.
+- Accessed using class name.
+- No object required.
+
+NON-STATIC:
+- Belongs to object.
+- Accessed using object name.
+- Object creation is required.
+
