@@ -1,0 +1,69 @@
+DAY 27 OF CSS: COLOR
+
+1. NAMED COLORS
+
+Definition: A color written by its English keyword.
+
+Syntax:  color-name
+
+Example: h1 { color: tomato; }
+
+2. RGB
+
+Definition: Mixes Red, Green and Blue. Each value is 0 to 255.
+
+Syntax:  rgb(red, green, blue)
+
+Example: p { color: rgb(0, 128, 0); }          /* green */
+
+3. RGBA
+
+Definition: RGB plus Alpha (transparency), from 0 (invisible) to 1 (solid).
+
+Syntax:  rgba(red, green, blue, alpha)
+
+Example: div { background-color: rgba(0, 0, 255, 0.5); }  /* half blue */
+
+4. HSL
+
+Definition: Uses Hue (0-360 on the color wheel; 0 red, 120 green, 240 blue), Saturation (0-100%) and Lightness (0-100%).
+
+Syntax:  hsl(hue, saturation, lightness)
+
+Example: h2 { color: hsl(240, 100%, 50%); }    /* blue */
+
+5. HSLA
+
+Definition: HSL plus Alpha (transparency), from 0 to 1.
+
+Syntax:  hsla(hue, saturation, lightness, alpha)
+
+Example: div { background-color: hsla(0, 100%, 50%, 0.3); }  /* light see-through red */
+
+Note: In current CSS, rgb() and hsl() also accept alpha, so rgba() and hsla() are simply other names for them.
+
+FULL EXAMPLE 
+
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  div { padding: 20px; margin: 10px; }
+  .named { background-color: tomato; }
+  .rgb   { background-color: rgb(0, 128, 0); }
+  .rgba  { background-color: rgba(0, 0, 255, 0.5); }
+  .hsl   { background-color: hsl(60, 100%, 50%); }
+  .hsla  { background-color: hsla(300, 100%, 25%, 0.4); }
+</style>
+</head>
+<body>
+  <div class="named">Named</div>
+  <div class="rgb">RGB</div>
+  <div class="rgba">RGBA</div>
+  <div class="hsl">HSL</div>
+  <div class="hsla">HSLA</div>
+</body>
+</html>
+
+Output:
+Five boxes: tomato red, green, light blue, yellow and light purple.
