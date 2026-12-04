@@ -1,0 +1,61 @@
+//Day 27 : ES6 modules
+
+1. ES6 MODULES (ESM)
+
+Official JavaScript standard. Works in browsers and Node.js.
+
+How to enable:
+  Browser : <script type="module" src="app.js"></script>
+  Node.js : add "type": "module" in package.json or use the .mjs extension
+
+There are 2 types in ES6 modules:
+
+A Defualt export and import
+B Named export and import
+
+A NAMED EXPORT AND IMPORT
+
+--- math.js ---
+export const add = (a, b) => a + b;
+export const sub = (a, b) => a - b;
+
+--- app.js ---
+import { add, sub } from "./math.js";
+console.log(add(5, 3));   // 8
+
+B DEFAULT EXPORT AND IMPORT
+
+--- greet.js ---
+export default function greet(name) {
+  return `Hello, ${name}`;
+}
+
+--- app.js ---
+import sayHello from "./greet.js";   // any name works
+console.log(sayHello("Asha"));       // Hello, Asha
+
+C BOTH TOGETHER
+
+--- user.js ---
+export default class User {}
+export const role = "admin";
+
+--- app.js ---
+import User, { role } from "./user.js";
+
+Features:
+- Static import/export, read before the code runs
+- Static imports must be at the top level
+- Supports tree shaking (bundlers remove unused code)
+- Strict mode is on by default
+- Imports are read-only, live bindings
+- Supports top-level await
+- Use the file extension in browsers and Node.js
+
+5. COMMONJS vs ES6 MODULES
+
+Point            CommonJS             ES6 Modules
+----------------------------------------------------------
+Import           require()            import
+Export           module.exports       export
+Loading          Synchronous          Asynchronous
