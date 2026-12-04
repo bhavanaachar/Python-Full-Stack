@@ -1,0 +1,74 @@
+DAY 28 OF PYTHON: SEARCHING AND SORTING
+
+1. BUILT-IN SORTING
+
+nums = [42, 7, 19, 3, 25]
+
+print(sorted(nums))                 # new list: [3, 7, 19, 25, 42]
+print(sorted(nums, reverse=True))   # [42, 25, 19, 7, 3]
+nums.sort()                         # changes nums itself, returns None
+
+words = ["banana", "Apple", "cherry"]
+print(sorted(words, key=str.lower))  # ['Apple', 'banana', 'cherry']
+print(sorted(words, key=len))        # ['Apple', 'banana', 'cherry']
+
+
+2. BUBBLE SORT  
+
+def bubble_sort(items):
+    a = items[:]
+    for end in range(len(a) - 1, 0, -1):
+        swapped = False
+        for i in range(end):
+            if a[i] > a[i + 1]:
+                a[i], a[i + 1] = a[i + 1], a[i]
+                swapped = True
+        if not swapped:
+            break
+    return a
+
+
+6. SELECTION SORT  
+
+def selection_sort(items):
+    a = items[:]
+    for i in range(len(a)):
+        smallest = i
+        for j in range(i + 1, len(a)):
+            if a[j] < a[smallest]:
+                smallest = j
+        a[i], a[smallest] = a[smallest], a[i]
+    return a
+
+
+7. SEARCHING AND SORTING A TEXT FILE
+
+# Create a sample file
+with open("students.txt", "w") as f:
+    f.write("Ravi,78\nAnita,92\nKiran,65\nMeena,88\n")
+
+# Read it
+students = []
+with open("students.txt") as f:
+    for line in f:
+        line = line.strip()
+        if line:
+            name, marks = line.split(",")
+            students.append((name, int(marks)))
+
+# Search by name (ignores upper/lower case)
+query = "anita"
+for name, marks in students:
+    if name.lower() == query.lower():
+        print("Found:", name, marks)
+        break
+else:
+    print("Not found")
+
+# Sort by marks, highest first
+ranked = sorted(students, key=lambda s: s[1], reverse=True)
+
+# Save the result
+with open("ranked.txt", "w") as f:
+    for name, marks in ranked:
+  
