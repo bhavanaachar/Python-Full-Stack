@@ -1,0 +1,123 @@
+1. ACCESS MODIFIERS
+
+Access modifiers control the visibility of class properties and methods.
+
+There are 3 main access modifiers:
+
+1. public
+2. private
+3. protected
+
+PUBLIC
+
+- Accessible inside and outside the class.
+- It is the default access modifier.
+
+Example:
+
+class Student {
+    public name: string = "Bhavana";
+}
+
+let s1 = new Student();
+
+console.log(s1.name);
+
+// Output: Bhavana
+
+
+PRIVATE
+
+- Accessible only inside the same class.
+- Cannot be accessed outside the class.
+
+Example:
+
+class Student {
+    private age: number = 22;
+
+    display() {
+        console.log(this.age);
+    }
+}
+
+let s1 = new Student();
+
+s1.display();
+
+// Output: 22
+
+// console.log(s1.age); // Error
+
+PROTECTED
+
+- Accessible inside the class and its child classes.
+- Cannot be accessed directly outside the class.
+
+Example:
+
+class Parent {
+    protected salary: number = 30000;
+}
+
+class Child extends Parent {
+    display() {
+        console.log(this.salary);
+    }
+}
+
+let c1 = new Child();
+
+c1.display();
+
+// Output: 30000
+
+4. STATIC KEYWORD
+
+- Static properties and methods belong to the class.
+- We can access them using the class name.
+- We don't need to create an object.
+
+Example:
+
+class Calculator {
+    static pi: number = 3.14;
+
+    static add(a: number, b: number) {
+        return a + b;
+    }
+}
+
+console.log(Calculator.pi);
+
+// Output: 3.14
+
+console.log(Calculator.add(10, 20));
+
+// Output: 30
+
+
+5. READONLY PROPERTY
+
+- readonly properties can be assigned only once.
+- They cannot be modified after initialization.
+- Useful when a value should remain constant.
+
+Example:
+
+class Employee {
+    readonly id: number = 101;
+
+    display() {
+        console.log(this.id);
+    }
+}
+
+let e1 = new Employee();
+
+e1.display();
+
+// Output: 101
+
+// e1.id = 102; // Error
+
