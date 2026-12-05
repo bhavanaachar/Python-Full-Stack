@@ -1,0 +1,51 @@
+DAY 29 – ASYNCHRONOUS JAVASCRIPT
+
+1. DEFINITION
+
+- Asynchronous JavaScript allows code to execute without waiting for a particular operation to finish.
+- It helps JavaScript handle time-consuming operations efficiently.
+- It prevents the main thread from being blocked while waiting for operations like timers, API calls and file operations.
+
+2. SYNCHRONOUS VS ASYNCHRONOUS
+
+Synchronous JavaScript:
+- Executes code line by line.
+- Each operation waits for the previous operation to complete.
+- Follows a blocking approach.
+
+Asynchronous JavaScript:
+- Allows certain operations to complete in the background.
+- Does not block the main thread while waiting.
+- Supports non-blocking operations.
+
+3. EXAMPLE OF SYNCHRONOUS JAVASCRIPT
+
+console.log("Start");
+console.log("Middle");
+console.log("End");
+
+OUTPUT:
+Start
+Middle
+End
+
+4. EXAMPLE OF ASYNCHRONOUS JAVASCRIPT
+
+console.log("Start");
+
+setTimeout(() => {
+    console.log("Middle");
+}, 2000);
+
+console.log("End");
+
+OUTPUT:
+Start
+End
+Middle
+
+EXPLANATION:
+- Start is printed first.
+- setTimeout() schedules the callback.
+- End is printed without waiting for the timer.
+- After 2 seconds, Middle is printed.
