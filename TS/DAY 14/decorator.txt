@@ -1,0 +1,107 @@
+DAY 15 - TYPESCRIPT
+
+1. WHAT ARE DECORATORS?
+
+- Decorators are special functions used to modify or extend the behavior of classes and their members.
+- They use the @ symbol.
+- They are commonly used in frameworks like Angular.
+
+2. CLASS DECORATOR
+------------------
+- Applied to an entire class.
+- Used to modify or add functionality to a class.
+
+Example:
+
+function Logger(constructor: Function) {
+    console.log("Class Created");
+}
+
+@Logger
+class Student {
+    name = "Raja";
+}
+
+Output:
+Class Created
+
+
+3. METHOD DECORATOR
+
+- Applied to a class method.
+- Used to modify or observe method behavior.
+
+Example:
+
+function LogMethod(
+    target: any,
+    propertyKey: string,
+    descriptor: PropertyDescriptor
+) {
+    console.log("Method:", propertyKey);
+}
+
+class Student {
+    @LogMethod
+    display() {
+        console.log("Hello Student");
+    }
+}
+
+Output:
+Method: display
+
+
+4. PROPERTY DECORATOR
+
+- Applied to class properties.
+- Used to observe property declarations.
+
+Example:
+
+function LogProperty(target: any, propertyKey: string) {
+    console.log("Property:", propertyKey);
+}
+
+class Employee {
+    @LogProperty
+    name: string = "Raja";
+}
+
+Output:
+Property: name
+
+
+5. PARAMETER DECORATOR
+
+- Applied to method parameters.
+- Used to get information about a parameter.
+
+Example:
+
+function LogParameter(
+    target: any,
+    methodName: string,
+    parameterIndex: number
+) {
+    console.log("Parameter position:", parameterIndex);
+}
+
+class Demo {
+    display(@LogParameter name: string) {
+        console.log(name);
+    }
+}
+
+Output:
+Parameter position: 0
+
+
+IMPORTANT POINTS
+
+1. Decorators use the @ symbol.
+2. Class decorators apply to classes.
+3. Method decorators apply to methods.
+4. Property decorators apply to properties.
+5. Parameter decorators apply to parameters.
+6. Decorators are used in frameworks like Angular.
