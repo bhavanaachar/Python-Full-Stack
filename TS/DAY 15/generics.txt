@@ -1,0 +1,126 @@
+
+1. WHAT ARE GENERICS?
+
+- Generics allow us to create reusable components, functions, classes and interfaces.
+- They allow a function or class to work with different data types.
+- Generics provide type safety.
+- We use <T> to represent a generic type.
+
+2. GENERIC FUNCTION
+
+A generic function can accept different data types without losing type safety.
+
+EXAMPLE:
+
+function display<T>(value: T): T {
+    return value;
+}
+
+console.log(display<number>(100));
+console.log(display<string>("Bhavana"));
+console.log(display<boolean>(true));
+
+OUTPUT:
+100
+Bhavana
+true
+
+
+3. GENERIC ARRAY
+
+Generics can be used to define the type of elements inside an array.
+
+EXAMPLE:
+
+let numbers: Array<number> = [10, 20, 30];
+
+let names: Array<string> = ["Raja", "Rani", "Somu"];
+
+console.log(numbers);
+console.log(names);
+
+
+4. MULTIPLE GENERIC TYPES
+
+We can use multiple generic parameters in a single function.
+
+EXAMPLE:
+
+function displayData<T, U>(name: T, age: U): void {
+    console.log(name);
+    console.log(age);
+}
+
+displayData<string, number>("Bhavana", 22);
+
+OUTPUT:
+Bhavana
+22
+
+
+5. GENERIC CLASS
+
+A generic class can work with different data types.
+
+EXAMPLE:
+
+class Student<T> {
+    data: T;
+
+    constructor(value: T) {
+        this.data = value;
+    }
+
+    display(): void {
+        console.log(this.data);
+    }
+}
+
+let s1 = new Student<string>("Bhavana");
+let s2 = new Student<number>(100);
+
+s1.display();
+s2.display();
+
+OUTPUT:
+Bhavana
+100
+
+
+6. GENERIC INTERFACE
+
+An interface can also accept generic types.
+
+EXAMPLE:
+
+interface Employee<T> {
+    name: string;
+    salary: T;
+}
+
+let emp1: Employee<number> = {
+    name: "Bhavana",
+    salary: 25000
+};
+
+console.log(emp1);
+
+
+7. GENERIC CONSTRAINTS
+
+Generic constraints restrict the types that can be passed to a generic function.
+
+We use the extends keyword.
+
+EXAMPLE:
+
+function getLength<T extends { length: number }>(value: T): number {
+    return value.length;
+}
+
+console.log(getLength("Hello"));
+console.log(getLength([10, 20, 30]));
+
+OUTPUT:
+5
+3
