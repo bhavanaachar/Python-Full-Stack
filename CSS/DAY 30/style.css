@@ -1,0 +1,99 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Dark background, form in the center */
+body {
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  background: #1e1e2f;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* The form box */
+.login-box {
+  background: #2a2a40;
+  width: 340px;
+  padding: 35px 30px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.login-box h2 {
+  color: white;
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+/* Each label + input pair */
+.field {
+  margin-bottom: 20px;
+}
+
+.field label {
+  display: block;
+  color: #aaa;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+/* Input boxes */
+.field input {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #3a3a55;
+  border-radius: 8px;
+  background: #1e1e2f;
+  color: white;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+/* When you click inside the input */
+.field input:focus {
+  border-color: #00d4ff;
+}
+
+/* Login button */
+button {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 8px;
+  background: #00d4ff;
+  color: #1e1e2f;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+button:hover {
+  background: #00a8cc;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+.extra {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 13px;
+  color: #888;
+}
+
+.extra a {
+  color: #00d4ff;
+  text-decoration: none;
+}
+
+.extra a:hover {
+  text-decoration: underline;
+}
