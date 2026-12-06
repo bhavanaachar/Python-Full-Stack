@@ -1,0 +1,87 @@
+DAY 30 OF JS: TIMER API FUNCTIONS
+
+The Timer API lets you run code LATER or REPEATEDLY.
+These functions are NOT part of the JS language itself - they are provided by the environment
+
+The 4 main timer functions:
+  1. setTimeout()
+  2. clearTimeout()
+  3. setInterval()
+  4. clearInterval()
+
+1. setTimeout(callback, delay, ...args)
+
+Runs a function ONCE after a delay (in milliseconds).
+
+Syntax:
+  const id = setTimeout(function, delayInMs, arg1, arg2, ...);
+
+Example 1: Basic
+  setTimeout(function () {
+    console.log("Hello after 2 seconds");
+  }, 2000);
+
+Example 2: Arrow function
+  setTimeout(() => console.log("Runs after 1 second"), 1000);
+
+2. setInterval(callback, delay, ...args)
+
+Runs a function REPEATEDLY, every `delay` ms, until cleared.
+
+Syntax:
+  const id = setInterval(function, delayInMs, arg1, arg2, ...);
+
+Example 1: Basic
+  setInterval(() => {
+    console.log("Tick every 1 second");
+  }, 1000);
+
+Example 2: Passing arguments
+  setInterval((msg) => console.log(msg), 2000, "Hello again!");
+
+3. clearTimeout(timerId)
+
+Cancels a timeout BEFORE it runs.
+
+Example:
+  const timerId = setTimeout(() => {
+    console.log("This will never print");
+  }, 3000);
+
+  clearTimeout(timerId);   // cancelled
+
+Example: Cancel on a button click (browser)
+  const id = setTimeout(() => alert("Time up!"), 5000);
+  document.getElementById("cancelBtn").addEventListener("click", () => {
+    clearTimeout(id);
+    console.log("Timer cancelled");
+  });
+
+4. clearInterval(intervalId)
+
+Stops a running interval.
+
+Example: Run 5 times, then stop
+  let count = 0;
+  const intervalId = setInterval(() => {
+    count++;
+    console.log("Count:", count);
+    if (count === 5) {
+      clearInterval(intervalId);
+      console.log("Interval stopped");
+    }
+  }, 1000);
+
+setTimeout vs setInterval
+
+setTimeout   -> runs ONCE after the delay
+setInterval  -> runs REPEATEDLY until clearInterval is called
+
+-----------------------------------------------------
+SUMMARY
+-----------------------------------------------------
+setTimeout         -> run once, later
+clearTimeout       -> cancel that
+setInterval        -> run repeatedly
+clearInterval      -> stop repeating
+requestAnimationFrame -> smooth animations
