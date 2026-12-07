@@ -1,0 +1,146 @@
+# DAY 16 – TYPESCRIPT UTILITY TYPES
+
+1. What are Utility Types?
+
+Utility types are built-in types in TypeScript that help us modify existing types and create new types easily.
+
+They reduce code duplication and make code more reusable.
+
+2. Partial<T>
+
+- Makes all properties of a type optional.
+- We can provide only some properties of an object.
+
+Example:
+
+interface Student {
+    name: string;
+    age: number;
+    course: string;
+}
+
+let student: Partial<Student> = {
+    name: "Bhavana"
+};
+
+3. Required<T>
+
+- Makes all properties of a type mandatory.
+- Converts optional properties into required properties.
+
+interface Employee {
+    name: string;
+    age?: number;
+}
+
+let emp: Required<Employee> = {
+    name: "Rahul",
+    age: 25
+};
+
+4. Readonly<T>
+
+- Makes all properties read-only.
+- We cannot modify their values after initialization.
+
+interface Product {
+    name: string;
+    price: number;
+}
+
+let item: Readonly<Product> = {
+    name: "Laptop",
+    price: 50000
+};
+
+// item.price = 60000; // Error
+
+5. Pick<T, K>
+
+- Selects specific properties from an existing type.
+- Creates a new type containing only selected properties.
+
+interface User {
+    name: string;
+    age: number;
+    email: string;
+}
+
+let user: Pick<User, "name" | "email"> = {
+    name: "Bhavana",
+    email: "bhavana@gmail.com"
+};
+
+6. Omit<T, K>
+
+- Removes specific properties from an existing type.
+- Creates a new type with the remaining properties.
+
+interface User {
+    name: string;
+    age: number;
+    password: string;
+}
+
+let user: Omit<User, "password"> = {
+    name: "Bhavana",
+    age: 22
+};
+
+7. Record<K, T>
+
+- Creates an object type with specific keys and value types.
+- Useful for defining key-value pairs.
+
+type StudentMarks = Record<string, number>;
+
+let marks: StudentMarks = {
+    Maths: 90,
+    Science: 85,
+    English: 95
+};
+
+8. Exclude<T, U>
+
+- Removes types from a union that are assignable to another type.
+
+type A = string | number | boolean;
+
+type B = Exclude<A, string>;
+
+// Result: number | boolean
+
+9. Extract<T, U>
+
+- Extracts only the types that are assignable to another type.
+
+type A = string | number | boolean;
+
+type B = Extract<A, string | number>;
+
+// Result: string | number
+
+10. NonNullable<T>
+
+- Removes null and undefined from a type.
+
+type A = string | number | null | undefined;
+
+type B = NonNullable<A>;
+
+// Result: string | number
+
+CONCLUSION
+
+Utility types help us transform existing types without rewriting the entire type definition.
+
+IMPORTANT UTILITY TYPES:
+1. Partial
+2. Required
+3. Readonly
+4. Pick
+5. Omit
+6. Record
+7. Exclude
+8. Extract
+9. NonNullable
