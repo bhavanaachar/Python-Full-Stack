@@ -1,0 +1,129 @@
+JAVASCRIPT PROMISES - DAY 31
+
+1. PROMISE DEFINITION
+
+A Promise is an OBJECT that represents the eventual completion (success) or failure of an asynchronous operation, and its resulting value.
+
+Real-life example (ordering food):
+
+      You order food  -->  You get a token (PROMISE)
+                                |
+                  +-------------+-------------+
+                  |                           |
+            Food arrives               Kitchen is out of food
+            (FULFILLED)                     (REJECTED)
+
+  Syntax:
+
+      const promise = new Promise((resolve, reject) => {
+        // async work here
+        resolve("success");     // if it worked
+        reject("error");        // if it failed
+      });
+
+      promise
+        .then((value) => console.log(value))    // on success
+        .catch((error) => console.log(error))   // on failure
+        .finally(() => console.log("done"));    // always runs
+
+
+2. THE 4 STATES OF A PROMISE
+  (1) PENDING
+      - Initial state.
+      - The operation is still running.
+      - Neither success nor failure yet.
+
+  (2) FULFILLED  (also called "resolved")
+      - The operation completed successfully.
+      - The promise now holds a VALUE.
+      - Triggers .then()
+
+  (3) REJECTED
+      - The operation failed.
+      - The promise now holds a REASON (error).
+      - Triggers .catch()
+
+  (4) SETTLED
+      - Means the promise is FINISHED (no longer pending).
+      - It is either fulfilled OR rejected.
+      - Once settled, it can NEVER change again.
+      - Triggers .finally()
+
+  Note: Officially the spec has 3 states (pending, fulfilled, rejected). "Settled" is the common 4th term describing a promise that is done, whichever way it ended.
+
+  STATE DIAGRAM
+  -------------
+                      +-----------+
+                      |  PENDING  |
+                      +-----+-----+
+                            |
+              +-------------+-------------+
+              |                           |
+          resolve(value)             reject(error)
+              |                           |
+              v                           v
+        +------------+             +------------+
+        | FULFILLED  |             |  REJECTED  |
+        +-----+------+             +------+-----+
+              |                           |
+              |        .then()            |     .catch()
+              |                           |
+              +-------------+-------------+
+                            |
+                            v
+                      +-----------+
+                      |  SETTLED  |  --> .finally()
+                      +-----------+
+
+
+  QUICK TABLE
+  -----------
+
+  | State     | Meaning              | Value held | Handler    |
+  |-----------|----------------------|------------|------------|
+  | Pending   | Still working        | none yet   | -          |
+  | Fulfilled | Success              | result     | .then()    |
+  | Rejected  | Failure              | error      | .catch()   |
+  | Settled   | Finished (either)    | result/err | .finally() |
+
+
+3. CALLBACK HELL (PYRAMID OF DOOM)
+
+  Callback hell happens when you nest many callbacks inside each other to run async tasks one after another. The code grows sideways into a pyramid shape, becoming hard to read, debug, and maintain.
+
+  Example: get user -> get posts -> get comments -> get likes
+
+      getUser(1, function (user) {
+        getPosts(user.id, function (posts) {
+          getComments(posts[0].id, function (comments) {
+            getLikes(comments[0].id, function (likes) {
+              console.log(likes);
+              // ... and it keeps going deeper
+            }, handleError);
+          }, handleError);
+        }, handleError);
+      }, handleError);
+
+  Shape of the code (the "pyramid of doom"):
+
+      getUser(
+        getPosts(
+          getComments(
+            getLikes(
+              ...
+            )
+          )
+        )
+      )
+
+  Problems:
+    - Hard to read (code drifts to the right).
+    - Error handling must be repeated at every level.
+    - Hard to debug and modify.
+    - Hard to reuse or reorder steps.
+
+4. SUMMARY
+
+  - Promise = object for a future result.
+  - States: Pending -> Fulfilled / Rejected -> Settled.
+  - Callback hell = deeply nested callbacks (pyramid of doom).
