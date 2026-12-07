@@ -1,0 +1,138 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6fb;
+  min-height: 100vh;
+  padding: 50px 20px;
+  text-align: center;
+}
+
+h1 {
+  color: #2d3a8c;
+  margin-bottom: 8px;
+}
+
+.intro {
+  color: #777;
+  margin-bottom: 40px;
+}
+
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.plan {
+  position: relative;
+  background: white;
+  width: 260px;
+  padding: 35px 25px;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.plan:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+}
+
+.plan h2 {
+  color: #333;
+  margin-bottom: 15px;
+}
+
+.price {
+  font-size: 36px;
+  font-weight: bold;
+  color: #2d3a8c;
+  margin-bottom: 20px;
+}
+
+.price span {
+  font-size: 14px;
+  color: #999;
+  font-weight: normal;
+}
+
+.plan ul {
+  list-style: none;
+  margin-bottom: 25px;
+}
+
+.plan li {
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+  color: #555;
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 30px;
+  border: 2px solid #2d3a8c;
+  color: #2d3a8c;
+  text-decoration: none;
+  border-radius: 25px;
+  transition: background 0.3s, color 0.3s;
+}
+
+.btn:hover {
+  background: #2d3a8c;
+  color: white;
+}
+
+/* Highlighted middle plan */
+.popular {
+  background: #2d3a8c;
+  transform: scale(1.08);
+}
+
+.popular:hover {
+  transform: scale(1.08) translateY(-8px);
+}
+
+.popular h2,
+.popular .price,
+.popular li {
+  color: white;
+}
+
+.popular .price span {
+  color: #c5cbf5;
+}
+
+.popular li {
+  border-bottom-color: rgba(255, 255, 255, 0.2);
+}
+
+.popular .btn {
+  background: white;
+  border-color: white;
+  color: #2d3a8c;
+}
+
+.popular .btn:hover {
+  background: #ffd54f;
+  border-color: #ffd54f;
+}
+
+.tag {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ffd54f;
+  color: #333;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 5px 14px;
+  border-radius: 20px;
+}
