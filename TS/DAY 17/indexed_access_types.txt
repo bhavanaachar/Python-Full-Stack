@@ -1,0 +1,99 @@
+DAY 17 - TYPESCRIPT
+TOPIC: KEYOF, TYPEOF AND INDEXED ACCESS TYPES
+
+1. KEYOF OPERATOR
+- keyof is used to get the keys of an object type.
+- It creates a union of the object's property names.
+
+Example:
+type Student = {
+    name: string;
+    age: number;
+    course: string;
+};
+
+type StudentKeys = keyof Student;
+// "name" | "age" | "course"
+
+2. USING KEYOF IN FUNCTIONS
+- keyof helps us create reusable and type-safe functions.
+- It ensures that only existing object keys are accessed.
+
+Example:
+function getValue(obj: Student, key: keyof Student) {
+    return obj[key];
+}
+
+let student: Student = {
+    name: "Bhavana",
+    age: 22,
+    course: "MBA"
+};
+
+console.log(getValue(student, "name")); // Bhavana
+console.log(getValue(student, "age"));  // 22
+
+3. TYPEOF OPERATOR
+- typeof is used to obtain the type of a variable or value.
+- In TypeScript type positions, it helps reuse the type of an existing variable.
+
+Example:
+let username = "Bhavana";
+
+type UserName = typeof username;
+// string
+
+Example with an object:
+const employee = {
+    id: 101,
+    name: "Ravi",
+    isActive: true
+};
+
+type Employee = typeof employee;
+
+4. INDEXED ACCESS TYPES
+- Indexed access types are used to get the type of a particular property from another type.
+- The syntax is TypeName["propertyName"].
+
+Example:
+type Product = {
+    id: number;
+    name: string;
+    price: number;
+};
+
+type ProductName = Product["name"];
+// string
+
+type ProductPrice = Product["price"];
+// number
+
+5. ACCESSING MULTIPLE PROPERTY TYPES
+- We can use a union of keys to get multiple property types.
+
+Example:
+type ProductDetails = Product["name" | "price"];
+// string | number
+
+6. COMBINING KEYOF AND INDEXED ACCESS
+- keyof gives the available keys.
+- Indexed access gets the type of a selected key.
+
+Example:
+type Person = {
+    name: string;
+    age: number;
+};
+
+type PersonKey = keyof Person;
+// "name" | "age"
+
+type PersonValue = Person[keyof Person];
+// string | number
+
+7. IMPORTANT POINTS
+- keyof returns a union of property keys.
+- typeof reuses the type of an existing variable or value.
+- Indexed access uses square brackets to retrieve a property type.
+- These features help avoid repeating types and improve type safety.
