@@ -1,0 +1,59 @@
+Handling promises
+
+Think of ordering food. You order (the promise), and later you either get your food (resolved) or they say "sorry, out of stock" (rejected).
+There are two ways to wait for it.
+
+SETUP (a fake order)
+
+function orderFood() {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => resolve("Pizza"), 1000);
+  });
+}
+
+1. TRADITIONAL WAY: .then()
+
+"Do this THEN that."
+
+orderFood()
+  .then((food) => console.log("Got:", food))
+  .catch((err) => console.log("Problem:", err))
+
+  - .then()    runs if it WORKS
+  - .catch()   runs if it FAILS
+
+
+2. MODERN WAY: async/await
+
+"WAIT here until the food arrives."
+
+async function eat() {
+  try {
+    const food = await orderFood();
+    console.log("Got:", food);
+  } catch (err) {
+    console.log("Problem:", err);
+  }
+}
+
+eat();
+  - async     marks the function as one that waits for things
+  - await     pauses until the promise is done
+  - try/catch handles the errors
+
+
+BOTH GIVE THE SAME OUTPUT
+
+Got: Pizza
+Order finished
+
+
+WHICH ONE TO USE?
+                .then()              async/await
+  Looks like    Chain of steps       Normal top-to-bottom code
+  Errors        .catch()             try/catch
+  Best for      Quick, small tasks   Most real code
+
+IN SHORT
+
+Both do the same job. async/await is just an easier way to write .then(), so use it most of the time.
