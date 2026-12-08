@@ -1,0 +1,95 @@
+day 32- Constructor chaining
+
+1. DEFINITION: CONSTRUCTOR CHAINING
+
+Constructor chaining is the process where one constructor (__init__) calls another constructor, so that the setup code is reused instead of being written again.
+
+In Python it mainly happens between a CHILD class and its PARENT class: the child's __init__ calls the parent's __init__ using super().
+
+Flow:   Child.__init__()  --calls-->  Parent.__init__()
+
+Why use it?
+- Avoid repeating the same code (DRY principle)
+- Parent sets up common data, child adds its own data
+- Keeps initialisation in one place
+
+2. DEFINITION: super() function
+
+super() is a built-in function that gives access to the PARENT class from inside a child class. It lets you call the parent's methods without writing the parent class name.
+
+Syntax:
+    super().__init__(arguments)      # call parent constructor
+    super().method_name()            # call parent method
+
+Benefits:
+- No need to hardcode the parent's name
+- Works correctly with multi-level and multiple inheritance (follows the MRO)
+
+EXAMPLE 1: Person -> Student
+ 
+class Person:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+        print("Person constructor called")
+ 
+ 
+class Student(Person):
+    def __init__(self, name, age, course):
+        super().__init__(name, age)   # chaining to Person
+        self.course = course
+        print("Student constructor called")
+ 
+    def display(self):
+        print("Name  :", self.name)
+        print("Age   :", self.age)
+        print("Course:", self.course)
+ 
+ 
+s = Student("Ravi", 20, "Python")
+s.display()
+ 
+OUTPUT:
+Person constructor called
+Student constructor called
+Name  : Ravi
+Age   : 20
+Course: Python
+ 
+1. Student is the child class, Person is the parent class.
+2. Student("Ravi", 20, "Python") starts the Student constructor first.
+3. super().__init__(name, age) calls the Person constructor,
+   which sets name and age.
+4. Control returns to Student, which sets its own data: course.
+ 
+EXAMPLE 2: Person -> Employee -> Manager
+ 
+class Person:
+    def __init__(self, name):
+        self.name = name
+        print("1. Person")
+ 
+ 
+class Employee(Person):
+    def __init__(self, name, salary):
+        super().__init__(name)
+        self.salary = salary
+        print("2. Employee")
+  
+class Manager(Employee):
+    def __init__(self, name, salary, team):
+        super().__init__(name, salary)
+        self.team = team
+        print("3. Manager")
+  
+m = Manager("Asha", 50000, "Sales")
+ 
+OUTPUT:
+1. Person
+2. Employee
+3. Manager
+
+Manager calls Employee, which calls Person.
+The prints appear from the top parent down, because each
+constructor finishes its work only after its super() call returns.
+ 
