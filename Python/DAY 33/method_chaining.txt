@@ -1,0 +1,72 @@
+Day 33-Method chaining
+
+Method chaining means calling several methods one after another on the same object in a single line, using dots:
+
+    object.method1().method2().method3()
+
+It works because each method RETURNS an object (usually a new value, or self), and the next method is called on that returned object. 
+The result reads like a pipeline, from left to right.
+
+EXAMPLE 1: Strings
+
+Strings are immutable, so every string method returns a NEW string. That makes chaining natural.
+
+Without chaining:
+
+    text = "   hello WORLD   "
+    text = text.strip()
+    text = text.lower()
+    text = text.title()
+    print(text)          # Hello World
+
+With chaining:
+
+    text = "   hello WORLD   "
+    result = text.strip().lower().title()
+    print(result)        # Hello World
+
+How it flows:
+
+    "   hello WORLD   "
+        .strip()  -> "hello WORLD"
+        .lower()  -> "hello world"
+        .title()  -> "Hello World"
+
+EXAMPLE 4: YOUR OWN CLASS 
+To make your own methods chainable, end each one with "return self".
+
+    class Pizza:
+        def __init__(self):
+            self.toppings = []
+
+        def add_cheese(self):
+            self.toppings.append("cheese")
+            return self          # makes chaining possible
+
+        def add_olives(self):
+            self.toppings.append("olives")
+            return self
+
+        def add_corn(self):
+            self.toppings.append("corn")
+            return self
+
+        def show(self):
+            print("Pizza with:", ", ".join(self.toppings))
+
+
+    my_pizza = Pizza()
+    my_pizza.add_cheese().add_olives().add_corn().show()
+    # Pizza with: cheese, olives, corn
+
+PROS AND CONS
+
+PROS:
+  - Short, clean code
+  - Reads like a pipeline
+  - No temporary variables
+
+CONS:
+  - Very long chains are hard to read
+  - Harder to debug (which step failed?)
+  - Breaks if any method returns None
