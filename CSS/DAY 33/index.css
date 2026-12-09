@@ -1,0 +1,113 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background-color: #05050f;
+  /* tiny stars made from gradients */
+  background-image:
+    radial-gradient(1px 1px at 20px 30px, #fff, transparent),
+    radial-gradient(1px 1px at 90px 120px, #fff, transparent),
+    radial-gradient(2px 2px at 160px 60px, #ddd, transparent),
+    radial-gradient(1px 1px at 230px 150px, #fff, transparent),
+    radial-gradient(1px 1px at 300px 20px, #fff, transparent);
+  background-size: 320px 200px;
+}
+
+/* ---------- Container ---------- */
+.solar {
+  position: relative;
+  width: 420px;
+  height: 420px;
+}
+
+/* ---------- Sun ---------- */
+.sun {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 60px;
+  height: 60px;
+  margin: -30px 0 0 -30px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff3b0, #ffb703 60%, #fb8500);
+  box-shadow: 0 0 30px #ffb703, 0 0 70px #fb8500;
+  animation: pulse 3s ease-in-out infinite;
+}
+
+/* ---------- Orbits ---------- */
+.orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  animation: spin linear infinite;
+}
+
+/* size = diameter, margin = -half of size, speed = duration */
+.o1 { width: 110px; height: 110px; margin: -55px 0 0 -55px;   animation-duration: 6s; }
+.o2 { width: 170px; height: 170px; margin: -85px 0 0 -85px;   animation-duration: 10s; }
+.o3 { width: 240px; height: 240px; margin: -120px 0 0 -120px; animation-duration: 16s; }
+.o4 { width: 310px; height: 310px; margin: -155px 0 0 -155px; animation-duration: 24s; }
+.o5 { width: 400px; height: 400px; margin: -200px 0 0 -200px; animation-duration: 36s; }
+
+/* ---------- Planets (sit on top edge of the orbit) ---------- */
+.planet {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.mercury { width: 12px; height: 12px; background: #b0b0b0; }
+.venus   { width: 18px; height: 18px; background: #e8b86d; }
+.earth   { width: 20px; height: 20px; background: radial-gradient(circle at 30% 30%, #6ec6ff, #1565c0); box-shadow: 0 0 10px #4fc3f7; }
+.mars    { width: 16px; height: 16px; background: #d9534f; }
+.jupiter { width: 32px; height: 32px; background: linear-gradient(#e0a96d, #c27c3a, #e0a96d); }
+
+/* ---------- Moon around Earth ---------- */
+.moon-orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  animation: spin 3s linear infinite;
+}
+
+.moon {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  background: #ddd;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* ---------- Animations ---------- */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.12); }
+}
+
+/* Smaller screens */
+@media (max-width: 450px) {
+  .solar { transform: scale(0.75); }
+}
