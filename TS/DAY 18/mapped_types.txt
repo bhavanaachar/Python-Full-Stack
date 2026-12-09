@@ -1,0 +1,115 @@
+DAY 18 – Mapped types
+
+1. What are Mapped Types?
+
+Mapped types allow us to create new types by transforming the properties of an existing type.
+
+They help us modify properties without rewriting the entire type.
+
+Syntax:
+
+type NewType = {
+    [key in ExistingType]: type;
+};
+
+
+2. Basic Example
+
+type Student = {
+    name: string;
+    age: number;
+    course: string;
+};
+
+type StudentOptional = {
+    [key in keyof Student]?: Student[key];
+};
+
+Here:
+- keyof Student gets all property names.
+- key represents each property.
+- ? makes every property optional.
+- Student[key] preserves the original property type.
+
+
+3. Readonly Mapped Type
+
+Readonly makes all properties unchangeable after initialization.
+
+type Student = {
+    name: string;
+    age: number;
+};
+
+type ReadonlyStudent = {
+    readonly [key in keyof Student]: Student[key];
+};
+
+Example:
+
+let s1: ReadonlyStudent = {
+    name: "Bhavana",
+    age: 22
+};
+
+// s1.name = "Ravi";  // Error
+
+
+4. Optional Mapped Type
+
+We can make all properties optional using ?.
+
+type User = {
+    name: string;
+    email: string;
+    age: number;
+};
+
+type OptionalUser = {
+    [key in keyof User]?: User[key];
+};
+
+Example:
+
+let user: OptionalUser = {
+    name: "Bhavana"
+};
+
+All properties are optional.
+
+5. Removing Readonly and Optional
+
+We can remove modifiers using -.
+
+-?  Removes optional.
+-readonly  Removes readonly.
+
+Example:
+
+type User = {
+    readonly name?: string;
+    age?: number;
+};
+
+type RequiredUser = {
+    -readonly [key in keyof User]-?: User[key];
+};
+
+6. Built-in Mapped Utility Types
+
+TypeScript provides built-in utility types based on mapped types.
+
+Partial<T>
+Makes all properties optional.
+
+Required<T>
+Makes all properties required.
+
+Readonly<T>
+Makes all properties readonly.
+
+Pick<T, K>
+Selects specific properties.
+
+Omit<T, K>
+Removes specific properties.
