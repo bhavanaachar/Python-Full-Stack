@@ -1,0 +1,65 @@
+Day 34-MRO (METHOD RESOLUTION ORDER)
+
+DEFINITION
+
+MRO (Method Resolution Order) is the order in which Python searches a class and its parent classes to find a method or attribute.
+The first match wins.
+
+Python 3 calculates this order using the C3 linearization algorithm, which guarantees that:
+  * a child always comes before its parents
+  * parents keep their left-to-right order
+  * each class appears only once
+
+Check it with:  ClassName.mro()  or  ClassName.__mro__
+
+
+EXAMPLE 1 : MULTIPLE INHERITANCE
+
+    class Father:
+        def skill(self):
+            print("Gardening")
+
+    class Mother:
+        def skill(self):
+            print("Cooking")
+
+    class Child(Father, Mother):
+        pass
+
+    Child().skill()      # Gardening
+    print(Child.mro())
+    # [Child, Father, Mother, object]
+
+Explanation:
+    Father is listed first, so Python checks it before Mother.
+
+
+EXAMPLE 2 : DIAMOND PROBLEM
+
+            A
+           / \
+          B   C
+           \ /
+            D
+
+    class A:
+        def show(self):
+            print("A")
+
+    class B(A):
+        pass
+
+    class C(A):
+        def show(self):
+            print("C")
+
+    class D(B, C):
+        pass
+
+    D().show()           # C
+    print(D.mro())
+    # [D, B, C, A, object]
+
+Explanation:
+    B has no show(), so Python moves on to C, not A.
+    A parent (A) is never checked before all of its children (B and C) have been checked.
