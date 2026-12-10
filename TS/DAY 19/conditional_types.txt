@@ -1,0 +1,142 @@
+DAY 19 – CONDITIONAL TYPES IN TYPESCRIPT
+
+1. What are Conditional Types?
+
+Conditional types allow us to select a type based on a condition.
+
+They work like if-else statements for types.
+
+SYNTAX:
+
+type Result = Condition extends Type1
+    ? Type2
+    : Type3;
+
+
+2. Basic Example
+
+type Check<T> = T extends string
+    ? "Yes"
+    : "No";
+
+type A = Check<string>;
+type B = Check<number>;
+
+A = "Yes"
+B = "No"
+
+3. Conditional Types with Union
+
+type Check<T> = T extends string
+    ? "String"
+    : "Other";
+
+type Result = Check<string | number>;
+
+Result = "String" | "Other"
+
+NOTE:
+Conditional types distribute over union types when the checked type is a naked type parameter.
+
+
+4. Exclude Using Conditional Types
+
+type MyExclude<T, U> =
+    T extends U ? never : T;
+
+type Result = MyExclude<string | number | boolean, number>;
+
+Result = string | boolean
+
+Explanation:
+
+- string is not number, so string remains.
+- number matches, so it becomes never.
+- boolean is not number, so boolean remains.
+
+
+5. Extract Using Conditional Types
+
+Extract selects types that match a condition.
+
+Example:
+
+type MyExtract<T, U> =
+    T extends U ? T : never;
+
+type Result = MyExtract<string | number | boolean, number>;
+
+Result = number
+
+
+6. NonNullable Using Conditional Types
+
+Removes null and undefined from a type.
+
+Example:
+
+type MyNonNullable<T> =
+    T extends null | undefined ? never : T;
+
+type Result = MyNonNullable<string | null | undefined>;
+
+Result = string
+
+
+7. Conditional Types with Objects
+
+type Check<T> =
+    T extends { name: string }
+    ? "Has Name"
+    : "No Name";
+
+type A = Check<{ name: string; age: number }>;
+
+type B = Check<{ age: number }>;
+
+A = "Has Name"
+B = "No Name"
+
+
+8. Nested Conditional Types
+
+We can use multiple conditions inside conditional types.
+
+Example:
+
+type Check<T> =
+    T extends string ? "String" :
+    T extends number ? "Number" :
+    T extends boolean ? "Boolean" :
+    "Other";
+
+type A = Check<string>;
+type B = Check<number>;
+type C = Check<boolean>;
+type D = Check<object>;
+
+
+9. infer Keyword
+
+The infer keyword allows us to extract a type inside a conditional type.
+
+Example:
+
+type GetReturnType<T> =
+    T extends (...args: any[]) => infer R
+    ? R
+    : never;
+
+function add(a: number, b: number): number {
+    return a + b;
+}
+
+type Result = GetReturnType<typeof add>;
+
+Result = number
+
+Explanation:
+
+- infer R extracts the return type.
+- The function returns number.
+- Therefore, Result becomes number.
