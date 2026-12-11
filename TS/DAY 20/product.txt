@@ -1,0 +1,125 @@
+1. ORIGINAL PRODUCT TYPE
+
+type Product = {
+    id: number;
+    name: string;
+    price: number;
+    category: string;
+};
+
+let p1: Product = {
+    id: 101,
+    name: "Laptop",
+    price: 50000,
+    category: "Electronics"
+};
+
+Explanation:
+All properties are required.
+
+
+2. PARTIAL<T>
+
+Partial makes all properties optional.
+
+Syntax:
+
+type NewType = Partial<ExistingType>;
+
+Example:
+
+type OptionalProduct = Partial<Product>;
+
+let p2: OptionalProduct = {
+    name: "Mobile"
+};
+
+Explanation:
+
+- All properties become optional.
+- We can provide only selected properties.
+- We don't need to provide every property.
+
+3. READONLY<T>
+
+Readonly makes all properties readonly.
+
+Syntax:
+
+type NewType = Readonly<ExistingType>;
+
+Example:
+
+type ReadonlyProduct = Readonly<Product>;
+
+let p3: ReadonlyProduct = {
+    id: 102,
+    name: "Tablet",
+    price: 30000,
+    category: "Electronics"
+};
+
+// Not allowed
+
+p3.price = 35000;
+
+Explanation:
+
+- All properties become readonly.
+- We cannot modify their values after initialization.
+- TypeScript gives a compile-time error.
+
+4. COMPLETE CODE
+
+type Product = {
+    id: number;
+    name: string;
+    price: number;
+    category: string;
+};
+
+// PARTIAL
+
+type OptionalProduct = Partial<Product>;
+
+let p1: OptionalProduct = {
+    name: "Laptop"
+};
+
+// READONLY
+
+type ReadonlyProduct = Readonly<Product>;
+
+let p2: ReadonlyProduct = {
+    id: 101,
+    name: "Mobile",
+    price: 20000,
+    category: "Electronics"
+};
+
+console.log(p1);
+console.log(p2);
+
+
+5. DIFFERENCE
+
+Product:
+All properties required.
+
+Partial<Product>:
+All properties optional.
+
+Readonly<Product>:
+All properties cannot be modified.
+
+6. IMPORTANT POINTS
+
+Partial<T>  = Makes properties optional.
+
+Readonly<T> = Makes properties readonly.
+
+Both are built-in TypeScript Utility Types.
+
+They do not change the original Product type.
+
+They create new types based on Product.
