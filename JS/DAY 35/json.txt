@@ -1,0 +1,143 @@
+JAVASCRIPT - DAY 35 : JSON
+
+1. WHAT IS JSON?
+
+JSON stands for JavaScript Object Notation.
+
+It is a lightweight TEXT format used to store and exchange data, mostly between a client (browser) and a server.
+
+  - Easy for humans to read and write.
+  - Easy for machines to parse and generate.
+  - Language independent (used in Python, Java, PHP, Django etc., not only JavaScript).
+  - File extension: .json
+
+
+2. WHY DO WE USE JSON?
+
+  - To send data from the browser to the server.
+  - To receive data from the server (APIs).
+  - To store data (config files, localStorage).
+
+Example: When you log in, your browser may send {"username": "ravi", "password": "1234"} to the server, and the server replies with JSON data.
+
+
+3. JSON SYNTAX RULES
+
+  - Data is written in KEY : VALUE pairs.
+  - Keys MUST be in DOUBLE QUOTES  " "
+  - String values MUST be in DOUBLE QUOTES (not single).
+  - Pairs are separated by commas.
+  - { }  holds an object
+  - [ ]  holds an array
+  - NO trailing comma after the last item.
+  - NO comments allowed.
+
+Example:
+    {
+        "name": "Ravi",
+        "age": 21,
+        "isStudent": true,
+        "skills": ["HTML", "CSS", "JS"],
+        "address": {
+            "city": "Bengaluru",
+            "pin": 560001
+        },
+        "phone": null
+    }
+
+
+4. JSON DATA TYPES
+ALLOWED                     NOT ALLOWED
+-------------------         ---------------------
+String  "hello"             function
+Number  10, 3.5             undefined
+Boolean true / false        Date object (only as string)
+null                        Symbol
+Object  { }                 comments
+Array   [ ]                 single quotes 'text'
+
+
+5. JSON vs JAVASCRIPT OBJECT
+
+JavaScript Object:
+    let student = { name: 'Ravi', age: 21 };
+
+JSON (string):
+    '{"name": "Ravi", "age": 21}'
+
+Differences:
+  JS Object                  JSON
+  -----------------------    -----------------------
+  Keys need not be quoted    Keys must be in " "
+  ' ' or " " for strings     Only " " for strings
+  Can hold functions         Cannot hold functions
+  It is a real object        It is just a STRING (text)
+  Used inside JS code        Used to transfer/store data
+
+
+6. JSON.stringify()  -> JS Object to JSON String
+
+Converts a JavaScript object/array into a JSON string. Used when SENDING data to a server or storing it.
+
+    let student = { name: "Ravi", age: 21 };
+
+    let jsonData = JSON.stringify(student);
+
+    console.log(jsonData);
+    // {"name":"Ravi","age":21}
+
+    console.log(typeof jsonData);
+    // string
+
+Pretty printing (with spaces):
+    JSON.stringify(student, null, 2);
+    // {
+    //   "name": "Ravi",
+    //   "age": 21
+    // }
+
+NOTE: Functions and undefined values are skipped.
+    let obj = { a: 1, b: undefined, c: function(){} };
+    JSON.stringify(obj);   // {"a":1}
+
+
+7. JSON.parse()  -> JSON String to JS Object
+
+Converts a JSON string back into a JavaScript object. Used when RECEIVING data from a server.
+
+    let jsonData = '{"name":"Ravi","age":21}';
+
+    let student = JSON.parse(jsonData);
+
+    console.log(student.name);   // Ravi
+    console.log(typeof student); // object
+
+Parsing an array:
+    let data = '["HTML", "CSS", "JS"]';
+    let skills = JSON.parse(data);
+    console.log(skills[2]);      // JS
+
+
+8. EASY WAY TO REMEMBER
+
+   JS Object  ---- JSON.stringify() ---->  JSON String
+   JS Object  <---- JSON.parse() --------  JSON String
+
+   stringify = make it a STRING (send / store)
+   parse     = read the string back (receive / use)
+
+9. JSON WITH fetch() (API)
+
+Getting data from an API:
+
+    fetch("https://jsonplaceholder.typicode.com/users")
+        .then(function(response) {
+            return response.json();   // converts JSON to JS object
+        })
+        .then(function(data) {
+            console.log(data[0].name);
+        })
+        .catch(function(error) {
+            console.log("Error:", error);
+        });
+        
