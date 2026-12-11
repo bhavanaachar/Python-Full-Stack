@@ -1,0 +1,112 @@
+PYTHON - MAGIC METHODS
+
+WHAT ARE MAGIC METHODS?
+
+Magic methods (also called DUNDER methods, short for "double underscore") are special methods whose names start and end with __ (two underscores).
+
+You don't usually call them yourself. Python calls them automatically when you use things like print(), +, len() or == on your objects.
+
+
+1. __init__  (Constructor)
+
+Runs automatically when an object is created.
+
+    class Student:
+        def __init__(self, name, marks):
+            self.name = name
+            self.marks = marks
+
+    s = Student("Ravi", 85)
+
+
+2. __str__ and __repr__  
+
+__str__  -> used by print() and str()
+__repr__ -> used in the shell and for debugging
+
+    class Student:
+        def __init__(self, name, marks):
+            self.name = name
+            self.marks = marks
+
+        def __str__(self):
+            return f"{self.name} scored {self.marks}"
+
+        def __repr__(self):
+            return f"Student('{self.name}', {self.marks})"
+
+    s = Student("Ravi", 85)
+    print(s)        # Ravi scored 85
+
+NOTE: Without __str__, print(s) shows something like
+      <__main__.Student object at 0x...>
+
+
+3. __len__ 
+
+    class Classroom:
+        def __init__(self, students):
+            self.students = students
+
+        def __len__(self):
+            return len(self.students)
+
+    c = Classroom(["Ravi", "Anu", "Kiran"])
+    print(len(c))   # 3
+
+
+4. __add__  
+
+    class Marks:
+        def __init__(self, value):
+            self.value = value
+
+        def __add__(self, other):
+            return Marks(self.value + other.value)
+
+    total = Marks(40) + Marks(45)
+    print(total.value)   # 85
+
+
+5. __eq__ and __lt__ 
+
+    class Student:
+        def __init__(self, name, marks):
+            self.name = name
+            self.marks = marks
+
+        def __eq__(self, other):
+            return self.marks == other.marks
+
+        def __lt__(self, other):
+            return self.marks < other.marks
+
+    a = Student("Ravi", 85)
+    b = Student("Anu", 90)
+    print(a == b)   # False
+    print(a < b)    # True
+
+
+6. __getitem__ 
+
+    class Classroom:
+        def __init__(self, students):
+            self.students = students
+
+        def __getitem__(self, index):
+            return self.students[index]
+
+    c = Classroom(["Ravi", "Anu", "Kiran"])
+    print(c[1])   # Anu
+
+                  QUICK REFERENCE
+Magic Method                  Triggered By
+__init__                      Creating an object
+__str__                       print(obj), str(obj)
+__repr__                      Shell display, repr(obj)
+__len__                       len(obj)
+__add__, __sub__, __mul__     +, -, *
+__eq__, __lt__, __gt__        ==, <, >
+__getitem__                   obj[key]
+__contains__                  x in obj
+__call__                      obj()  (call object like a function)
