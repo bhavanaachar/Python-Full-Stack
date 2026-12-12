@@ -1,0 +1,139 @@
+DAY 21: TYPESCRIPT DECORATORS
+
+1. WHAT ARE DECORATORS?
+
+Decorators are special functions used to modify or extend the behaviour of classes and class members.
+
+They are applied using the @ symbol.
+
+Decorators can be used with:
+1. Classes
+2. Methods
+3. Getters
+4. Setters
+5. Properties 
+
+2. WHY DO WE USE DECORATORS?
+
+1. To add extra functionality.
+2. To modify class behaviour.
+3. To avoid repeating code.
+4. To perform logging and validation.
+5. To add metadata or framework functionality.
+
+3. CLASS DECORATORS
+
+A class decorator is applied to a class.
+
+Example:
+
+function MyDecorator(value: Function, context: ClassDecoratorContext) {
+    console.log("Class Decorator Applied");
+}
+
+@MyDecorator
+class Student {
+    name = "Bhavana";
+}
+
+OUTPUT:
+
+Class Decorator Applied
+
+
+4. METHOD DECORATORS
+
+A method decorator is applied to a class method.
+
+Example:
+
+function LogMethod(
+    value: Function,
+    context: ClassMethodDecoratorContext
+) {
+    console.log("Method Decorator Applied");
+}
+
+class Student {
+
+    @LogMethod
+    display() {
+        console.log("Hello Student");
+    }
+
+}
+
+let s = new Student();
+s.display();
+
+OUTPUT:
+
+Method Decorator Applied
+Hello Student
+
+
+5. DECORATOR FACTORY
+
+A decorator factory is a function that returns a decorator.
+
+It allows us to pass arguments to decorators.
+
+Example:
+
+function Message(msg: string) {
+
+    return function(
+        value: Function,
+        context: ClassMethodDecoratorContext
+    ) {
+        console.log(msg);
+    }
+
+}
+
+class Student {
+
+    @Message("Welcome to TypeScript")
+    display() {
+        console.log("Student Details");
+    }
+
+}
+
+OUTPUT:
+
+Welcome to TypeScript
+
+
+6. MULTIPLE DECORATORS
+
+We can apply multiple decorators to the same class or method.
+
+Example:
+
+function First(
+    value: Function,
+    context: ClassMethodDecoratorContext
+) {
+    console.log("First Decorator");
+}
+
+function Second(
+    value: Function,
+    context: ClassMethodDecoratorContext
+) {
+    console.log("Second Decorator");
+}
+
+class Student {
+
+    @First
+    @Second
+    display() {
+        console.log("Hello");
+    }
+
+}
+
+NOTE:
+Decorators are evaluated from top to bottom, but applied in reverse order.
