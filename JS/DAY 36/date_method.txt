@@ -1,0 +1,87 @@
+DAY 36 - JAVASCRIPT: DATE METHOD
+
+1. DATE CONSTRUCTOR
+
+Definition: Creates a Date object that holds a single moment in time.
+
+Examples:
+new Date();                       // current date & time
+new Date("2026-12-12");           // from a string
+new Date(2026, 11, 12, 9, 30);    // year, month (0-11), day, hour, minute
+new Date(0);                      // from milliseconds since 1 Jan 1970
+
+
+2. GETTER METHODS
+
+Definition: Getters read one part of a date.
+
+Sample date: const d = new Date("2026-12-12T09:34:20");
+
+getFullYear()     Returns the 4-digit year
+                  d.getFullYear()      -> 2026
+
+getMonth()        Returns the month, 0 to 11
+                  d.getMonth()         -> 11
+
+getDate()         Returns the day of the month, 1 to 31
+                  d.getDate()          -> 12
+
+getDay()          Returns the day of the week, 0 (Sun) to 6 (Sat)
+                  d.getDay()           -> 6
+
+getHours()        Returns the hour, 0 to 23
+                  d.getHours()         -> 9
+
+getMinutes()      Returns the minutes, 0 to 59
+                  d.getMinutes()       -> 34
+
+getSeconds()      Returns the seconds, 0 to 59
+                  d.getSeconds()       -> 20
+
+getMilliseconds() Returns the milliseconds, 0 to 999
+                  d.getMilliseconds()  -> 0
+
+getTime()         Returns the milliseconds since 1 Jan 1970
+                  d.getTime()          -> 1796000060000 (approx.)
+
+
+3. SETTER METHODS
+
+Definition: Setters change one part of an existing date.
+
+Sample date: const d = new Date("2026-12-12T09:34:20");
+
+setFullYear(y)       Sets the year
+                     d.setFullYear(2027)   -> year becomes 2027
+
+setMonth(m)          Sets the month, 0 to 11
+                     d.setMonth(0)         -> January
+
+setDate(n)           Sets the day of the month
+                     d.setDate(25)         -> 25th
+
+setHours(h)          Sets the hour
+                     d.setHours(18)        -> 6 PM
+
+setMinutes(m)        Sets the minutes
+                     d.setMinutes(45)      -> :45
+
+setSeconds(s)        Sets the seconds
+                     d.setSeconds(30)      -> :30
+
+setMilliseconds(ms)  Sets the milliseconds
+                     d.setMilliseconds(500) -> .500
+
+setTime(ms)          Sets the date from milliseconds since 1970
+                     d.setTime(0)          -> 1 Jan 1970
+
+
+4. NOTES
+
+- A setter changes the original date.
+- Values that overflow roll over to the next unit:
+
+    const d = new Date(2026, 11, 31);
+    d.setDate(d.getDate() + 1);   // rolls over to 1 Jan 2027
+
+- Months start at 0, so January is 0 and December is 11.
