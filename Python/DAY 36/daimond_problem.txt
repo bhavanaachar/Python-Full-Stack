@@ -1,0 +1,75 @@
+THE DIAMOND PROBLEM
+
+WHAT IS IT?
+It happens in multiple inheritance, when a class inherits from two classes that both inherit from the same parent. If both override a method, which version should the child get?
+
+          A
+         / \
+        B   C
+         \ /
+          D
+
+
+EXAMPLE
+
+class A:
+    def show(self):
+        print("A")
+
+class B(A):
+    def show(self):
+        print("B")
+
+class C(A):
+    def show(self):
+        print("C")
+
+class D(B, C):
+    pass
+
+D().show()
+
+print([cls.__name__ for cls in D.__mro__])
+
+OUTPUT:
+B
+['D', 'B', 'C', 'A', 'object']
+
+
+HOW PYTHON SOLVES IT: MRO
+
+MRO = Method Resolution Order. Python uses the C3 linearization algorithm. In this example:
+1. The child is checked before its parents.
+2. Parents are checked from left to right, as written in D(B, C).
+3. The shared parent A is checked after both B and C, and only once.
+
+USING super()
+
+super() calls the NEXT class in the MRO, not always the direct parent.
+
+class A:
+    def show(self):
+        print("A")
+
+class B(A):
+    def show(self):
+        print("B")
+        super().show()
+
+class C(A):
+    def show(self):
+        print("C")
+        super().show()
+
+class D(B, C):
+    def show(self):
+        print("D")
+        super().show()
+
+D().show()
+
+OUTPUT:
+D
+B
+C
+A
