@@ -1,0 +1,80 @@
+DJANGO - DAY 2: INSTALLATION
+
+STEP 1: Check Python and pip
+
+Windows:
+    py --version
+    py -m pip --version
+
+STEP 2: Create a project folder
+
+    cd django
+
+STEP 3: Create a virtual environment
+
+This keeps this project's packages separate from other projects.
+
+Windows:
+    py -m venv venv
+
+STEP 4: Activate the virtual environment
+
+Windows (Command Prompt):
+    venv\Scripts\activate
+
+You should now see (venv) at the start of the line. From here on, "python" works on all systems.
+
+STEP 5: Install Django
+
+    python -m pip install --upgrade pip
+    python -m pip install Django
+
+
+STEP 6: Check the installation
+
+    python -m django --version
+
+
+STEP 7: Create a project
+
+Note the dot at the end. It creates the project in the current folder.
+
+    django-admin startproject myproject
+
+
+STEP 8: Run the development server
+
+    python manage.py migrate
+    python manage.py runserver
+
+Open http://127.0.0.1:8000/ in your browser. You should see the Django welcome page. Press CTRL + C to stop the server.
+
+
+STEP 9: Create your first app
+
+    python manage.py startapp myapp
+
+Then open mysite/settings.py and add 'myapp' to the list:
+
+    INSTALLED_APPS = [
+        # keep the existing lines
+        'myapp',
+    ]
+
+FOLDER STRUCTURE
+----------------
+django_course/
+    manage.py        -> runs project commands
+    mysite/
+        settings.py  -> project settings
+        urls.py      -> URL routes
+        asgi.py      -> async server entry point
+        wsgi.py      -> server entry point
+    myapp/
+        models.py    -> database tables
+        views.py     -> page logic
+        admin.py     -> admin panel setup
+        apps.py      -> app configuration
+        tests.py     -> tests
+        migrations/  -> database changes
+    venv/            -> virtual environment
