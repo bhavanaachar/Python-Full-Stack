@@ -1,0 +1,61 @@
+DAY 37 OF JAVASCRIPT - MATH PROPERTIES AND METHODS
+
+Math is a built-in object used for mathematical work.
+PROPERTY = a fixed value (no brackets):   Math.PI
+METHOD   = a function (uses brackets):    Math.round(4.7)
+
+PART A - PROPERTIES
+
+1. Math.E
+   Definition: Euler's number, the base of natural logarithms.
+   Example:    Math.E          // 2.718281828459045
+
+2. Math.PI
+   Definition: Circumference of a circle divided by its diameter.
+   Example:    Math.PI         // 3.141592653589793
+
+PART B - METHODS
+
+ROUNDING
+
+1. Math.round(x): Rounds to the nearest integer.
+   Example:    Math.round(4.6)          // 5
+
+2. Math.ceil(x): Rounds up.
+   Example:    Math.ceil(4.1)           // 5
+
+3. Math.floor(x): Rounds down.
+   Example:    Math.floor(4.9)          // 4
+
+4. Math.trunc(x): Removes the decimal part.
+   Example:    Math.trunc(-4.9)         // -4
+
+POWERS AND ROOTS
+
+6. Math.pow(x, y): x raised to the power y.
+   Example:    Math.pow(2, 4)           // 16
+
+7. Math.sqrt(x): Square root.
+   Example:    Math.sqrt(49)            // 7
+
+8. Math.cbrt(x): Cube root.
+   Example:    Math.cbrt(64)            // 4
+
+9. Math.hypot(a, b, ...): Square root of the sum of squares.
+   Example:    Math.hypot(3, 4)         // 5
+
+COMPARING AND SIGN
+
+10. Math.min(a, b, ...): Smallest value.
+    Example:    Math.min(8, 2, 6)       // 2
+
+11. Math.max(a, b, ...): Largest value.
+    Example:    Math.max(8, 2, 6)       // 8
+
+12. Math.abs(x): Positive (absolute) value.
+    Example:    Math.abs(-12)           // 12
+
+RANDOM
+
+14. Math.random(): Random number from 0 up to, but not including, 1.
+    Example:    Math.floor(Math.random() * 10)   // 0 to 9
