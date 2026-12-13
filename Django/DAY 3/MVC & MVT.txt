@@ -1,0 +1,147 @@
+DJANGO – DAY 3: MVC AND MVT ARCHITECTURE
+
+1. WHAT IS MVC?
+
+MVC stands for:
+
+M – Model
+V – View
+C – Controller
+
+MVC is a software architectural pattern used to organize an application into three components.
+
+1. MODEL
+- Handles data and database operations.
+- Responsible for storing and retrieving data.
+
+2. VIEW
+- Handles the user interface.
+- Displays information to the user.
+
+3. CONTROLLER
+- Acts as an intermediate between Model and View.
+- Receives user requests.
+- Processes the request and communicates with Model and View.
+
+MVC WORKING:
+
+User
+  |
+  v
+Controller
+  |
+  v
+Model
+  |
+  v
+Controller
+  |
+  v
+View
+  |
+  v
+User
+
+2. WHAT IS MVT?
+
+MVT stands for:
+
+M – Model
+V – View
+T – Template
+
+MVT is the architectural pattern used by Django.
+
+It separates an application into three components.
+
+1. MODEL
+- Handles database-related operations.
+- Defines the structure of data.
+- Uses Django ORM to interact with databases.
+
+2. VIEW
+- Handles incoming HTTP requests.
+- Contains application logic.
+- Retrieves data from the Model.
+- Sends data to the Template.
+- Returns an HTTP response.
+
+3. TEMPLATE
+- Handles the presentation layer.
+- Displays data to the user.
+- Usually written using HTML and Django Template Language (DTL).
+
+3. HOW MVT WORKS IN DJANGO
+
+STEP 1:
+User sends a request through the browser.
+
+STEP 2:
+Django URL Dispatcher checks urls.py and identifies the matching View.
+
+STEP 3:
+View receives the request.
+
+STEP 4:
+View communicates with the Model if database information is required.
+
+STEP 5:
+Model retrieves or updates the database.
+
+STEP 6:
+View sends data to the Template.
+
+STEP 7:
+Template generates HTML.
+
+STEP 8:
+Django returns an HTTP response to the browser.
+
+MVT FLOW:
+
+USER
+  |
+  v
+URLS.PY
+  |
+  v
+VIEW.PY
+  |
+  v
+MODEL.PY
+  |
+  v
+DATABASE
+  |
+  v
+VIEW.PY
+  |
+  v
+TEMPLATE
+  |
+  v
+HTML RESPONSE
+  |
+  v
+USER
+
+4. DIFFERENCE BETWEEN MVC AND MVT
+
+MVC:
+1. MVC stands for Model View Controller.
+2. Uses Controller to handle user requests.
+3. View handles the user interface.
+4. Model handles data and database operations.
+
+MVT:
+1. MVT stands for Model View Template.
+2. Django uses MVT architecture.
+3. View handles request processing and application logic.
+4. Template handles the user interface.
+5. Model handles database operations.
+
+5. MVC VS MVT MAPPING
+
+MVC MODEL      = MVT MODEL
+MVC VIEW       = MVT TEMPLATE
+MVC CONTROLLER = MVT VIEW
