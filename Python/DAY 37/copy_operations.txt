@@ -1,0 +1,150 @@
+PYTHON – COPY OPERATIONS
+
+1. WHAT ARE COPY OPERATIONS?
+
+Copy operations are used to create copies of existing objects in Python.
+
+Python provides two main types of copying:
+
+1. Shallow Copy
+2. Deep Copy
+
+To perform these operations, we use the copy module.
+
+SYNTAX:
+
+import copy
+
+2. SHALLOW COPY
+
+DEFINITION:
+
+Shallow copy creates a new outer object, but the elements inside it are shared with the original object.
+
+In simple words:
+- A new outer object is created.
+- Nested objects are not copied.
+- Both objects refer to the same nested objects.
+
+EXAMPLE:
+
+import copy
+
+a = [[10, 20], [30, 40]]
+
+b = copy.copy(a)
+
+print(a)
+print(b)
+
+OUTPUT:
+
+[[10, 20], [30, 40]]
+[[10, 20], [30, 40]]
+
+CHECK ID:
+
+print(id(a))
+print(id(b))
+
+OUTPUT:
+Different IDs
+
+EXAMPLE 2:
+
+import copy
+
+a = [[10, 20], [30, 40]]
+
+b = copy.copy(a)
+
+b[0][0] = 100
+
+print("Original:", a)
+print("Copied:", b)
+
+OUTPUT:
+
+Original: [[100, 20], [30, 40]]
+Copied: [[100, 20], [30, 40]]
+
+EXPLANATION:
+
+- Outer lists are different.
+- Inner lists are shared.
+- Changing an inner element affects both lists.
+
+3. DEEP COPY
+
+DEFINITION:
+
+Deep copy creates a completely independent copy of an object, including its nested objects.
+
+In simple words:
+- New outer object is created.
+- New nested objects are also created.
+- Changes in one object do not affect the other.
+
+EXAMPLE:
+
+import copy
+
+a = [[10, 20], [30, 40]]
+
+b = copy.deepcopy(a)
+
+b[0][0] = 100
+
+print("Original:", a)
+print("Copied:", b)
+
+OUTPUT:
+
+Original: [[10, 20], [30, 40]]
+Copied: [[100, 20], [30, 40]]
+
+EXPLANATION:
+
+- Original list remains unchanged.
+- Copied list is independent.
+- Nested objects are also copied.
+
+4. NORMAL ASSIGNMENT VS SHALLOW COPY VS DEEP COPY
+
+NORMAL ASSIGNMENT:
+
+a = [10, 20, 30]
+b = a
+
+- No new list is created.
+- Both variables refer to the same object.
+
+SHALLOW COPY:
+
+b = copy.copy(a)
+
+- Creates a new outer object.
+- Nested objects are shared.
+
+DEEP COPY:
+
+b = copy.deepcopy(a)
+
+- Creates a new outer object.
+- Nested objects are copied recursively.
+
+5. DIFFERENCE BETWEEN SHALLOW COPY AND DEEP COPY
+
+SHALLOW COPY:
+
+1. Creates a new outer object.
+2. Nested objects are shared.
+3. Changes to nested mutable objects affect both.
+4. Uses copy.copy().
+
+DEEP COPY:
+
+1. Creates a new outer object.
+2. Nested objects are copied.
+3. Changes to copied nested mutable objects do not affect the original.
+4. Uses copy.deepcopy().
