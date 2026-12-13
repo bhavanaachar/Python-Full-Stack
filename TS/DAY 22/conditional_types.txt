@@ -1,0 +1,87 @@
+DAY 22 – TYPESCRIPT CONDITIONAL TYPES
+
+1. WHAT ARE CONDITIONAL TYPES?
+
+- Conditional types allow us to select a type based on a condition.
+- They work like if-else statements but operate on types.
+
+SYNTAX:
+
+type Result = Condition extends Type1 ? Type2 : Type3;
+
+2. BASIC EXAMPLE
+
+type Check<T> = T extends string ? "Yes" : "No";
+
+let a: Check<string> = "Yes";
+let b: Check<number> = "No";
+
+EXPLANATION:
+- If T is a string, the result is "Yes".
+- Otherwise, the result is "No".
+
+3. CONDITIONAL TYPE WITH NUMBER
+
+type CheckNumber<T> = T extends number ? true : false;
+
+type A = CheckNumber<number>;
+type B = CheckNumber<string>;
+
+A = true
+B = false
+
+4. CONDITIONAL TYPES WITH GENERICS
+
+type Message<T> = T extends string ? string : number;
+
+let msg1: Message<string> = "Hello";
+let msg2: Message<boolean> = 100;
+
+EXPLANATION:
+- When T is string, the result is string.
+- Otherwise, the result is number.
+
+5. NESTED CONDITIONAL TYPES
+
+We can use multiple conditions inside a conditional type.
+
+type Check<T> =
+    T extends string ? "String" :
+    T extends number ? "Number" :
+    T extends boolean ? "Boolean" :
+    "Other";
+
+type A = Check<string>;
+type B = Check<number>;
+type C = Check<boolean>;
+type D = Check<object>;
+
+RESULT:
+A = "String"
+B = "Number"
+C = "Boolean"
+D = "Other"
+
+6. CONDITIONAL TYPES WITH INFER
+
+- The infer keyword allows TypeScript to extract a type from another type.
+- It is commonly used inside conditional types.
+
+EXAMPLE:
+
+type GetReturnType<T> =
+    T extends (...args: any[]) => infer R ? R : never;
+
+function add(a: number, b: number): number {
+    return a + b;
+}
+
+type Result = GetReturnType<typeof add>;
+
+RESULT:
+Result = number
+
+EXPLANATION:
+- typeof add gets the function type.
+- infer R extracts the return type.
+- The return type of add is number.
