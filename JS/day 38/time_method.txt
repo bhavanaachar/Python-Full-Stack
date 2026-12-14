@@ -1,0 +1,54 @@
+DAY 38 OF JAVASCRIPT : TIME METHODS
+
+Time methods belong to the Date object. They let you read, change and display hours, minutes, seconds and milliseconds.
+
+
+1. CREATING A DATE
+
+const now = new Date();                  // current date and time
+
+// (year, monthIndex, day, hours, minutes, seconds, ms)
+const d = new Date(2026, 11, 14, 9, 4, 30, 250);
+
+Note: months start at 0, so 11 means December. All examples below use "d" and Indian Standard Time (IST).
+
+
+2. GET METHODS (read the time)
+
+d.getHours();            // 9      (0 to 23)
+d.getMinutes();          // 4      (0 to 59)
+d.getSeconds();          // 30     (0 to 59)
+d.getMilliseconds();     // 250    (0 to 999)
+d.getTime();             // ms since 1 January 1970 UTC
+d.getTimezoneOffset();   // -330   (UTC minus local, in minutes)
+
+
+3. SET METHODS (change the time)
+
+const t = new Date(2026, 11, 14, 9, 0, 0);
+
+t.setHours(15);          // 15:00:00
+t.setMinutes(45);        // 15:45:00
+t.setSeconds(20);        // 15:45:20
+t.setMilliseconds(500);  // 15:45:20.500
+t.setHours(10, 30, 0);   // 10:30:00 (set several at once)
+
+Extra values roll over automatically:
+t.setMinutes(75);        // 11:15:00
+
+Set methods change the original object and return
+the new timestamp.
+
+4. DISPLAYING TIME
+
+d.toTimeString();
+// "09:04:30 GMT+0530 (India Standard Time)"
+
+d.toLocaleTimeString("en-US");
+// "9:04:30 AM"
+
+d.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" });
+// "09:04 AM"
+
+d.toLocaleTimeString("en-GB");
+// "09:04:30"
