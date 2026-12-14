@@ -1,0 +1,201 @@
+# FOLDER STRUCTURE OF A DJANGO PROJECT
+
+1. What is Django Project Structure?
+
+A Django project contains multiple files and folders. Each file has a specific responsibility.
+
+Django automatically creates the basic folder structure when we create a project.
+
+2. Creating a Django Project
+
+Command:
+
+django-admin startproject myproject
+
+Move into the project:
+
+cd myproject
+
+Run the server:
+
+python manage.py runserver
+
+## 3. Django Project Folder Structure
+
+myproject/
+│
+├── manage.py
+│
+└── myproject/
+    │
+    ├── __init__.py
+    ├── settings.py
+    ├── urls.py
+    ├── asgi.py
+    └── wsgi.py
+
+4. Explanation of Each File
+
+1. manage.py
+
+- Main command-line utility.
+- Used to execute Django commands.
+- Used to run the development server.
+- Used to create applications and perform migrations.
+
+Example:
+
+python manage.py runserver
+
+2. __init__.py
+
+- Identifies the folder as a Python package.
+- Allows Python to import modules from this folder.
+
+3. settings.py
+
+- Contains project configuration.
+- Stores installed applications.
+- Contains middleware configuration.
+- Configures templates and static files.
+- Contains database settings.
+
+4. urls.py
+
+- Handles URL routing.
+- Connects URLs with views.
+- Decides which view should execute for a particular URL.
+
+Example:
+
+path('home/', views.home)
+
+5. asgi.py
+
+- Entry point for ASGI-compatible servers.
+- Supports asynchronous web applications.
+
+### 6. wsgi.py
+
+- Entry point for WSGI-compatible servers.
+- Used to deploy Django applications.
+
+5. Django Application Structure
+
+Create an application:
+
+python manage.py startapp accounts
+
+Folder structure:
+
+accounts/
+│
+├── migrations/
+├── __init__.py
+├── admin.py
+├── apps.py
+├── models.py
+├── tests.py
+└── views.py
+
+6. Explanation of Application Files
+
+1. migrations/
+
+- Stores database migration files.
+- Tracks changes made to models.
+
+2. admin.py
+
+- Used to register models in Django Admin.
+- Helps manage application data through the admin panel.
+
+3. apps.py
+
+- Contains application configuration.
+- Stores application-related settings.
+
+4. models.py
+
+- Defines database models.
+- Represents the structure of application data.
+
+5. tests.py
+
+- Used to write test cases.
+- Helps check whether application functionality works correctly.
+
+6. views.py
+
+- Contains view functions or classes.
+- Handles requests and returns responses.
+
+7. Additional Folders Used in Real Projects
+
+templates/
+
+Stores HTML files.
+
+Example:
+
+templates/
+    home.html
+    login.html
+    register.html
+
+8. Complete Django Project Structure
+
+myproject/
+│
+├── manage.py
+│
+├── myproject/
+│   ├── __init__.py
+│   ├── settings.py
+│   ├── urls.py
+│   ├── asgi.py
+│   └── wsgi.py
+│
+└── accounts/
+    ├── migrations/
+    ├── __init__.py
+    ├── admin.py
+    ├── apps.py
+    ├── models.py
+    ├── tests.py
+    └── views.py
+
+9. Important Django Commands
+
+Create project:
+django-admin startproject myproject
+
+Create application:
+python manage.py startapp accounts
+
+Run server:
+python manage.py runserver
+
+10. Remember
+
+manage.py     = Executes Django commands
+
+settings.py   = Project configuration
+
+urls.py       = URL routing
+
+views.py      = Handles requests
+
+models.py     = Defines data structure
+
+admin.py      = Admin panel configuration
+
+apps.py       = Application configuration
+
+tests.py      = Testing
+
+migrations/   = Database migration files
+
+templates/    = HTML files
+
+static/       = CSS, JavaScript and images
