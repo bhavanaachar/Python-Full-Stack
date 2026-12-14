@@ -1,0 +1,114 @@
+TYPESCRIPT - DAY 23 TEMPLATE LITERAL TYPES
+
+1. WHAT ARE TEMPLATE LITERAL TYPES?
+
+Template Literal Types allow us to create new string types by combining existing string types.
+
+They work similar to JavaScript template literals.
+
+SYNTAX:
+
+type Variable = `Hello ${string}`;
+
+
+2. BASIC EXAMPLE
+
+type Name = "Bhavana";
+
+type Greeting = `Hello ${Name}`;
+
+let message: Greeting = "Hello Bhavana";
+
+console.log(message);
+
+OUTPUT:
+Hello Bhavana
+
+
+3. USING UNION TYPES
+
+We can combine multiple string values.
+
+type Color = "red" | "blue";
+
+type Background = `${Color}-background`;
+
+let bg1: Background = "red-background";
+let bg2: Background = "blue-background";
+
+console.log(bg1);
+console.log(bg2);
+
+OUTPUT:
+red-background
+blue-background
+
+
+4. MULTIPLE UNION TYPES
+
+We can combine two or more union types.
+
+type Size = "small" | "large";
+
+type Color = "red" | "blue";
+
+type Product = `${Size}-${Color}`;
+
+let p1: Product = "small-red";
+let p2: Product = "large-blue";
+
+VALID VALUES:
+
+small-red
+small-blue
+large-red
+large-blue
+
+
+5. USING STRING LITERAL TYPES
+
+type Action = "click" | "hover";
+
+type EventName = `on${Capitalize<Action>}`;
+
+let event1: EventName = "onClick";
+let event2: EventName = "onHover";
+
+console.log(event1);
+console.log(event2);
+
+
+6. BUILT-IN STRING UTILITY TYPES
+
+TypeScript provides built-in string utilities.
+
+Uppercase<T>
+Converts a string type into uppercase.
+
+type Name = Uppercase<"bhavana">;
+
+Result: "BHAVANA"
+
+
+Lowercase<T>
+Converts a string type into lowercase.
+
+type Name = Lowercase<"HELLO">;
+
+Result: "hello"
+
+
+Capitalize<T>
+Converts the first character into uppercase.
+
+type Name = Capitalize<"bhavana">;
+
+Result: "Bhavana"
+
+
+Uncapitalize<T>
+Converts the first character into lowercase.
+
+type Name = Uncapitalize<"HELLO">;
+
+Result: "hELLO"
