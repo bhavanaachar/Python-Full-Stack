@@ -1,0 +1,114 @@
+JAVASCRIPT - WINDOW OBJECT
+
+WHAT IS THE WINDOW OBJECT?
+window is the global object in the browser. It represents the browser tab/window and is the top of the Browser Object Model (BOM).
+
+- All global variables (declared with var) and global functions become properties of window.
+- The "window." prefix is optional:  window.alert("Hi") == alert("Hi")
+- document, location, history, navigator, screen, localStorage etc. are all properties of window.
+
+1. WINDOW SIZE AND POSITION (PROPERTIES)
+
+window.innerWidth / window.innerHeight
+  Viewport size in pixels (including scrollbar).
+
+window.outerWidth / window.outerHeight
+  Full browser window size including toolbars and borders.
+
+2. DIALOG METHODS
+
+window.alert("message")
+  Shows a message box with an OK button.
+
+window.confirm("question")
+  Shows OK/Cancel. Returns true or false.
+  if (confirm("Delete this?")) { ... }
+
+window.prompt("question", "default")
+  Asks the user for text input. Returns the string, or null if cancelled.
+  const name = prompt("Your name?");
+
+3. TIMER METHODS
+
+setTimeout(callback, ms)
+  Runs the callback ONCE after ms milliseconds. Returns an id.
+  const id = setTimeout(() => console.log("Done"), 2000);
+
+clearTimeout(id)
+  Cancels a pending timeout.
+
+setInterval(callback, ms)
+  Runs the callback REPEATEDLY every ms milliseconds.
+  const timer = setInterval(() => console.log("tick"), 1000);
+
+clearInterval(id)
+  Stops an interval.
+  clearInterval(timer);
+
+4. OPENING AND CLOSING WINDOWS
+
+window.open(url, target, features)
+  Opens a new tab/window. Returns a reference to it.
+  const w = window.open("https://example.com", "_blank");
+
+window.close()
+  Closes the current window (only works for windows opened by script).
+
+5. SCROLLING METHODS
+
+window.scrollTo(x, y)
+  Scrolls to an absolute position.
+  window.scrollTo({ top: 0, behavior: "smooth" });
+
+window.scrollBy(x, y)
+  Scrolls relative to the current position.
+
+6. window.location  (current URL)
+
+location.href       -> full URL (set it to navigate)
+location.protocol   -> "https:"
+location.host       -> "example.com:3000"
+location.hostname   -> "example.com"
+location.port       -> "3000"
+location.pathname   -> "/page/index.html"
+location.search     -> "?id=5&name=abc"
+location.hash       -> "#section2"
+location.origin     -> "https://example.com"
+
+7. window.history  (browser history)
+
+history.length         -> number of entries in the session history
+history.back()         -> go back one page
+history.forward()      -> go forward one page
+history.go(n)          -> go n pages (negative = back)
+
+8. window.navigator  (browser/device info)
+
+navigator.userAgent       -> browser identification string
+navigator.language        -> preferred language, e.g. "en-US"
+navigator.languages       -> list of preferred languages
+navigator.platform        -> operating system/platform
+navigator.onLine          -> true if the browser is online
+navigator.cookieEnabled   -> true if cookies are enabled
+navigator.geolocation     -> access to the Geolocation API
+navigator.clipboard       -> read/write clipboard (async, needs permission)
+
+9. window.screen 
+
+screen.width / screen.height           -> full screen size
+screen.availWidth / screen.availHeight -> screen minus taskbar
+screen.colorDepth                      -> color depth in bits
+screen.orientation                     -> screen orientation info
+
+10. WEB STORAGE
+
+window.localStorage     -> persists after the browser is closed
+window.sessionStorage   -> cleared when the tab is closed
+
+Methods (same for both):
+  setItem("key", "value")
+  getItem("key")
+  removeItem("key")
+  clear()
+  key(index)
+  length (property)
