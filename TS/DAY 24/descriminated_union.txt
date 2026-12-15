@@ -1,0 +1,114 @@
+TYPESCRIPT – DAY 28: DISCRIMINATED UNIONS
+
+1. WHAT ARE DISCRIMINATED UNIONS?
+
+Discriminated Unions are a TypeScript feature used to work with multiple object types safely.
+
+They use a common property to identify which object type is currently being used.
+
+The common property is called a DISCRIMINANT.
+
+2. BASIC UNION TYPES
+
+A Union Type allows a variable to hold more than one type of value.
+
+Example:
+
+type Result = string | number;
+
+let value: Result;
+
+value = "Success";
+value = 100;
+
+3. DISCRIMINATED UNIONS WITH OBJECTS
+
+We can combine multiple object types using a union.
+
+Example:
+
+type Admin = {
+    role: "admin";
+    permissions: string[];
+};
+
+type User = {
+    role: "user";
+    email: string;
+};
+
+type Person = Admin | User;
+
+Here:
+
+- Admin and User are different object types.
+- role is the common property.
+- role is the discriminant.
+- "admin" and "user" are literal types.
+
+4. TYPE NARROWING
+
+Type Narrowing means reducing a variable's possible types based on a condition.
+
+Example:
+
+type Admin = {
+    role: "admin";
+    permissions: string[];
+};
+
+type User = {
+    role: "user";
+    email: string;
+};
+
+type Person = Admin | User;
+
+function display(person: Person) {
+
+    if (person.role === "admin") {
+
+        console.log(person.permissions);
+
+    } else {
+
+        console.log(person.email);
+
+    }
+}
+
+Explanation:
+
+- If role is admin, TypeScript identifies Admin.
+- If role is user, TypeScript identifies User.
+- We can access the properties safely.
+
+5. SWITCH STATEMENT WITH DISCRIMINATED UNIONS
+
+We can also use switch statements for type narrowing.
+
+Example:
+
+type Success = {
+    status: "success";
+    data: string;
+};
+
+type ErrorResponse = {
+    status: "error";
+    message: string;
+};
+
+type Loading = {
+    status: "loading";
+};
+
+type Response = Success | ErrorResponse | Loading;
+
+function handleResponse(response: Response) {
+
+    switch (response.status) {
+
+        case "success
+    }
+}
