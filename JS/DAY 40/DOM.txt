@@ -1,0 +1,64 @@
+WHAT IS DOM + SELECTING HTML ELEMENTS
+
+WHAT IS THE DOM?
+
+DOM stands for Document Object Model. When a page loads, the browser converts your HTML into a tree of objects, and JavaScript uses that tree to read or change the page.
+
+This HTML:
+
+  <body>
+    <h1 id="title">Hello</h1>
+    <p class="text">First</p>
+    <p class="text">Second</p>
+  </body>
+
+becomes this tree:
+
+  document
+   └── html
+        ├── head
+        └── body
+             ├── h1#title  -> "Hello"
+             ├── p.text    -> "First"
+             └── p.text    -> "Second"
+
+
+SELECTING HTML ELEMENTS
+
+To change an element, you first have to select it.
+
+1. By id (returns one element)
+
+   const title = document.getElementById("title");
+   console.log(title.textContent);      // Hello
+
+2. By class name (returns an HTMLCollection)
+
+   const texts = document.getElementsByClassName("text");
+   console.log(texts[0].textContent);   // First
+
+3. By tag name (returns an HTMLCollection)
+
+   const paras = document.getElementsByTagName("p");
+   console.log(paras.length);           // 2
+
+4. By CSS selector, first match (returns one element)
+
+   const first = document.querySelector(".text");
+   console.log(first.textContent);      // First
+
+5. By CSS selector, all matches (returns a NodeList)
+
+   const all = document.querySelectorAll(".text");
+   all.forEach(p => console.log(p.textContent));   // First, Second
+
+
+WHICH ONE TO USE?
+-----------------
+Method                  Argument  Returns          If nothing matches
+----------------------  --------  ---------------  ------------------
+getElementById          "title"   One element      null
+getElementsByClassName  "text"    Live collection  Empty collection
+getElementsByTagName    "p"       Live collection  Empty collection
+querySelector           ".text"   First element    null
+querySelectorAll        ".text"   Static NodeList  Empty NodeList
