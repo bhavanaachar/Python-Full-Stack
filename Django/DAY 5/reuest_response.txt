@@ -1,0 +1,197 @@
+DJANGO – DAY 2: HTTP REQUEST AND RESPONSE
+
+1. INTRODUCTION TO HTTP
+
+HTTP stands for HyperText Transfer Protocol.
+
+- HTTP is a communication protocol.
+- It is used for communication between client and server.
+- Django uses HTTP to receive requests and send responses.
+
+CLIENT:
+A client is generally a web browser that sends a request.
+
+SERVER:
+A server receives the request, processes it and sends a response.
+
+2. HTTP REQUEST
+
+An HTTP Request is a message sent by the client (browser) to the server to request information or perform an operation.
+
+Example:
+When we enter http://127.0.0.1:8000/ in a browser, the browser sends an HTTP request to Django.
+
+2.1 COMPONENTS OF HTTP REQUEST
+
+1. Request Method
+2. URL
+3. Headers
+4. Request Body (optional)
+
+3. HTTP REQUEST METHODS
+
+1. GET
+   - Used to retrieve data.
+   - Parameters can be passed through the URL.
+
+2. POST
+   - Used to send data to the server.
+   - Commonly used in HTML forms.
+
+3. PUT
+   - Used to replace existing data.
+
+4. PATCH
+   - Used to partially update existing data.
+
+5. DELETE
+   - Used to delete data.
+
+4. HTTP RESPONSE
+
+An HTTP Response is a message sent by the server to the client after processing the request.
+
+In Django, a view processes the request and returns an HTTP response.
+
+4.1 COMPONENTS OF HTTP RESPONSE
+
+1. Status Code
+2. Response Headers
+3. Response Body
+
+5. HTTP STATUS CODES
+
+200 - OK
+      Request successful.
+
+201 - Created
+      Resource created successfully.
+
+301 - Moved Permanently
+      Resource has been permanently redirected.
+
+400 - Bad Request
+      Invalid request.
+
+403 - Forbidden
+      Access denied.
+
+404 - Not Found
+      Requested resource not found.
+
+500 - Internal Server Error
+      Error occurred on the server.
+
+6. DJANGO REQUEST AND RESPONSE CYCLE
+
+The request-response cycle describes how Django handles communication between the browser and server.
+
+STEPS:
+
+1. User enters a URL in the browser.
+2. Browser sends an HTTP request.
+3. Django receives the request.
+4. URL dispatcher checks urls.py.
+5. Corresponding view function executes.
+6. View processes the request.
+7. View returns an HTTP response.
+8. Browser displays the response.
+
+FLOW:
+
+CLIENT (BROWSER)
+       |
+       | HTTP REQUEST
+       v
+DJANGO SERVER
+       |
+       v
+URLS.PY
+       |
+       v
+VIEWS.PY
+       |
+       | HTTP RESPONSE
+       v
+CLIENT (BROWSER)
+
+7. DJANGO HTTPREQUEST OBJECT
+
+HttpRequest is an object created by Django
+that contains information about an incoming
+HTTP request.
+
+IMPORTANT ATTRIBUTES:
+
+1. request.method
+   Returns the HTTP method (GET or POST).
+
+2. request.path
+   Returns the requested URL path.
+
+3. request.GET
+   Accesses GET parameters.
+
+4. request.POST
+   Accesses POST form data.
+
+5. request.headers
+   Accesses request headers.
+
+8. DJANGO HTTPRESPONSE OBJECT
+
+HttpResponse is a class provided by Django to send an HTTP response back to the client.
+
+It can return:
+- Plain text
+- HTML content
+- Other response content
+
+9. PRACTICAL IMPLEMENTATION
+
+PROJECT STRUCTURE:
+
+myproject/
+    manage.py
+    myproject/
+        urls.py
+    myproject/
+        views.py
+
+STEP 1: CREATE A VIEW
+
+views.py
+
+from django.http import HttpResponse
+
+def home(request):
+    return HttpResponse("Welcome to Django")
+
+
+STEP 2: CONFIGURE URL
+
+urls.py
+
+from django.contrib import admin
+from django.urls import path
+from myapp import views
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('', views.home),
+]
+
+
+STEP 3: RUN SERVER
+
+python manage.py runserver
+
+
+STEP 4: OPEN BROWSER
+
+http://127.0.0.1:8000/
+
+
+OUTPUT:
+
+Welcome to Django

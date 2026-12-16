@@ -1,0 +1,151 @@
+DJANGO – DAY 3: RENDER FUNCTION
+
+1. INTRODUCTION TO RENDER FUNCTION
+
+The render() function is a shortcut function provided by Django to load an HTML template and return it as an HTTP response.
+
+It is used to display HTML pages in the browser.
+
+SYNTAX:
+
+render(request, template_name, context=None)
+
+2. PARAMETERS OF RENDER FUNCTION
+
+1. request
+   - Represents the incoming HTTP request.
+   - It is passed as the first argument.
+
+2. template_name
+   - Specifies the name of the HTML template.
+   - Example: index.html
+
+3. context (optional)
+   - Used to send data from Python to HTML.
+   - It is generally passed as a dictionary.
+
+3. WHY DO WE USE RENDER()?
+
+- To display HTML pages.
+- To connect Python views with HTML templates.
+- To pass data from views to templates.
+- To return an HTTP response.
+- To avoid writing HTML directly inside HttpResponse.
+
+4. PROJECT STRUCTURE
+
+myproject/
+    manage.py
+
+    myproject/
+        settings.py
+        urls.py
+
+    myproject/
+        views.py
+
+    templates/
+        index.html
+
+5. CONFIGURATION OF TEMPLATES
+
+Open settings.py.
+
+Find the TEMPLATES configuration.
+
+Set DIRS to the templates folder:
+
+'DIRS': [BASE_DIR / 'templates'],
+
+This tells Django where to find HTML templates.
+
+6. CREATING AN HTML FILE
+
+Create a folder named templates.
+
+Inside templates, create:
+
+index.html
+
+CODE:
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Django Render</title>
+</head>
+<body>
+
+    <h1>Welcome to Django</h1>
+
+</body>
+</html>
+
+7. CREATING A VIEW FUNCTION
+
+Open views.py.
+
+CODE:
+
+from django.shortcuts import render
+
+def home(request):
+
+    return render(request, 'index.html')
+
+
+EXPLANATION:
+
+1. Import render from django.shortcuts.
+2. Create a view function named home.
+3. Pass request as the first argument.
+4. Pass the HTML template name.
+5. Django returns the rendered HTML as a response.
+
+8. CONFIGURING URLS
+
+Open urls.py.
+
+CODE:
+
+from django.contrib import admin
+from django.urls import path
+from myapp import views
+
+urlpatterns = [
+
+    path('admin/', admin.site.urls),
+
+    path('', views.home),
+
+]
+
+EXPLANATION:
+
+- path() connects a URL with a view function.
+- When the user visits the root URL, home() executes.
+- The home() function renders index.html.
+
+10. DIFFERENCE BETWEEN HTTPRESPONSE AND RENDER
+
+HTTPRESPONSE:
+
+- Directly returns an HTTP response.
+- Can return plain text or HTML.
+- HTML is written directly in Python if needed.
+
+RENDER:
+
+- Loads an HTML template.
+- Can pass Python data to HTML.
+- Returns an HTTP response after rendering.
+
+EXAMPLE:
+
+HttpResponse:
+
+return HttpResponse("Hello Django")
+
+Render:
+
+return render(request, 'index.html')
