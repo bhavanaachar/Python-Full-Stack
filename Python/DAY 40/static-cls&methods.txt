@@ -1,0 +1,124 @@
+DAY 40 – PYTHON STATIC AND CLASS METHODS
+
+1. INTRODUCTION
+
+Python provides three important method types:
+
+1. Instance methods
+2. Class methods
+3. Static methods
+
+2. INSTANCE METHODS
+
+Instance methods work with individual objects.
+
+They use self as the first parameter.
+
+Example:
+
+class Student:
+
+    def display(self):
+        print("Student details")
+
+
+s = Student()
+s.display()
+
+Output:
+Student details
+
+3. CLASS METHODS
+
+Class methods work with the class itself.
+
+They use cls as the first parameter.
+
+They are created using @classmethod.
+
+Example:
+
+class Student:
+
+    school = "ABC School"
+
+    @classmethod
+    def display(cls):
+        print(cls.school)
+
+
+Student.display()
+
+Output:
+ABC School
+
+4. STATIC METHODS
+
+Static methods do not automatically receive self or cls.
+
+They are created using @staticmethod.
+
+Example:
+
+class Calculator:
+
+    @staticmethod
+    def add(a, b):
+        print(a + b)
+
+
+Calculator.add(10, 20)
+
+Output:
+30
+
+5. DIFFERENCE BETWEEN THREE METHODS
+
+INSTANCE METHOD:
+- Uses self.
+- Works with object data.
+- Called using an object.
+
+CLASS METHOD:
+- Uses cls.
+- Works with class-level data.
+- Uses @classmethod.
+
+STATIC METHOD:
+- Does not use self or cls automatically.
+- Performs independent operations.
+- Uses @staticmethod.
+
+6. STATIC METHOD EXAMPLE
+
+class Calculator:
+
+    @staticmethod
+    def multiply(a, b):
+        return a * b
+
+
+result = Calculator.multiply(5, 4)
+
+print(result)
+
+Output:
+20
+
+7. CLASS METHOD EXAMPLE
+
+class Employee:
+
+    company = "Infosys"
+
+    @classmethod
+    def change_company(cls, name):
+        cls.company = name
+
+
+Employee.change_company("Microsoft")
+
+print(Employee.company)
+
+Output:
+Microsoft

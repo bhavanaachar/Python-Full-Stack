@@ -1,0 +1,196 @@
+DAY 38 – PYTHON ABSTRACT CLASSES
+
+1. INTRODUCTION TO ABSTRACT CLASSES
+
+An abstract class is a class that cannot be instantiated directly.
+
+It acts as a blueprint for other classes.
+
+Python provides the abc module to implement abstraction.
+
+Import:
+
+from abc import ABC, abstractmethod
+
+
+2. ABSTRACT CLASS SYNTAX
+
+Syntax:
+
+from abc import ABC, abstractmethod
+
+class ClassName(ABC):
+
+    @abstractmethod
+    def method_name(self):
+        pass
+
+
+Explanation:
+
+ABC: Abstract Base Class.
+
+abstractmethod: Decorator used to define abstract methods.
+
+pass: Indicates that the method has no implementation.
+
+
+3. ABSTRACT METHOD
+
+An abstract method is a method declared without a complete implementation in the abstract class.
+
+Child classes must implement it.
+
+Example:
+
+from abc import ABC, abstractmethod
+
+class Animal(ABC):
+
+    @abstractmethod
+    def sound(self):
+        pass
+
+
+class Dog(Animal):
+
+    def sound(self):
+        print("Dog barks")
+
+
+d = Dog()
+d.sound()
+
+Output:
+
+Dog barks
+
+
+4. CANNOT CREATE OBJECT DIRECTLY
+
+Example:
+
+from abc import ABC, abstractmethod
+
+class Animal(ABC):
+
+    @abstractmethod
+    def sound(self):
+        pass
+
+
+a = Animal()
+
+Output:
+
+TypeError
+
+Reason:
+
+We cannot create an object of an abstract class while it has unimplemented abstract methods.
+
+5. CONCRETE METHODS
+
+A concrete method is a normal method that contains an implementation.
+
+An abstract class can contain both abstract methods and concrete methods.
+
+Example:
+
+from abc import ABC, abstractmethod
+
+class Person(ABC):
+
+    @abstractmethod
+    def display(self):
+        pass
+
+    def welcome(self):
+        print("Welcome to Python")
+
+
+class Student(Person):
+
+    def display(self):
+        print("Student details")
+
+
+s = Student()
+
+s.display()
+s.welcome()
+
+Output:
+
+Student details
+Welcome to Python
+
+
+6. ABSTRACT CLASS WITH CONSTRUCTOR
+
+An abstract class can contain a constructor.
+
+Example:
+
+from abc import ABC, abstractmethod
+
+class Employee(ABC):
+
+    def __init__(self, name):
+        self.name = name
+
+    @abstractmethod
+    def work(self):
+        pass
+
+
+class Developer(Employee):
+
+    def work(self):
+        print(self.name, "writes code")
+
+
+d = Developer("Rahul")
+d.work()
+
+Output:
+
+Rahul writes code
+
+
+7. ABSTRACT CLASS WITH MULTIPLE METHODS
+
+Example:
+
+from abc import ABC, abstractmethod
+
+class Vehicle(ABC):
+
+    @abstractmethod
+    def start(self):
+        pass
+
+    @abstractmethod
+    def stop(self):
+        pass
+
+
+class Car(Vehicle):
+
+    def start(self):
+        print("Car started")
+
+    def stop(self):
+        print("Car stopped")
+
+
+c = Car()
+
+c.start()
+c.stop()
+
+Output:
+
+Car started
+Car stopped
+

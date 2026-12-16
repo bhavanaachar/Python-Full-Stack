@@ -1,0 +1,161 @@
+DAY 39 – PYTHON INTERFACES
+
+1. INTRODUCTION TO INTERFACES
+
+An interface defines a set of methods that a class must implement.
+
+Python does not have a separate interface keyword like Java or TypeScript.
+
+We can achieve interface-like behavior using Abstract Base Classes (ABC).
+
+2. CREATING AN INTERFACE USING ABC
+
+Example:
+
+from abc import ABC, abstractmethod
+
+class Animal(ABC):
+
+    @abstractmethod
+    def sound(self):
+        pass
+
+
+class Dog(Animal):
+
+    def sound(self):
+        print("Dog barks")
+
+
+d = Dog()
+d.sound()
+
+Output:
+Dog barks
+
+
+3. IMPLEMENTING MULTIPLE METHODS
+
+Example:
+
+from abc import ABC, abstractmethod
+
+class Vehicle(ABC):
+
+    @abstractmethod
+    def start(self):
+        pass
+
+    @abstractmethod
+    def stop(self):
+        pass
+
+
+class Car(Vehicle):
+
+    def start(self):
+        print("Car started")
+
+    def stop(self):
+        print("Car stopped")
+
+
+c = Car()
+c.start()
+c.stop()
+
+Output:
+Car started
+Car stopped
+
+
+4. MULTIPLE INHERITANCE WITH INTERFACES
+
+A class can inherit from multiple ABCs.
+
+Example:
+
+from abc import ABC, abstractmethod
+
+class Camera(ABC):
+
+    @abstractmethod
+    def click(self):
+        pass
+
+
+class MusicPlayer(ABC):
+
+    @abstractmethod
+    def play_music(self):
+        pass
+
+
+class Smartphone(Camera, MusicPlayer):
+
+    def click(self):
+        print("Photo captured")
+
+    def play_music(self):
+        print("Playing music")
+
+
+s = Smartphone()
+s.click()
+s.play_music()
+
+Output:
+Photo captured
+Playing music
+
+
+5. INTERFACE VS ABSTRACT CLASS
+
+INTERFACE-LIKE ABC:
+
+- Defines required methods.
+- Focuses on a common contract.
+- Can be inherited by multiple classes.
+
+ABSTRACT CLASS:
+
+- Can contain abstract methods.
+- Can contain concrete methods.
+- Can contain constructors and attributes.
+- Can provide shared implementation.
+
+NOTE:
+Python uses ABC for both abstraction and
+interface-like designs.
+
+6. DUCK TYPING
+
+Duck typing means Python focuses on an object's behavior rather than its class.
+
+Example:
+
+class Dog:
+
+    def sound(self):
+        print("Bark")
+
+
+class Cat:
+
+    def sound(self):
+        print("Meow")
+
+
+def make_sound(animal):
+    animal.sound()
+
+
+d = Dog()
+c = Cat()
+
+make_sound(d)
+make_sound(c)
+
+Output:
+Bark
+Meow
