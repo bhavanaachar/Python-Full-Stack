@@ -1,0 +1,178 @@
+DAY 26 – TYPESCRIPT UTILITY TYPES
+
+1. WHAT ARE UTILITY TYPES?
+
+Utility types are predefined TypeScript types that help us transform existing types into new types.
+
+They reduce code duplication and make code reusable.
+
+Today we learn:
+
+1. Partial<T>
+2. Required<T>
+3. Readonly<T>
+4. Pick<T, K>
+5. Omit<T, K>
+
+
+2. PARTIAL<T>
+
+Partial makes all properties of an existing type optional.
+
+Example:
+
+interface Student {
+    name: string;
+    age: number;
+    course: string;
+}
+
+type StudentDetails = Partial<Student>;
+
+const student: StudentDetails = {
+    name: "Bhavana"
+};
+
+Explanation:
+
+- All properties become optional.
+- We can provide only selected properties.
+- We don't need to provide every property.
+
+Without Partial: All properties are required.
+
+With Partial: All properties are optional.
+
+
+3. REQUIRED<T>
+
+Required makes all optional properties of an existing type mandatory.
+
+Example:
+
+interface Employee {
+    name?: string;
+    age?: number;
+    salary?: number;
+}
+
+type EmployeeDetails = Required<Employee>;
+
+const emp: EmployeeDetails = {
+    name: "Rahul",
+    age: 25,
+    salary: 30000
+};
+
+Explanation:
+
+- All optional properties become required.
+- We must provide every property.
+- The ? modifier is removed.
+
+
+4. READONLY<T>
+
+Readonly makes all properties of an existing type read-only.
+
+Once values are assigned, they cannot be modified through that object.
+
+Example:
+
+interface Product {
+    name: string;
+    price: number;
+}
+
+type ReadonlyProduct = Readonly<Product>;
+
+const item: ReadonlyProduct = {
+    name: "Laptop",
+    price: 50000
+};
+
+console.log(item.name);
+
+// Error:
+item.price = 60000;
+
+Explanation:
+
+- Properties cannot be reassigned.
+- Useful when we want to prevent accidental modifications.
+
+5. PICK<T, K>
+
+Pick is used to select specific properties from an existing type.
+
+Syntax:
+
+Pick<Type, Keys>
+
+Example:
+
+interface User {
+    id: number;
+    name: string;
+    email: string;
+    password: string;
+}
+
+type UserInfo = Pick<User, "name" | "email">;
+
+const user: UserInfo = {
+    name: "Bhavana",
+    email: "bhavana@gmail.com"
+};
+
+Explanation:
+
+- Selects only name and email.
+- Other properties are excluded.
+- Useful when displaying selected information.
+
+
+6. OMIT<T, K>
+
+Omit is used to remove specific properties from an existing type.
+
+Syntax:
+
+Omit<Type, Keys>
+
+Example:
+
+interface User {
+    id: number;
+    name: string;
+    email: string;
+    password: string;
+}
+
+type PublicUser = Omit<User, "password">;
+
+const user: PublicUser = {
+    id: 1,
+    name: "Bhavana",
+    email: "bhavana@gmail.com"
+};
+
+Explanation:
+
+- Removes the password property.
+- Keeps all other properties.
+- Useful when creating public user details.
+
+
+7. DIFFERENCE BETWEEN UTILITY TYPES
+
+Partial: Makes all properties optional.
+
+Required: Makes all properties mandatory.
+
+Readonly: Prevents reassignment of properties.
+
+Pick: Selects specific properties.
+
+Omit: Removes specific properties.
+
