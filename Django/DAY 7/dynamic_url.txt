@@ -1,0 +1,82 @@
+DAY 7 – DJANGO DYNAMIC URLS
+
+1. Definition
+
+A Dynamic URL is a URL that accepts values from the browser and passes them to a Django view function.
+
+We use dynamic URLs to receive different values without creating separate URL patterns for each value.
+
+2. Syntax
+
+path('response/<data_type:variable_name>/', view_function)
+
+3. Types of URL Converters
+
+1. str – Accepts a non-empty string (default).
+2. int – Accepts positive integers.
+
+4. Example – Integer Dynamic URL
+
+urls.py
+
+from django.contrib import admin
+from django.urls import path
+from .views import *
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('response/<int:num>/', response, name='response'),
+]
+
+views.py
+
+from django.shortcuts import render
+from django.http import HttpResponse
+
+def response(request, num):
+    print("The value is:", num)
+
+    return HttpResponse(f"The number is {num}")
+
+5. Example – String Dynamic URL
+
+urls.py
+
+path('any/<str:value>/', any, name='any')
+
+views.py
+
+def any(request, value):
+    print("The value getting from browser:", value)
+
+    return HttpResponse(f"The value is {value}")
+
+8. Dynamic URL Using DTL
+
+DTL stands for Django Template Language.
+
+We can use the URL template tag to generate dynamic URLs.
+
+urls.py
+
+path('response/<int:num>/', response, name='response')
+
+home.html
+
+<a href="{% url 'response' 100 %}">
+    Click Here
+</a>
+
+9. Advantages of Dynamic URLs
+
+1. Avoids creating multiple URL patterns.
+2. Makes URLs flexible.
+3. Passes values directly to view functions.
+4. Makes web applications easier to manage.
+
+10. Important Points
+
+- Dynamic URL values are passed as arguments to view functions.
+- The variable name in the URL pattern must match the view parameter.
+- Always use the correct URL converter.
+- Use the name attribute to reverse URLs using DTL.
