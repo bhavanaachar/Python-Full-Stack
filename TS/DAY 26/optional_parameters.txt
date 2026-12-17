@@ -1,0 +1,63 @@
+DAY 27 – TYPESCRIPT OPTIONAL PARAMETERS (?)
+
+1. Definition
+
+Optional parameters are parameters that are not compulsory to pass when calling a function.
+
+In TypeScript, we use the `?` symbol to make a parameter optional.
+
+2. Syntax
+
+function functionName(parameter?: datatype) {
+    // code
+}
+
+3. Example
+
+function student(name: string, age?: number): void {
+    console.log("Name:", name);
+    console.log("Age:", age);
+}
+
+student("Bhavana");
+student("Rahul", 22);
+
+4. Output
+
+Name: Bhavana
+Age: undefined
+
+Name: Rahul
+Age: 22
+
+5. Important Points
+
+1. Use `?` to declare an optional parameter.
+2. Optional parameters need not be passed.
+3. If no value is passed, the value will be `undefined`.
+4. Optional parameters must come after required parameters.
+
+6. Real-Time Example
+
+function employee(name: string, salary?: number): void {
+    console.log("Employee:", name);
+    console.log("Salary:", salary);
+}
+
+employee("John");
+employee("David", 30000);
+
+7. Interview Question
+
+Q: What is an optional parameter in TypeScript?**
+
+Answer: An optional parameter is a parameter that does not need to be passed when calling a function. It is declared using the `?` symbol.
+
+8. Practice
+
+Write a function called `course` that accepts:
+
+- courseName (string)
+- duration (number, optional)
+
+Call the function two times with and without duration.
