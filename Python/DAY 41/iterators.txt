@@ -1,0 +1,105 @@
+DAY 42 - ITERATORS IN PYTHON
+
+1. ITERATOR
+
+Definition: An iterator is an object that allows us to access elements one by one.
+
+It uses two important methods:
+1. __iter__()
+2. __next__()
+
+
+2. ITERABLE
+
+Definition: An iterable is an object that can be looped through.
+
+Examples:
+- List
+- Tuple
+- String
+- Dictionary
+- Set
+
+
+3. __iter__() METHOD
+
+Definition: It returns an iterator object from an iterable.
+
+Example:
+
+a = [10, 20, 30]
+
+b = iter(a)
+
+print(b)
+
+
+4. __next__() METHOD
+
+Definition: It returns the next element from an iterator.
+
+Example:
+
+a = [10, 20, 30]
+
+b = iter(a)
+
+print(next(b))
+print(next(b))
+print(next(b))
+
+Output:
+10
+20
+30
+
+
+5. STOPITERATION
+
+Definition: When all elements are completed, Python raises StopIteration.
+
+Example:
+
+a = [10, 20]
+
+b = iter(a)
+
+print(next(b))
+print(next(b))
+print(next(b))
+
+Output:
+10
+20
+StopIteration Error
+
+
+6. USING ITERATOR WITH WHILE LOOP
+
+Example:
+
+a = [10, 20, 30]
+
+b = iter(a)
+
+while True:
+    try:
+        print(next(b))
+    except StopIteration:
+        break
+
+Output:
+10
+20
+30
+
+
+7. ITERATOR VS ITERABLE
+
+Iterable:
+- An object that can be looped through.
+- Example: List, Tuple, String.
+
+Iterator:
+- An object that returns values one by one.
+- Uses __iter__() and __next__().
