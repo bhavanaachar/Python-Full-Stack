@@ -1,0 +1,146 @@
+DAY 41 – CSS DOM STYLING USING JS
+
+1. WHAT IS DOM STYLING?
+
+DOM styling is the process of changing the CSS styles of HTML elements dynamically using JavaScript.
+
+We can change:
+- Text color
+- Background color
+- Font size
+- Width and height
+- Border
+- Margin and padding
+- Display and visibility
+
+Example:
+
+HTML:
+<h1 id="heading">Hello World</h1>
+
+JavaScript:
+let heading = document.getElementById("heading");
+heading.style.color = "red";
+
+Output: The heading color changes to red.
+
+2. ACCESSING ELEMENTS FOR STYLING
+
+Before applying CSS using JavaScript, we must select the HTML element.
+
+A. getElementById(): Selects an element using its ID.
+
+Example:
+let box = document.getElementById("box");
+
+B. getElementsByClassName() :Selects elements using their class name. Returns an HTMLCollection.
+
+Example:
+let items = document.getElementsByClassName("item");
+
+C. querySelector():Selects the first matching CSS selector.
+
+Example:
+let heading = document.querySelector("h1");
+
+D. querySelectorAll(): Selects all matching CSS selectors. Returns a NodeList.
+
+Example:
+let boxes = document.querySelectorAll(".box");
+
+3. CHANGING TEXT COLOR: The color property changes the text color of an HTML element.
+
+Example:
+
+HTML:
+<h1 id="title">Welcome</h1>
+
+JavaScript:
+let title = document.getElementById("title");
+title.style.color = "blue";
+
+Output:
+Text color becomes blue.
+
+4. CHANGING BACKGROUND COLOR: The backgroundColor property changes the background color of an element.
+
+Example:
+
+HTML:
+<div id="box">Hello</div>
+
+JavaScript:
+let box = document.getElementById("box");
+box.style.backgroundColor = "yellow";
+
+Output:
+The div background becomes yellow.
+
+5. CHANGING FONT SIZE: The fontSize property changes the size of the text.
+
+Example:
+let heading = document.querySelector("h1");
+heading.style.fontSize = "40px";
+
+6. CHANGING WIDTH AND HEIGHT: Width and height properties control the dimensions of an element.
+
+Example:
+
+let box = document.getElementById("box");
+box.style.width = "200px";
+box.style.height = "100px";
+
+7. CHANGING BORDER: The border property adds or changes the border of an HTML element.
+
+Example:
+
+let box = document.getElementById("box");
+box.style.border = "2px solid black";
+
+
+8. CHANGING MARGIN AND PADDING
+
+Margin:Space outside an element.
+
+Padding: Space inside an element, between content and border.
+
+Example:
+
+let box = document.getElementById("box");
+box.style.margin = "20px";
+box.style.padding = "15px";
+
+
+9. CHANGING MULTIPLE CSS PROPERTIES
+
+Example:
+
+HTML: <div id="box">DOM Styling</div>
+
+JavaScript:
+
+let box = document.getElementById("box");
+
+box.style.color = "white";
+box.style.backgroundColor = "black";
+box.style.width = "200px";
+box.style.height = "100px";
+box.style.fontSize = "25px";
+box.style.border = "2px solid red";
+box.style.padding = "20px";
+
+
+10. DISPLAY PROPERTY: The display property controls how an element is displayed on a webpage.
+
+Example:
+
+let box = document.getElementById("box");
+box.style.display = "none";
+
+Output:
+The element disappears from the page.
+
+To show it again:
+
+box.style.display = "block";
+
