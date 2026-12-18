@@ -1,0 +1,106 @@
+DAY 42 – GENERATORS IN PYTHON
+
+1. What is a Generator?
+
+A generator is a special type of function that returns values one at a time using the `yield` keyword.
+
+It does not store all values in memory at once.
+2. yield Keyword
+
+The `yield` keyword:
+- Returns a value from a generator.
+- Pauses the function execution.
+- Resumes execution from where it stopped when requested again.
+
+3. Example – Generator Function
+
+def numbers():
+    yield 10
+    yield 20
+    yield 30
+
+result = numbers()
+
+print(next(result))
+print(next(result))
+print(next(result))
+
+Output
+
+10
+20
+30
+
+4. Generator Using for Loop
+
+def my_generator():
+    for i in range(1, 6):
+        yield i
+
+for value in my_generator():
+    print(value)
+
+Output
+
+1
+2
+3
+4
+5
+
+5. Generator Expression
+
+A generator expression creates a generator using a single line of code.
+
+squares = (x*x for x in range(1, 6))
+
+for value in squares:
+    print(value)
+
+Output
+
+1
+4
+9
+16
+25
+
+6. Generator vs Normal Function
+
+| Normal Function                  | Generator Function |
+|                                  |                    |
+| Uses return                      | Uses yield         |
+| Returns a value                  | Produces values one at a time |
+| Function terminates after return | Can pause and resume |
+| May create a complete list       | Memory efficient |
+
+7. Advantages of Generators
+
+1. Saves memory.
+2. Useful for large datasets.
+3. Produces values one at a time.
+4. Supports lazy evaluation.
+5. Useful for handling large files and data streams.
+
+8. Important Interview Questions
+
+Q1. What is a generator?
+
+A function that produces values one at a time using yield.
+
+Q2. What is the difference between return and yield?
+
+- return terminates the function.
+- yield pauses the function and preserves its execution state.
+
+Q3. Can we use next() with generators?
+
+Yes. next() retrieves the next generated value.
+
+Q4. What happens when a generator has no more values?
+
+It raises StopIteration.
+
+Q5. Are generators memory efficient?
+
+Yes, because they generate values only when required.
