@@ -1,0 +1,114 @@
+DAY 42 – JAVASCRIPT DOM ATTRIBUTES
+
+1. WHAT ARE DOM ATTRIBUTES?
+
+DEFINITION:
+
+DOM attributes are properties of HTML elements that provide additional information about an element.
+
+Examples:
+- id
+- class
+- src
+- href
+- alt
+- type
+- value
+- title
+
+JavaScript allows us to access, modify, add and remove HTML attributes dynamically.
+
+2. getAttribute()
+
+DEFINITION:
+
+getAttribute() is used to get the value of an HTML attribute.
+
+EXAMPLE:
+
+HTML:
+
+<img id="image" src="car.png" alt="Car">
+
+JAVASCRIPT:
+
+let img = document.getElementById("image");
+
+console.log(img.getAttribute("src"));
+console.log(img.getAttribute("alt"));
+
+OUTPUT:
+
+car.png
+Car
+
+3. setAttribute()
+
+DEFINITION:
+
+setAttribute() is used to add a new attribute or modify an existing attribute.
+
+EXAMPLE:
+
+HTML:
+
+<img id="image" src="car.png">
+
+JAVASCRIPT:
+
+let img = document.getElementById("image");
+
+img.setAttribute("src", "bike.png");
+img.setAttribute("alt", "Bike Image");
+
+OUTPUT:
+
+The image source and alt attribute are updated.
+
+4. removeAttribute()
+
+DEFINITION:
+
+removeAttribute() is used to remove an attribute from an HTML element.
+
+EXAMPLE:
+
+HTML:
+
+<input type="text" id="username" disabled>
+
+JAVASCRIPT:
+
+let input = document.getElementById("username");
+
+input.removeAttribute("disabled");
+
+OUTPUT:
+
+The input field becomes enabled.
+
+5. hasAttribute()
+
+DEFINITION:
+
+hasAttribute() checks whether an HTML element contains a particular attribute.
+
+It returns true or false.
+
+EXAMPLE:
+
+HTML:
+
+<button id="btn" disabled>Click</button>
+
+JAVASCRIPT:
+
+let btn = document.getElementById("btn");
+
+console.log(btn.hasAttribute("disabled"));
+console.log(btn.hasAttribute("class"));
+
+OUTPUT:
+
+true
+false
