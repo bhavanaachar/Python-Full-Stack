@@ -1,0 +1,135 @@
+DAY 8 – DJANGO
+PARAMETERS OF PATH() AND RENDER() FUNCTIONS
+
+1. PATH() FUNCTION
+
+DEFINITION:
+
+The path() function is used to define URL patterns in Django. It connects a URL with a particular view function.
+
+SYNTAX:
+
+path(route, view, kwargs=None, name=None)
+
+PARAMETERS:
+
+1. route:
+   Defines the URL pattern.
+
+2. view:
+   Specifies the view function that handles the request.
+
+3. kwargs:
+   Optional dictionary of additional arguments passed to the view.
+
+4. name:
+   Gives a name to the URL pattern. It is useful for dynamic URL generation.
+
+EXAMPLE:
+
+urls.py
+
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('', views.home, name='home'),
+    path('about/', views.about, name='about')
+]
+
+views.py
+
+from django.http import HttpResponse
+
+def home(request):
+    return HttpResponse("Welcome to Home Page")
+
+def about(request):
+    return HttpResponse("Welcome to About Page")
+
+2. RENDER() FUNCTION
+
+DEFINITION:
+
+The render() function is used to render an HTML template and return an HTTP response to the browser.
+
+SYNTAX:
+
+render(request, template_name, context=None, content_type=None, status=None, using=None)
+
+PARAMETERS:
+
+1. request:
+   Represents the current HTTP request.
+
+2. template_name:
+   Specifies the HTML template to be displayed.
+
+3. context:
+   A dictionary containing data that needs to be passed
+   from the view to the HTML template.
+
+4. content_type:
+   Specifies the MIME type of the response.
+
+5. status:
+   Specifies the HTTP status code.
+   Default value is 200.
+
+6. using:
+   Specifies the template engine to be used.
+
+EXAMPLE:
+
+views.py
+
+from django.shortcuts import render
+
+def home(request):
+    data = {
+        'name': 'Bhavana',
+        'course': 'Python Full Stack'
+    }
+
+    return render(request, 'home.html', data)
+
+
+home.html
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Home</title>
+</head>
+<body>
+
+    <h1>Welcome {{ name }}</h1>
+    <h2>Course: {{ course }}</h2>
+
+</body>
+</html>
+
+OUTPUT:
+
+Welcome Bhavana
+Course: Python Full Stack
+
+3. DIFFERENCE BETWEEN PATH() AND RENDER()
+
+PATH():
+- Defines URL patterns.
+- Connects URLs with view functions.
+- Used in urls.py.
+
+RENDER():
+- Displays HTML templates.
+- Passes data from views to templates.
+- Used in views.py.
+
+4. IMPORTANT POINTS
+
+1. path() is imported from django.urls.
+2. render() is imported from django.shortcuts.
+3. URL patterns are written inside urlpatterns.
+4. Context is generally passed as a dictionary.
+5. Django Template Language (DTL) uses {{ }} to display  dynamic values in HTML.
