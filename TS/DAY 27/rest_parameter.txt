@@ -1,0 +1,100 @@
+DAY 28 – TYPESCRIPT REST PARAMETERS
+
+1. WHAT ARE REST PARAMETERS?
+
+Rest parameters allow a function to accept multiple arguments and store them inside a single array.
+
+We use three dots (...) before the parameter name.
+
+SYNTAX:
+
+function functionName(...values: datatype[]) {
+    // statements
+}
+
+2. BASIC EXAMPLE
+
+function add(...numbers: number[]): void {
+
+    console.log(numbers);
+
+}
+
+add(10, 20, 30, 40);
+
+OUTPUT:
+
+[10, 20, 30, 40]
+
+3. REST PARAMETERS WITH REDUCE()
+
+function total(...numbers: number[]): number {
+
+    return numbers.reduce((sum, value) => sum + value, 0);
+
+}
+
+console.log(total(10, 20, 30));
+
+OUTPUT:
+
+60
+
+4. REST PARAMETERS WITH STRINGS
+
+function students(...names: string[]): void {
+
+    names.forEach(name => {
+        console.log(name);
+    });
+
+}
+
+students("Bhavana", "Rahul", "Priya");
+
+OUTPUT:
+
+Bhavana
+Rahul
+Priya
+-
+5. REST PARAMETERS WITH REQUIRED PARAMETERS
+
+A function can contain required parameters before the rest parameter.
+
+EXAMPLE:
+
+function display(course: string, ...students: string[]): void {
+
+    console.log("Course:", course);
+    console.log("Students:", students);
+
+}
+
+display("Python", "Bhavana", "Rahul", "Priya");
+
+OUTPUT:
+
+Course: Python
+Students: [ 'Bhavana', 'Rahul', 'Priya' ]
+
+6. IMPORTANT RULES
+
+1. Rest parameters use three dots (...).
+2. Only one rest parameter is allowed per function.
+3. Rest parameter must be the last parameter.
+4. Rest parameters are stored as an array.
+5. We can specify the array datatype.
+
+
+7. REST PARAMETERS VS OPTIONAL PARAMETERS
+
+OPTIONAL PARAMETERS:
+- Use ? symbol.
+- Argument is not mandatory.
+- Generally used for one optional value.
+
+REST PARAMETERS:
+- Use ... symbol.
+- Accept multiple arguments.
+- Store arguments inside an array.
