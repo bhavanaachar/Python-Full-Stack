@@ -1,0 +1,138 @@
+DAY 43 – INSERTING ELEMENTS IN DOM
+
+1. INTRODUCTION
+
+Inserting elements in DOM means adding new HTML elements dynamically using JavaScript.
+
+We can create, add and insert elements into an HTML document without writing them directly in HTML.
+
+
+2. createElement()
+
+Definition:
+createElement() is used to create a new HTML element dynamically using JavaScript.
+
+Syntax:
+document.createElement("element");
+
+Example:
+
+let heading = document.createElement("h1");
+
+heading.textContent = "Hello JavaScript";
+
+
+3. append()
+
+Definition:
+append() is used to insert an element or text at the end of a parent element.
+
+Example:
+
+let div = document.createElement("div");
+
+div.textContent = "Hello World";
+
+document.body.append(div);
+
+
+4. appendChild()
+
+Definition:
+appendChild() is used to add a node as the last child of a specified parent element.
+
+Example:
+
+let heading = document.createElement("h1");
+
+heading.textContent = "Welcome";
+
+document.body.appendChild(heading);
+
+
+5. prepend()
+
+Definition:
+prepend() is used to insert an element or text at the beginning of a parent element.
+
+Example:
+
+let heading = document.createElement("h1");
+
+heading.textContent = "First Element";
+
+document.body.prepend(heading);
+
+
+6. before()
+
+Definition:
+before() is used to insert an element before a specified element.
+
+Example:
+
+let h1 = document.querySelector("h1");
+
+let p = document.createElement("p");
+
+p.textContent = "This is a paragraph";
+
+h1.before(p);
+
+
+7. after()
+
+Definition:
+after() is used to insert an element after a specified element.
+
+Example:
+
+let h1 = document.querySelector("h1");
+
+let p = document.createElement("p");
+
+p.textContent = "This is a paragraph";
+
+h1.after(p);
+
+
+8. insertBefore()
+
+Definition:
+insertBefore() is used to insert a new node before an existing child node.
+
+Syntax:
+
+parent.insertBefore(newElement, existingElement);
+
+Example:
+
+let parent = document.querySelector("div");
+
+let newElement = document.createElement("h2");
+
+newElement.textContent = "New Heading";
+
+let oldElement = document.querySelector("p");
+
+parent.insertBefore(newElement, oldElement);
+
+
+9. DIFFERENCE BETWEEN APPEND AND PREPEND
+
+append(): Adds an element at the end of the parent.
+
+prepend(): Adds an element at the beginning of the parent.
+
+
+10. DIFFERENCE BETWEEN append() AND appendChild()
+
+append():
+- Can insert multiple nodes.
+- Can insert text directly.
+- Does not return the inserted node.
+
+appendChild():
+- Inserts one node at a time.
+- Cannot directly insert text strings.
+- Returns the appended node.
