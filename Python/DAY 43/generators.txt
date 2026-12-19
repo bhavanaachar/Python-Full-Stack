@@ -1,0 +1,167 @@
+DAY 43 – GENERATORS IN PYTHON
+
+1. INTRODUCTION
+
+Definition:
+
+A Generator is a special type of function that returns values one at a time instead of returning all values at once.
+
+Generators use the yield keyword.
+
+They are memory efficient.
+
+
+2. YIELD KEYWORD
+
+Definition:
+
+The yield keyword is used to return a value from a generator function.
+
+Unlike return, yield pauses the function and remembers its previous state.
+
+Example:
+
+def demo():
+
+    yield 10
+    yield 20
+    yield 30
+
+result = demo()
+
+print(next(result))
+print(next(result))
+print(next(result))
+
+Output:
+
+10
+20
+30
+
+
+3. GENERATOR FUNCTION
+
+Definition:
+
+A function that contains at least one yield statement is called a generator function.
+
+Example:
+
+def numbers():
+
+    yield 1
+    yield 2
+    yield 3
+
+for num in numbers():
+
+    print(num)
+
+Output:
+
+1
+2
+3
+
+
+4. GENERATOR USING FOR LOOP
+
+Example:
+
+def even():
+
+    for i in range(2, 11, 2):
+
+        yield i
+
+for num in even():
+
+    print(num)
+
+Output:
+
+2
+4
+6
+8
+10
+
+
+5. GENERATOR USING NEXT()
+
+Definition:
+
+The next() function is used to retrieve the next value from a generator.
+
+Example:
+
+def fruits():
+
+    yield "Apple"
+    yield "Banana"
+    yield "Mango"
+
+result = fruits()
+
+print(next(result))
+print(next(result))
+print(next(result))
+
+Output:
+
+Apple
+Banana
+Mango
+
+
+6. GENERATOR EXPRESSION
+
+Definition:
+
+A Generator Expression is a short way to create a generator using an expression.
+
+Syntax:
+
+(expression for variable in iterable)
+
+Example:
+
+numbers = (x*x for x in range(1, 6))
+
+for num in numbers:
+
+    print(num)
+
+Output:
+
+1
+4
+9
+16
+25
+
+
+7. DIFFERENCE BETWEEN RETURN AND YIELD
+
+RETURN:
+
+1. Returns a value from a function.
+2. Terminates the function.
+3. Does not remember the previous execution state.
+
+YIELD:
+
+1. Produces a value from a generator.
+2. Pauses the function execution.
+3. Remembers the previous execution state.
+4. Resumes execution when the next value is requested.
+
+
+8. ADVANTAGES OF GENERATORS
+
+1. Saves memory.
+2. Produces values one at a time.
+3. Useful for large datasets.
+4. Improves memory efficiency.
+5. Supports lazy evaluation.
