@@ -1,0 +1,161 @@
+DAY 30 – SPREAD OPERATOR IN TYPESCRIPT
+
+1. INTRODUCTION
+
+Definition:
+
+The Spread Operator is used to expand elements of an array or properties of an object.
+
+It is represented using three dots (...).
+
+It helps to copy, combine and expand arrays and objects.
+
+
+2. SPREAD OPERATOR WITH ARRAYS
+
+Definition:
+
+Spread operator expands the elements of an array into individual elements.
+
+Example:
+
+let arr1: number[] = [10, 20, 30];
+
+let arr2: number[] = [...arr1];
+
+console.log(arr2);
+
+Output:
+[10, 20, 30]
+
+
+3. COMBINING TWO ARRAYS
+
+Definition:
+
+We can use the spread operator to combine two or more arrays into a single array.
+
+Example:
+
+let a: number[] = [10, 20];
+
+let b: number[] = [30, 40];
+
+let result: number[] = [...a, ...b];
+
+console.log(result);
+
+Output:
+[10, 20, 30, 40]
+
+
+4. ADDING ELEMENTS TO AN ARRAY
+
+Example:
+
+let numbers: number[] = [10, 20, 30];
+
+let newNumbers: number[] = [...numbers, 40, 50];
+
+console.log(newNumbers);
+
+Output:
+[10, 20, 30, 40, 50]
+
+
+5. SPREAD OPERATOR WITH OBJECTS
+
+Definition:
+
+Spread operator is used to copy properties from one object into another object.
+
+Example:
+
+let student = {
+    name: "Rahul",
+    age: 22
+};
+
+let newStudent = { ...student };
+
+console.log(newStudent);
+
+Output:
+{ name: "Rahul", age: 22 }
+
+
+6. COMBINING TWO OBJECTS
+
+Example:
+
+let student = {
+    name: "Rahul"
+};
+
+let marks = {
+    score: 90
+};
+
+let result = { ...student, ...marks };
+
+console.log(result);
+
+Output:
+{ name: "Rahul", score: 90 }
+
+
+7. UPDATING OBJECT PROPERTIES
+
+Example:
+
+let user = {
+    name: "Ram",
+    age: 20
+};
+
+let updatedUser = {
+    ...user,
+    age: 25
+};
+
+console.log(updatedUser);
+
+Output:
+{ name: "Ram", age: 25 }
+
+
+8. SPREAD OPERATOR IN FUNCTION CALLS
+
+Definition:
+
+Spread operator can pass array elements as individual function arguments.
+
+Example:
+
+function add(a: number, b: number, c: number) {
+
+    return a + b + c;
+
+}
+
+let numbers: number[] = [10, 20, 30];
+
+console.log(add(...numbers));
+
+Output:
+60
+
+
+9. DIFFERENCE BETWEEN REST AND SPREAD
+
+REST OPERATOR:
+
+- Collects multiple values into an array.
+- Used in function parameters.
+- Groups individual values.
+
+SPREAD OPERATOR:
+
+- Expands an array or object.
+- Used in arrays, objects and function calls.
+- Spreads values individually.
