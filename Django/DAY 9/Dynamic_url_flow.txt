@@ -1,0 +1,122 @@
+DAY 9 – DYNAMIC URL IN DJANGO
+
+1. INTRODUCTION
+
+Definition:
+
+A Dynamic URL is a URL that accepts values as parameters and passes them to a view function.
+
+It allows us to display different data using a single URL pattern.
+
+
+2. FLOW OF DYNAMIC URL
+
+USER
+  |
+  v
+ENTERS URL
+  |
+  v
+URLS.PY
+  |
+  v
+URL PATTERN MATCHING
+  |
+  v
+EXTRACTS URL PARAMETER
+  |
+  v
+VIEWS.PY
+  |
+  v
+VIEW FUNCTION RECEIVES PARAMETER
+  |
+  v
+PROCESSES THE DATA
+  |
+  v
+RETURNS HTTP RESPONSE
+  |
+  v
+USER SEES OUTPUT
+
+
+3. STEPS TO CREATE DYNAMIC URL
+
+STEP 1: CREATE URL IN URLS.PY
+
+from django.urls import path
+from . import views
+
+urlpatterns = [
+
+    path('student/<str:name>/', views.student),
+
+]
+
+
+STEP 2: CREATE VIEW FUNCTION IN VIEWS.PY
+
+from django.http import HttpResponse
+
+def student(request, name):
+
+    return HttpResponse("Welcome " + name)
+
+
+STEP 3: ENTER URL IN BROWSER
+
+http://127.0.0.1:8000/student/Rahul/
+
+
+STEP 4: OUTPUT
+
+Welcome Rahul
+
+
+4. TYPES OF URL PARAMETERS
+
+1. <str:name>
+
+   Accepts a non-empty string excluding '/'.
+
+2. <int:id>
+
+   Accepts an integer.
+
+4. <path:name>
+
+   Accepts a non-empty string including '/'.
+
+
+5. EXAMPLE USING INTEGER PARAMETER
+
+URLS.PY
+
+path('student/<int:id>/', views.student)
+
+
+VIEWS.PY
+
+def student(request, id):
+
+    return HttpResponse("Student ID: " + str(id))
+
+
+BROWSER URL:
+
+http://127.0.0.1:8000/student/101/
+
+
+OUTPUT:
+
+Student ID: 101
+
+
+6. ADVANTAGES OF DYNAMIC URL
+
+1. Reduces the number of URL patterns.
+2. Makes URLs reusable.
+3. Passes values directly to view functions.
+4. Helps display different data dynamically.
+5. Makes web applications flexible.
