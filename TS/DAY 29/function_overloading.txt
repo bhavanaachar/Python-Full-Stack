@@ -1,0 +1,84 @@
+DAY 30 – FUNCTION OVERLOADING IN TYPESCRIPT
+
+1. WHAT IS FUNCTION OVERLOADING?
+
+Definition:
+
+Function overloading allows us to define multiple function signatures with the same function name but different parameter types or numbers of parameters.
+
+It allows a function to work with different types of inputs.
+
+
+2. BASIC EXAMPLE
+
+function display(a: number): void;
+function display(a: string): void;
+
+function display(a: number | string): void {
+    console.log(a);
+}
+
+display(10);
+display("Hello");
+
+Output:
+10
+Hello
+
+
+3. FUNCTION OVERLOADING WITH DIFFERENT PARAMETERS
+
+function add(a: number, b: number): number;
+function add(a: string, b: string): string;
+
+function add(a: number | string,
+             b: number | string): number | string {
+
+    if (typeof a === "number" &&
+        typeof b === "number") {
+        return a + b;
+    }
+
+    return String(a) + String(b);
+}
+
+console.log(add(10, 20));
+console.log(add("Hello ", "World"));
+
+Output:
+30
+Hello World
+
+
+4. FUNCTION OVERLOADING WITH DIFFERENT NUMBER OF PARAMETERS
+
+function student(name: string): void;
+function student(name: string, age: number): void;
+
+function student(name: string, age?: number): void {
+
+    if (age !== undefined) {
+        console.log(name, age);
+    }
+    else {
+        console.log(name);
+    }
+}
+
+student("Rahul");
+student("Arun", 22);
+
+Output:
+Rahul
+Arun 22
+
+
+5. IMPORTANT RULES
+
+- Function names must be the same.
+- Parameter types can be different.
+- Number of parameters can be different.
+- Multiple overload signatures are allowed.
+- One implementation function is required.
+- Implementation must support all overload signatures.
+
