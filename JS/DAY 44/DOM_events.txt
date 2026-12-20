@@ -1,0 +1,197 @@
+DAY 44 – DOM EVENTS IN JAVASCRIPT
+
+1. WHAT ARE DOM EVENTS?
+
+DOM Events are actions performed by the user or browser on a webpage.
+
+Examples:
+- Clicking a button
+- Moving the mouse
+- Pressing a key
+- Submitting a form
+
+
+2. EVENT LISTENER
+
+An event listener is used to listen for a specific event and execute a function.
+
+Syntax:
+element.addEventListener("event", function);
+
+
+3. CLICK EVENT
+
+The click event occurs when the user clicks an HTML element.
+
+HTML:
+<button id="btn">Click Me</button>
+
+JavaScript:
+let btn = document.getElementById("btn");
+
+btn.addEventListener("click", function() {
+    alert("Button Clicked");
+});
+
+Output:
+Button Clicked
+
+
+4. MOUSEOVER EVENT
+
+The mouseover event occurs when the mouse pointer enters an element.
+
+HTML:
+<h1 id="text">Hello World</h1>
+
+JavaScript:
+let text = document.getElementById("text");
+
+text.addEventListener("mouseover", function() {
+    text.style.color = "red";
+});
+
+Output:
+Text color changes to red.
+
+
+5. MOUSEOUT EVENT
+
+The mouseout event occurs when the mouse pointer leaves an element.
+
+HTML:
+<h1 id="text">Hello World</h1>
+
+JavaScript:
+let text = document.getElementById("text");
+
+text.addEventListener("mouseout", function() {
+    text.style.color = "blue";
+});
+
+Output:
+Text color changes to blue.
+
+
+6. KEYDOWN EVENT
+
+The keydown event occurs when the user presses a keyboard key.
+
+HTML:
+<input type="text" id="name">
+
+JavaScript:
+let input = document.getElementById("name");
+
+input.addEventListener("keydown", function(event) {
+    console.log(event.key);
+});
+
+Output:
+Displays the pressed key in the console.
+
+
+7. KEYUP EVENT
+
+The keyup event occurs when the user releases a keyboard key.
+
+JavaScript:
+document.addEventListener("keyup", function(event) {
+    console.log(event.key);
+});
+
+
+8. INPUT EVENT
+
+The input event occurs whenever the user changes the value of an input field.
+
+HTML:
+<input type="text" id="name">
+
+JavaScript:
+let input = document.getElementById("name");
+
+input.addEventListener("input", function() {
+    console.log(input.value);
+});
+
+Output:
+Displays the entered text in the console.
+
+
+9. CHANGE EVENT
+
+The change event occurs when the user commits a change to an input field.
+
+HTML:
+<select id="course">
+    <option>Python</option>
+    <option>JavaScript</option>
+    <option>React</option>
+</select>
+
+JavaScript:
+let course = document.getElementById("course");
+
+course.addEventListener("change", function() {
+    console.log(course.value);
+});
+
+
+10. SUBMIT EVENT
+
+The submit event occurs when the user submits a form.
+
+HTML:
+<form id="form">
+    <input type="text" placeholder="Enter Name">
+    <button type="submit">Submit</button>
+</form>
+
+JavaScript:
+let form = document.getElementById("form");
+
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+    alert("Form Submitted");
+});
+
+Output:
+Form Submitted
+
+11. EVENT OBJECT
+
+Definition:
+The event object provides information about the event that occurred.
+
+Example:
+<button id="btn">Click</button>
+
+let btn = document.getElementById("btn");
+
+btn.addEventListener("click", function(event) {
+    console.log(event.type);
+    console.log(event.target);
+});
+
+Output:
+click
+<button id="btn">Click</button>
+
+13. COMMON DOM EVENTS
+
+Event           Description
+-------------------------------------------
+click           Click an element
+dblclick        Double click
+mouseover       Mouse enters an element
+mouseout        Mouse leaves an element
+keydown         Press a key
+keyup           Release a key
+input           Input value changes
+change          Value change is committed
+submit          Submit a form
+focus           Element gains focus
+blur            Element loses focus
+load            Resource finishes loading
+
