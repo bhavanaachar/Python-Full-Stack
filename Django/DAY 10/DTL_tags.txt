@@ -1,0 +1,151 @@
+DAY 10 – DJANGO TEMPLATE LANGUAGE (DTL)
+
+1. WHAT IS DTL?
+
+DTL stands for Django Template Language.
+
+It is used to connect Python data with HTML and display dynamic content on web pages.
+
+
+2. LOAD STATIC DTL
+
+Definition:
+The load static tag is used to load static files like CSS, JavaScript and images.
+
+Syntax:
+{% load static %}
+
+Example:
+
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet"
+          href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <h1>Welcome to Django</h1>
+</body>
+</html>
+
+
+3. IMAGE DTL
+
+Definition:
+The static tag is used to display images from the static folder in an HTML page.
+
+Syntax:
+<img src="{% static 'images/image.png' %}">
+
+Example:
+
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<body>
+    <h1>Image Example</h1>
+    <img src="{% static 'images/image.png' %}"
+         width="300" height="200">
+</body>
+</html>
+
+
+4. URL DTL
+
+Definition:
+The URL tag is used to generate a URL using the name of a registered URL pattern.
+
+It is used for page navigation.
+
+Syntax:
+<a href="{% url 'url_name' %}">Click</a>
+
+Example:
+
+urls.py
+
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('', views.home, name='home'),
+    path('about/', views.about, name='about'),
+]
+
+views.py
+
+from django.shortcuts import render
+
+def home(request):
+    return render(request, 'home.html')
+
+def about(request):
+    return render(request, 'about.html')
+
+home.html
+
+<h1>Home Page</h1>
+
+<a href="{% url 'about' %}">About</a>
+
+about.html
+
+<h1>About Page</h1>
+
+<a href="{% url 'home' %}">Home</a>
+
+
+5. URL DTL WITH DYNAMIC VALUE
+
+Definition:
+It is used to pass dynamic values through a named URL.
+
+urls.py
+
+path('student/<str:name>/', views.student,
+     name='student'),
+
+views.py
+
+def student(request, name):
+    return render(request, 'student.html',
+                  {'name': name})
+
+home.html
+
+<a href="{% url 'student' 'Rahul' %}">Rahul</a>
+<a href="{% url 'student' 'Arun' %}">Arun</a>
+<a href="{% url 'student' 'Kiran' %}">Kiran</a>
+
+student.html
+
+<h1>Student Name: {{ name }}</h1>
+
+Output:
+Student Name: Rahul
+
+
+6. STATIC FOLDER STRUCTURE
+
+myproject/
+    static/
+        css/
+            style.css
+        images/
+            image.png
+        js/
+            script.js
+    templates/
+        home.html
+    manage.py
+
+
+7. IMPORTANT DTL TAGS
+
+{% load static %}  - Load static library
+{% static '...' %} - Access static files
+{% url '...' %}    - Generate URL
+{{ name }}         - Display dynamic data
