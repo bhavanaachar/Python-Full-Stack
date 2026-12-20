@@ -1,0 +1,91 @@
+DAY 44 – JSON HANDLING IN PYTHON
+
+1. What is JSON?
+
+JSON stands for JavaScript Object Notation.
+
+JSON is a lightweight format used to store and exchange data between applications.
+
+2. Import JSON Module
+
+import json
+
+3. JSON Methods
+
+- json.dumps() : Python to JSON string
+- json.loads() : JSON string to Python
+- json.dump()  : Python to JSON file
+- json.load()  : JSON file to Python
+
+4. json.dumps()
+
+import json
+
+student = {
+    "name": "Rahul",
+    "age": 22,
+    "course": "Python"
+}
+
+data = json.dumps(student)
+print(data)
+
+Output:
+{"name": "Rahul", "age": 22, "course": "Python"}
+
+5. json.loads()
+
+import json
+
+data = '{"name": "Rahul", "age": 22}'
+
+student = json.loads(data)
+
+print(student["name"])
+print(student["age"])
+
+Output:
+Rahul
+22
+
+6. json.dump()
+
+import json
+
+student = {
+    "name": "Rahul",
+    "age": 22
+}
+
+with open("student.json", "w") as f:
+    json.dump(student, f)
+
+It stores Python data in a JSON file.
+
+7. json.load()
+
+import json
+
+with open("student.json", "r") as f:
+    data = json.load(f)
+
+print(data)
+
+It reads data from a JSON file.
+
+8. Difference Between JSON Methods
+
+Method       Purpose
+---------------------------------------
+dumps()      Python to JSON string
+loads()      JSON string to Python
+dump()       Python to JSON file
+load()       JSON file to Python
+
+9. Advantages of JSON
+
+- Lightweight
+- Easy to understand
+- Easy to store data
+- Useful in REST APIs
+- Supports data exchange
