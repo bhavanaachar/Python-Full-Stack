@@ -1,0 +1,161 @@
+DAY 1 – SQL
+
+1. WHAT IS SQL?
+
+SQL stands for Structured Query Language.
+
+SQL is a standard language used to communicate with relational databases.
+
+It is used to store, retrieve, update and delete data from databases.
+
+Example:
+SELECT * FROM STUDENT;
+
+2. WHAT IS DATA?
+
+Data refers to raw facts and figures that have not been processed.
+
+Data may include:
+1. Names
+2. Numbers
+3. Dates
+4. Marks
+5. Addresses
+
+Example:
+
+85, 90, 75, 95
+
+These are raw data values.
+
+3. WHAT IS INFORMATION?
+
+Information is processed and organized data that has meaning.
+
+Example:
+
+Rahul scored 85 marks.
+Arun scored 90 marks.
+Kiran scored 75 marks.
+
+This is information because the data is organized and has meaning.
+
+DIFFERENCE:
+
+Data:
+Raw facts and figures.
+
+Information:
+Processed and meaningful data.
+
+4. WHAT IS A DATABASE?
+
+A database is an organized collection of related data stored electronically.
+ 
+It helps us store, manage, retrieve and update data easily.
+
+Example:
+
+STUDENT DATABASE
+
+ID      NAME       AGE
+1       RAHUL      22
+2       ARUN       23
+3       KIRAN      21
+
+Here, student details are stored in a database.
+
+5. WHAT IS DBMS?
+
+DBMS stands for Database Management System.
+
+It is software used to create, store, manage and retrieve data from databases.
+
+Examples:
+
+1. MySQL
+2. Oracle
+3. PostgreSQL
+4. SQLite
+5. Microsoft SQL Server
+
+6. WHAT IS CRUD?
+
+CRUD represents four basic operations performed on data in a database.
+ 
+CRUD stands for:
+
+C – CREATE
+R – READ
+U – UPDATE
+D – DELETE
+
+7. CREATE OPERATION
+
+Definition:
+
+CREATE operation is used to insert new records into a database table.
+
+SQL COMMAND:
+
+INSERT INTO STUDENT VALUES (1, 'RAHUL', 22);
+
+This inserts a new student record.
+
+8. READ OPERATION
+
+Definition:
+
+READ operation is used to retrieve or display records from a database table.
+
+SQL COMMAND:
+
+SELECT * FROM STUDENT;
+
+This displays all student records.
+
+9. UPDATE OPERATION
+
+Definition:
+
+UPDATE operation is used to modify existing records in a database table.
+
+SQL COMMAND:
+
+UPDATE STUDENT
+SET AGE = 23
+WHERE ID = 1;
+
+This changes Rahul's age to 23.
+
+10. DELETE OPERATION
+
+Definition:
+
+DELETE operation is used to remove existing records from a database table.
+
+SQL COMMAND:
+
+DELETE FROM STUDENT
+WHERE ID = 1;
+
+This deletes the student record whose ID is 1.
+
+11. CRUD OPERATIONS SUMMARY
+
+CREATE – INSERT INTO
+READ   – SELECT
+UPDATE – UPDATE
+DELETE – DELETE
+
+12. REAL-TIME EXAMPLE
+
+Consider a student management system.
+
+CREATE: Add a new student's details.
+
+READ: View student details.
+
+UPDATE:Change a student's marks.
+
+DELETE: Remove a student's record.
