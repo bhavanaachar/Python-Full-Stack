@@ -1,0 +1,175 @@
+DAY 45 – PYTHON
+TOPIC: JSON IN PYTHON
+
+1. WHAT IS JSON?
+
+JSON stands for JavaScript Object Notation.
+
+JSON is a format used to store and exchange data.
+
+It stores data in key-value pairs.
+
+Example:
+
+{
+    "name": "Bhavana",
+    "age": 22,
+    "course": "Python"
+}
+
+
+2. JSON MODULE
+
+Python provides a built-in module called json.
+
+Import:
+
+import json
+
+
+3. JSON DUMPS()
+
+Definition:
+
+json.dumps() converts Python objects into a JSON string.
+
+Example:
+
+import json
+
+data = {
+    "name": "Bhavana",
+    "age": 22
+}
+
+result = json.dumps(data)
+
+print(result)
+
+Output:
+
+{"name": "Bhavana", "age": 22}
+
+
+4. JSON LOADS()
+
+Definition:
+
+json.loads() converts a JSON string into a Python object.
+
+Example:
+
+import json
+
+data = '{"name": "Bhavana", "age": 22}'
+
+result = json.loads(data)
+
+print(result)
+print(result["name"])
+
+Output:
+
+{'name': 'Bhavana', 'age': 22}
+Bhavana
+
+
+5. JSON DUMP()
+
+Definition:
+
+json.dump() writes Python data into a JSON file.
+
+Example:
+
+import json
+
+data = {
+    "name": "Bhavana",
+    "age": 22,
+    "course": "Python"
+}
+
+with open("data.json", "w") as file:
+    json.dump(data, file, indent=4)
+
+Output:
+
+A file named data.json is created.
+
+
+6. JSON LOAD()
+
+Definition:
+
+json.load() reads data from a JSON file.
+
+Example:
+
+import json
+
+with open("data.json", "r") as file:
+    data = json.load(file)
+
+print(data)
+
+Output:
+
+{'name': 'Bhavana', 'age': 22, 'course': 'Python'}
+
+
+7. DIFFERENCE BETWEEN JSON FUNCTIONS
+
+json.dumps()
+Python object → JSON string
+
+json.loads()
+JSON string → Python object
+
+json.dump()
+Python object → JSON file
+
+json.load()
+JSON file → Python object
+
+
+8. JSON DATA TYPES
+
+JSON supports:
+
+1. String
+2. Number
+3. Boolean
+4. Array
+5. Object
+6. Null
+
+Example:
+
+{
+    "name": "Bhavana",
+    "age": 22,
+    "marks": [80, 90, 95],
+    "is_student": true,
+    "address": null
+}
+
+
+9. PRACTICE PROGRAM
+
+import json
+
+students = {
+    "student1": {
+        "name": "Rahul",
+        "marks": 85
+    },
+    "student2": {
+        "name": "Arun",
+        "marks": 90
+    }
+}
+
+result = json.dumps(students, indent=4)
+
+print(result)
