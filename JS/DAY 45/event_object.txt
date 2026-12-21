@@ -1,0 +1,132 @@
+DAY 45 – JAVASCRIPT EVENT OBJECT
+
+1. WHAT IS AN EVENT OBJECT?
+
+An event object is an object that contains information about an event that occurs in the browser.
+
+Whenever an event happens, JavaScript automatically provides an event object to the event handler.
+
+Example events:
+1. Click
+2. Double click
+3. Key press
+4. Mouse movement
+5. Form submission
+
+
+2. EVENT OBJECT SYNTAX
+
+element.addEventListener("click", function(event) {
+    console.log(event);
+});
+
+Here:
+
+event – Contains information about the event.
+
+We can also use:
+e
+evt
+
+Example:
+
+button.addEventListener("click", function(e) {
+    console.log(e);
+});
+
+
+3. EVENT OBJECT PROPERTIES
+
+1. event.type: Returns the type of event.
+
+Example:
+
+button.addEventListener("click", function(e) {
+    console.log(e.type);
+});
+
+Output:
+
+click
+
+
+2. event.target
+
+Returns the HTML element on which the event actually occurred.
+
+Example:
+
+button.addEventListener("click", function(e) {
+    console.log(e.target);
+});
+
+Output:
+
+<button>Click Me</button>
+
+3. EVENT OBJECT WITH BUTTON
+
+HTML:
+
+<button id="btn">Click Me</button>
+
+JAVASCRIPT:
+
+let btn = document.getElementById("btn");
+
+btn.addEventListener("click", function(e) {
+
+    console.log("Event Type:", e.type);
+
+    console.log("Target:", e.target);
+
+    console.log("Current Target:", e.currentTarget);
+
+});
+
+4. PREVENTDEFAULT()
+
+Definition:
+
+preventDefault() is a method used to stop the browser's default behaviour for an event.
+
+Example:
+
+HTML:
+
+<a href="https://google.com" id="link">
+    Google
+</a>
+
+JAVASCRIPT:
+
+let link = document.getElementById("link");
+
+link.addEventListener("click", function(e) {
+
+    e.preventDefault();
+
+    console.log("Default action prevented");
+
+});
+
+Output:
+
+The browser will not navigate to Google.
+
+
+5. IMPORTANT POINTS
+
+1. Event object is automatically passed to the event handler.
+
+2. It contains information about an event.
+
+3. event.type returns the event name.
+
+4. event.target returns the actual target.
+
+5. event.currentTarget returns the element with the event listener.
+
+6. event.key returns the pressed key.
+
+7. event.preventDefault() prevent sthe default browser behaviour.
