@@ -1,0 +1,185 @@
+DAY 11 – DJANGO APPLICATION
+
+1. WHAT IS A DJANGO APPLICATION?
+
+A Django application is a component inside a Django project that is used to perform a specific task.
+
+A single Django project can contain multiple applications.
+
+Example:
+A shopping website can have:
+1. Products application
+2. Users application
+3. Payments application
+
+
+2. CREATE A DJANGO APPLICATION
+
+Command:
+
+python manage.py startapp base
+
+Here, base is the application name.
+
+
+3. APPLICATION FOLDER STRUCTURE
+
+base/
+│
+├── migrations/
+│   └── __init__.py
+│
+├── __init__.py
+├── admin.py
+├── apps.py
+├── models.py
+├── tests.py
+└── views.py
+
+
+4. IMPORTANT FILES
+
+admin.py
+Used to register models in the Django admin panel.
+
+apps.py
+Contains application configuration.
+
+models.py
+Used to create database models.
+
+tests.py
+Used to write test cases.
+
+views.py
+Used to write application logic.
+
+migrations/
+Stores database migration files.
+
+
+5. REGISTER APPLICATION
+
+Open settings.py.
+
+Find INSTALLED_APPS.
+
+Add your application name.
+
+Example:
+
+INSTALLED_APPS = [
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+
+    'base',
+]
+
+
+6. CREATE URLS.PY INSIDE APPLICATION
+
+Create a new file:
+
+base/urls.py
+
+CODE:
+
+from django.urls import path
+from .views import *
+
+urlpatterns = [
+    path('', home, name='home'),
+]
+
+
+7. CREATE VIEW
+
+Open base/views.py.
+
+CODE:
+
+from django.shortcuts import render
+
+def home(request):
+    return render(request, 'home.html')
+
+
+8. CONNECT APPLICATION URLS TO PROJECT
+
+Open myproject/urls.py.
+
+CODE:
+
+from django.contrib import admin
+from django.urls import path, include
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('', include('base.urls')),
+]
+
+
+9. CREATE HTML FILE
+
+Create:
+
+base/templates/home.html
+
+CODE:
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Django Application</title>
+</head>
+<body>
+
+    <center>
+        <h1>Welcome to Django Application</h1>
+        <h2>DAY 11</h2>
+    </center>
+
+</body>
+</html>
+
+
+10. RUN THE SERVER
+
+Command:
+
+python manage.py runserver
+
+Open in browser:
+
+http://127.0.0.1:8000/
+
+
+11. OUTPUT
+
+Welcome to Django Application
+
+DAY 11
+
+
+12. APPLICATION FLOW
+
+Browser
+   |
+   v
+Project urls.py
+   |
+   v
+Application urls.py
+   |
+   v
+views.py
+   |
+   v
+home.html
+   |
+   v
+Browser displays output
