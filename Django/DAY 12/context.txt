@@ -1,0 +1,183 @@
+DAY 12 – DJANGO CONTEXT
+
+1. WHAT IS CONTEXT?
+
+Context is used to pass data from views.py to HTML templates.
+
+Context is generally stored in the form of a dictionary.
+
+Example:
+context = {'name': 'Rahul'}
+
+2. WHY DO WE USE CONTEXT?
+
+- To pass data to HTML.
+- To display dynamic data.
+- To pass lists and dictionaries.
+- To connect Python data with HTML.
+
+3. CONTEXT FLOW
+
+views.py
+    |
+    | Context
+    v
+render()
+    |
+    v
+home.html
+    |
+    v
+Browser Output
+
+4. SIMPLE CONTEXT EXAMPLE
+
+views.py
+
+from django.shortcuts import render
+
+def home(request):
+    context = {
+        'name': 'Rahul',
+        'age': 22
+    }
+    return render(request, 'home.html', context)
+
+
+home.html
+
+<h1>Name: {{ name }}</h1>
+<h2>Age: {{ age }}</h2>
+
+Output:
+
+Name: Rahul
+Age: 22
+
+5. CONTEXT WITH STRING
+
+views.py
+
+def home(request):
+    context = {'data': 'Welcome to Django'}
+    return render(request, 'home.html', context)
+
+home.html
+
+<h1>{{ data }}</h1>
+
+Output:
+Welcome to Django
+
+6. CONTEXT WITH LIST
+
+views.py
+
+def home(request):
+    l = ['Python', 'Django', 'JavaScript']
+    context = {'data': l}
+    return render(request, 'home.html', context)
+
+home.html
+
+{% for i in data %}
+    <h2>{{ i }}</h2>
+{% endfor %}
+
+Output:
+Python
+Django
+JavaScript
+
+7. CONTEXT WITH DICTIONARY
+
+views.py
+
+def home(request):
+    d = {
+        'name': 'Rahul',
+        'age': 22,
+        'city': 'Bangalore'
+    }
+    return render(request, 'home.html', d)
+
+home.html
+
+<h1>{{ name }}</h1>
+<h2>{{ age }}</h2>
+<h3>{{ city }}</h3>
+
+8. CONTEXT WITH LIST OF DICTIONARIES
+
+views.py
+
+def home(request):
+    l = [
+        {'name': 'Rahul', 'age': 22},
+        {'name': 'Arun', 'age': 23},
+        {'name': 'Kiran', 'age': 24}
+    ]
+
+    context = {'students': l}
+    return render(request, 'home.html', context)
+
+home.html
+
+{% for i in students %}
+
+    <h2>Name: {{ i.name }}</h2>
+    <h3>Age: {{ i.age }}</h3>
+
+{% endfor %}
+
+Output:
+
+Name: Rahul
+Age: 22
+
+Name: Arun
+Age: 23
+
+Name: Kiran
+Age: 24
+
+9. CONTEXT WITH IF CONDITION
+
+views.py
+
+def home(request):
+    context = {'age': 22}
+    return render(request, 'home.html', context)
+
+home.html
+
+{% if age >= 18 %}
+    <h1>Eligible</h1>
+{% else %}
+    <h1>Not Eligible</h1>
+{% endif %}
+
+Output:
+Eligible
+
+10. CONTEXT WITH FOR LOOP AND IF
+
+views.py
+
+def home(request):
+    context = {'numbers': [10, 20, 30, 40, 50]}
+    return render(request, 'home.html', context)
+
+home.html
+
+{% for i in numbers %}
+
+    {% if i > 20 %}
+        <h2>{{ i }}</h2>
+    {% endif %}
+
+{% endfor %}
+
+Output:
+30
+40
