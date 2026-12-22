@@ -1,0 +1,132 @@
+DAY 46 – PYTHON SHALLOW COPY AND DEEP COPY
+
+1. WHAT IS COPYING?
+
+Copying means creating a duplicate of an existing object.
+
+Python provides two types of copying:
+
+1. Shallow Copy
+2. Deep Copy
+
+2. SHALLOW COPY
+
+Definition:
+Shallow copy creates a new outer object but shares the nested objects.
+
+Syntax:
+import copy
+new_list = copy.copy(original_list)
+
+Example:
+
+import copy
+
+a = [10, 20, 30]
+b = copy.copy(a)
+
+b[0] = 100
+
+print(a)
+print(b)
+
+Output:
+[10, 20, 30]
+[100, 20, 30]
+
+3. SHALLOW COPY WITH NESTED LIST
+
+import copy
+
+a = [[10, 20], [30, 40]]
+b = copy.copy(a)
+
+b[0][0] = 100
+
+print(a)
+print(b)
+
+Output:
+[[100, 20], [30, 40]]
+[[100, 20], [30, 40]]
+
+Explanation:
+Both lists share the inner lists. Changing the inner list affects both.
+
+4. DEEP COPY
+
+Definition:
+Deep copy creates a new object and recursively copies its nested objects.
+
+Syntax:
+import copy
+new_list = copy.deepcopy(original_list)
+
+Example:
+
+import copy
+
+a = [[10, 20], [30, 40]]
+b = copy.deepcopy(a)
+
+b[0][0] = 100
+
+print(a)
+print(b)
+
+Output:
+[[10, 20], [30, 40]]
+[[100, 20], [30, 40]]
+
+5. ASSIGNMENT OPERATOR
+
+Example:
+
+a = [10, 20, 30]
+b = a
+
+b[0] = 100
+
+print(a)
+print(b)
+
+Output:
+[100, 20, 30]
+[100, 20, 30]
+
+Explanation:
+Both variables refer to the same list. No new list is created.
+
+6. SHALLOW COPY USING COPY()
+
+a = [10, 20, 30]
+b = a.copy()
+
+b.append(40)
+
+print(a)
+print(b)
+
+Output:
+[10, 20, 30]
+[10, 20, 30, 40]
+
+7. SHALLOW VS DEEP COPY
+
+Shallow Copy:
+- Uses copy.copy()
+- Creates a new outer object.
+- Shares nested objects.
+- Usually faster.
+
+Deep Copy:
+- Uses copy.deepcopy()
+- Copies nested objects recursively.
+- Changes to copied nested lists do not affect the original.
+- Usually slower.
+
+8. IMPORTANT METHODS
+
+copy.copy()     : Shallow copy
+copy.deepcopy() : Deep copy
+list.copy()     : Shallow copy
