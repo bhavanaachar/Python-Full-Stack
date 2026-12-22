@@ -1,0 +1,121 @@
+DAY 47 – JAVASCRIPT EVENT BUBBLING
+
+1. WHAT IS EVENT BUBBLING?
+
+Event bubbling is a process in which an event starts from the target element and moves towards its parent elements.
+
+2. EVENT BUBBLING FLOW
+
+        Grandparent
+             ↑
+           Parent
+             ↑
+           Child
+
+When we click the child element:
+
+1. Child
+2. Parent
+3. Grandparent
+
+3. SIMPLE EXAMPLE
+
+index.html
+
+<div id="parent">
+    <button id="child">Click Me</button>
+</div>
+
+<script src="script.js"></script>
+
+----------------------------------------
+
+script.js
+
+let parent = document.getElementById("parent");
+let child = document.getElementById("child");
+
+parent.addEventListener("click", function() {
+    console.log("Parent Clicked");
+});
+
+child.addEventListener("click", function() {
+    console.log("Child Clicked");
+});
+
+Output:
+
+Child Clicked
+Parent Clicked
+
+3. STOP PROPAGATION
+
+Definition:
+
+stopPropagation() is used to stop an event from moving to other elements.
+
+Syntax:
+
+event.stopPropagation();
+
+Example:
+
+let parent = document.getElementById("parent");
+let child = document.getElementById("child");
+
+parent.addEventListener("click", function() {
+    console.log("Parent");
+});
+
+child.addEventListener("click", function(e) {
+
+    console.log("Child");
+
+    e.stopPropagation();
+
+});
+
+Output (click on Child):
+
+Child
+
+Explanation:
+
+The event stops at the child element. The parent event listener does not run.
+
+7. EVENT TARGET IN BUBBLING
+
+parent.addEventListener("click", function(e) {
+
+    console.log(e.target.id);
+
+    console.log(e.currentTarget.id);
+
+});
+
+Output (click on Child):
+
+child
+parent
+
+Explanation:
+
+target:
+The element that triggered the event.
+
+currentTarget:
+The element whose listener is running.
+
+10. IMPORTANT METHODS
+
+addEventListener()
+- Attaches an event listener.
+
+stopPropagation()
+- Stops further event propagation.
+
+event.target
+- Returns the target element.
+
+event.currentTarget
+- Returns the listener's element.
