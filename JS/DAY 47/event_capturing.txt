@@ -1,0 +1,179 @@
+DAY 47 - JAVASCRIPT EVENT CAPTURING
+
+1. WHAT IS EVENT CAPTURING?
+
+Event capturing is a process in which an event travels from the outermost parent element to the target element.
+
+It is also called the capturing phase.
+
+2. WHAT IS EVENT PROPAGATION?
+
+Event propagation is the process of spreading an event through the DOM elements.
+
+There are 3 phases of event propagation:
+
+1. Capturing Phase
+2. Target Phase
+3. Bubbling Phase
+
+3. EVENT PROPAGATION FLOW
+
+Capturing Phase:
+
+Document
+    |
+    v
+  Parent
+    |
+    v
+  Child
+
+Target Phase:
+
+Child (Target Element)
+
+Bubbling Phase:
+
+  Child
+    |
+    v
+  Parent
+    |
+    v
+ Document
+
+
+4. HOW TO USE EVENT CAPTURING?
+
+We use addEventListener() with the third parameter as true.
+
+Syntax:
+
+element.addEventListener("click", function, true);
+
+true  = Event Capturing
+false = Event Bubbling
+
+By default, it is false.
+
+
+5. HTML CODE
+
+File: index.html
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Capturing</title>
+
+    <style>
+        #grandparent {
+            background-color: red;
+            padding: 50px;
+        }
+
+        #parent {
+            background-color: yellow;
+            padding: 50px;
+        }
+
+        #child {
+            background-color: green;
+            padding: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="grandparent">
+
+        <div id="parent">
+
+            <div id="child">
+                Click Me
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+
+
+6. JAVASCRIPT CODE
+
+File: script.js
+
+let grandparent = document.getElementById("grandparent");
+
+let parent = document.getElementById("parent");
+
+let child = document.getElementById("child");
+
+
+grandparent.addEventListener("click", function() {
+    console.log("Grandparent Clicked");
+}, true);
+
+
+parent.addEventListener("click", function() {
+    console.log("Parent Clicked");
+}, true);
+
+
+child.addEventListener("click", function() {
+    console.log("Child Clicked");
+}, true);
+
+
+7. OUTPUT
+
+When we click on the child element:
+
+Grandparent Clicked
+Parent Clicked
+Child Clicked
+
+
+8. DRY RUN
+
+Step 1: User clicks on the child element.
+
+Step 2: Event travels from the outermost element towards the target.
+
+Step 3: Grandparent event executes.
+
+Step 4: Parent event executes.
+
+Step 5: Child event executes.
+
+
+Execution Order:
+
+Grandparent
+     |
+     v
+   Parent
+     |
+     v
+   Child
+
+
+9. DIFFERENCE BETWEEN CAPTURING AND BUBBLING
+
+Event Capturing:
+
+- Outer to inner.
+- Parent to child.
+- Uses true as third parameter.
+
+Event Bubbling:
+
+- Inner to outer.
+- Child to parent.
+- Uses false as third parameter.
+- Default behaviour.
