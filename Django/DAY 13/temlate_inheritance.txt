@@ -1,0 +1,238 @@
+DAY 13 - DJANGO TEMPLATE INHERITANCE - PART 1
+
+1. WHAT IS TEMPLATE INHERITANCE?
+
+Template inheritance is a feature of Django that allows one HTML template to reuse the structure of another HTML template.
+
+Instead of writing the same HTML code on every page, we can create a common parent template and reuse it.
+
+
+2. WHY DO WE USE TEMPLATE INHERITANCE?
+
+- To avoid duplicate code.
+- To reuse HTML code.
+- To reduce development time.
+- To maintain a common website design.
+- To make code easier to maintain.
+
+
+3. TYPES OF TEMPLATES
+
+A. Parent Template (Base Template)
+B. Child Template
+
+
+A. PARENT TEMPLATE
+
+A parent template contains the common structure of a website.
+
+Example:
+- Header
+- Navbar
+- Footer
+- CSS links
+- Common HTML structure
+
+Generally, we name it base.html.
+
+
+B. CHILD TEMPLATE
+
+A child template inherits the structure of the parent template and adds its own content.
+
+Examples:
+- home.html
+- about.html
+- contact.html
+- login.html
+
+
+4. IMPORTANT DTL TAGS
+
+A. {% extends %}: The extends tag is used to inherit a parent template.
+
+Syntax:
+
+{% extends 'base.html' %}
+
+Note: The extends tag must be the first template tag in the child template.
+
+
+B. {% block %}: The block tag creates a section in the parent template that can be replaced by the child template.
+
+Syntax:
+
+{% block content %}
+
+{% endblock %}
+
+
+C. {% endblock %}: The endblock tag indicates the end of a block.
+
+Syntax:
+
+{% endblock %}
+
+
+5. PROJECT FOLDER STRUCTURE
+
+myproject/
+|
+|-- manage.py
+|
+|-- myproject/
+|   |-- settings.py
+|   |-- urls.py
+|
+|-- base/
+    |-- views.py
+    |-- urls.py
+    |
+    |-- templates/
+        |-- base.html
+        |-- home.html
+
+
+6. CREATING A PARENT TEMPLATE
+
+File: base/templates/base.html
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Base Page</title>
+</head>
+<body>
+
+    <h1>Welcome to My Website</h1>
+
+    <hr>
+
+    {% block content %}
+
+    {% endblock %}
+
+    <hr>
+
+    <h3>Footer Section</h3>
+
+</body>
+</html>
+
+
+EXPLANATION:
+
+<h1>: Displays the common heading.
+
+{% block content %}: Creates a section for child template content.
+
+{% endblock %}: Ends the content block.
+
+Footer Section: Common footer for all child templates.
+
+
+7. CREATING A CHILD TEMPLATE
+
+File: base/templates/home.html
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+    <h2>Home Page</h2>
+
+    <p>This is the home page.</p>
+
+{% endblock %}
+
+
+EXPLANATION:
+
+{% extends 'base.html' %}: Inherits the parent template.
+
+{% block content %}: Replaces the content block in base.html.
+
+<h2> and <p>: Displays the child template content.
+
+
+8. CREATING A VIEW FUNCTION
+
+File: base/views.py
+
+from django.shortcuts import render
+
+def home(request):
+    return render(request, 'home.html')
+
+
+9. APPLICATION URL
+
+File: base/urls.py
+
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('', views.home, name='home'),
+]
+
+
+10. PROJECT URL
+
+File: myproject/urls.py
+
+from django.contrib import admin
+from django.urls import path, include
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('', include('base.urls')),
+]
+
+11. RUN THE SERVER
+
+Command:
+
+python manage.py runserver
+
+URL: http://127.0.0.1:8000/
+
+
+12. OUTPUT
+
+Welcome to My Website
+-----------------------------------
+
+Home Page
+
+This is the home page.
+-----------------------------------
+
+Footer Section
+
+
+13. WORKING FLOW
+
+User enters URL
+       |
+       v
+Project urls.py
+       |
+       v
+Application urls.py
+       |
+       v
+views.py
+       |
+       v
+home.html
+       |
+       v
+Extends base.html
+       |
+       v
+Replaces content block
+       |
+       v
+Final HTML Output
+
