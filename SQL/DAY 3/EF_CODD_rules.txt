@@ -1,0 +1,122 @@
+SQL - E.F. CODD'S RULES
+
+1. WHAT ARE E.F. CODD'S RULES?
+
+E.F. Codd's rules are a set of rules defined by Dr. Edgar F. Codd to determine whether a database management system can be considered a true Relational Database Management System (RDBMS).
+
+There are 13 rules in total, numbered from Rule 0 to Rule 12.
+
+2. WHO IS E.F. CODD?
+
+- Full Name: Edgar Frank Codd
+- Introduced the relational model in 1970.
+- Known as the father of the relational database model.
+
+E.F. CODD'S 13 RULES
+
+RULE 0: FOUNDATION RULE
+
+A relational database system must manage databases entirely through relational capabilities.
+
+--------------------------------------------------------------------------------------------------------------
+
+RULE 1: INFORMATION RULE
+
+All information in a relational database must be represented as values in tables consisting of rows and columns.
+
+-------------------------------------------------------------------------------------------------------------
+
+RULE 2: GUARANTEED ACCESS RULE
+
+Every individual data value must be accessible using:
+
+- Table name
+- Primary key
+- Column name
+
+------------------------------------------------------------------------------------------------------------
+
+RULE 3: SYSTEMATIC TREATMENT OF NULL VALUES
+
+The database must support NULL values to represent missing or unknown data.
+
+-------------------------------------------------------------------------------------------------------------
+
+RULE 4: DYNAMIC ONLINE CATALOG
+
+The database description (metadata) must be stored in relational form and accessible using the same query language.
+
+Metadata means data about data.
+
+-------------------------------------------------------------------------------------------------------
+
+RULE 5: COMPREHENSIVE DATA SUBLANGUAGE
+
+The database must support at least one language that can perform:
+
+- Data definition
+- Data manipulation
+- View definition
+- Integrity constraints
+- Authorization
+- Transaction control
+
+------------------------------------------------------------------------------------------------------
+
+RULE 6: VIEW UPDATING RULE
+
+All views that are theoretically updatable must be updatable by the database system.
+
+--------------------------------------------------------------------------------------------------------
+
+RULE 7: HIGH-LEVEL INSERT, UPDATE AND DELETE
+
+The database must support operations on multiple rows at the same times.
+
+-------------------------------------------------------------------------------------------------------
+
+RULE 8: PHYSICAL DATA INDEPENDENCE
+
+Changes in the physical storage of data should not affect application programs.
+
+--------------------------------------------------------------------------------------------------------
+
+RULE 9: LOGICAL DATA INDEPENDENCE
+
+Information-preserving changes to the logical structure of the database should not require changes to existing applications.
+
+----------------------------------------------------------------------------------------------------------
+
+RULE 10: INTEGRITY INDEPENDENCE
+
+Integrity constraints must be defined and stored in the database, rather than only in application programs.
+
+----------------------------------------------------------------------------------------------------------
+
+RULE 11: DISTRIBUTION INDEPENDENCE
+
+Users should not need to know where the data is physically stored or distributed across different locations.
+
+----------------------------------------------------------------------------------------------------------
+
+RULE 12: NON-SUBVERSION RULE
+
+If the database provides low-level data access, it must not allow users to bypass integrity constraints.
+
+---------------------------------------------------------------------------------------------------------
+
+3. QUICK REVISION TABLE
+
+Rule 0  - Foundation Rule
+Rule 1  - Information Rule
+Rule 2  - Guaranteed Access Rule
+Rule 3  - Systematic Treatment of NULL
+Rule 4  - Dynamic Online Catalog
+Rule 5  - Comprehensive Data Sublanguage
+Rule 6  - View Updating Rule
+Rule 7  - High-Level Insert, Update, Delete
+Rule 8  - Physical Data Independence
+Rule 9  - Logical Data Independence
+Rule 10 - Integrity Independence
+Rule 11 - Distribution Independence
+Rule 12 - Non-Subversion Rule
