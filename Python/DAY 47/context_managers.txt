@@ -1,0 +1,184 @@
+DAY 47 - PYTHON CONTEXT MANAGERS
+
+1. WHAT IS A CONTEXT MANAGER?
+
+A context manager is used to manage resources automatically in Python.
+
+It handles the setup and cleanup operations before and after executing a block of code.
+
+2. WHY DO WE USE CONTEXT MANAGERS?
+
+- Automatic resource management.
+- Automatically closes files.
+- Reduces manual cleanup code.
+- Handles cleanup even when an error occurs.
+- Makes code cleaner and easier to read.
+
+3. WITHOUT CONTEXT MANAGER
+
+Example:
+
+f = open("sample.txt", "w")
+
+f.write("Welcome to Python")
+
+f.close()
+
+Output: File created with the given content.
+
+Here, we manually close the file using close().
+
+4. WITH CONTEXT MANAGER
+
+Syntax:
+
+with expression as variable:
+    statements
+
+Example:
+
+with open("sample.txt", "w") as f:
+    f.write("Welcome to Python")
+
+Here, the file is automatically closed after exiting the with block.
+
+5. CHECKING WHETHER FILE IS CLOSED
+
+Example:
+
+with open("sample.txt", "w") as f:
+    f.write("Hello Python")
+
+print(f.closed)
+
+Output: True
+
+6. READING A FILE USING WITH
+
+Example:
+
+with open("sample.txt", "r") as f:
+    print(f.read())
+
+Output: Hello Python
+
+7. WRITING AND APPENDING USING WITH
+
+A. Writing mode (w)
+
+with open("sample.txt", "w") as f:
+    f.write("Python Day 47")
+
+B. Append mode (a)
+
+with open("sample.txt", "a") as f:
+    f.write("\nContext Managers")
+
+8. CUSTOM CONTEXT MANAGER
+
+We can create our own context manager using two special methods.
+
+- __enter__()
+- __exit__()
+
+A. __enter__() METHOD: It executes when entering the with block.
+
+B. __exit__() METHOD: It executes when exiting the with block, even if an exception occurs.
+
+9. CUSTOM CONTEXT MANAGER USING CLASS
+
+Example:
+
+class MyContext:
+
+    def __enter__(self):
+        print("Entering the block")
+        return self
+
+    def __exit__(self, exc_type, exc_value,
+                 traceback):
+        print("Exiting the block")
+
+
+with MyContext() as obj:
+    print("Inside the block")
+
+
+Output:
+
+Entering the block
+Inside the block
+Exiting the block
+
+10. DRY RUN
+
+Step 1: Object of MyContext is created.
+
+Step 2: __enter__() method is executed.
+
+Step 3: Code inside the with block executes.
+
+Step 4: __exit__() method is executed.
+
+11. CONTEXT MANAGER USING DECORATOR
+
+Python provides a contextmanager decorator inside the contextlib module.
+
+Example:
+
+from contextlib import contextmanager
+
+@contextmanager
+def my_context():
+
+    print("Start")
+
+    yield
+
+    print("End")
+
+
+with my_context():
+    print("Hello Python")
+
+
+Output:
+
+Start
+Hello Python
+End
+
+12. EXPLANATION OF YIELD
+
+- yield temporarily pauses the function.
+- Control is transferred to the with block.
+- After the block finishes, the function resumes.
+
+For cleanup that must happen even on errors, use try-finally around yield.
+
+13. CONTEXT MANAGER WITH TRY-FINALLY
+
+Example:
+
+from contextlib import contextmanager
+
+@contextmanager
+def my_context():
+
+    print("Start")
+
+    try:
+        yield
+    finally:
+        print("Cleanup")
+
+
+with my_context():
+    print("Inside block")
+
+
+Output:
+
+Start
+Inside block
+Cleanup
