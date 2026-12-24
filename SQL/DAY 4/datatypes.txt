@@ -1,0 +1,134 @@
+DAY 3 – SQL DATA TYPES
+
+1. What is a Data Type?
+
+A data type defines the kind of value that can be stored in a column of a database table.
+
+Important SQL data types:
+
+1. CHAR       - Fixed-length character data.
+2. VARCHAR    - Variable-length character data.
+3. VARCHAR2   - Variable-length character data in Oracle.
+4. NUMBER     - Numeric values.
+5. DATE       - Date and time in Oracle.
+6. CLOB       - Large character data.
+7. BLOB       - Large binary data, such as images.
+
+Today's topics:
+- CHAR
+- VARCHAR / VARCHAR2
+- Difference between CHAR and VARCHAR
+
+
+2. CHAR Data Type
+
+Definition: CHAR is a fixed-length character data type.
+            It stores character values using a fixed length.
+            If the value is shorter than the specified length,it is padded with spaces.
+
+Syntax:
+column_name CHAR(size)
+
+Example:
+CREATE TABLE student_char (
+    student_id NUMBER,
+    student_name CHAR(10)
+);
+
+INSERT INTO student_char VALUES (1, 'Anu');
+INSERT INTO student_char VALUES (2, 'Bhavana');
+
+SELECT * FROM student_char;
+
+Output:
+STUDENT_ID    STUDENT_NAME
+1             Anu
+2             Bhavana
+
+Internal representation:
+'Anu'     -> 'Anu       '
+'Bhavana' -> 'Bhavana   '
+
+Both values have a length of 10 characters after padding in this example.
+
+Note: The spaces may not be visible in the output.
+
+
+3. VARCHAR / VARCHAR2 Data Type
+
+Definition: VARCHAR is a variable-length character data type.
+            It stores the actual character value without padding it to the declared maximum length.
+            In Oracle, use VARCHAR2 for variable-length text.
+
+Syntax:
+column_name VARCHAR2(size)
+
+Example:
+CREATE TABLE student_varchar (
+    student_id NUMBER,
+    student_name VARCHAR2(10)
+);
+
+INSERT INTO student_varchar VALUES (1, 'Anu');
+INSERT INTO student_varchar VALUES (2, 'Bhavana');
+
+SELECT * FROM student_varchar;
+
+Output:
+STUDENT_ID    STUDENT_NAME
+1             Anu
+2             Bhavana
+
+Internal representation:
+'Anu'     -> 3 characters
+'Bhavana' -> 7 characters
+
+No extra spaces are added to reach 10 characters.
+
+The size specifies the maximum allowed length. In Oracle, the size can be specified in bytes or characters.
+
+4. Difference between CHAR and VARCHAR
+
+CHAR:
+- Fixed-length character data type.
+- Pads shorter values with spaces.
+- Suitable for fixed-length codes.
+- Example: country code, gender code, status code.
+
+VARCHAR / VARCHAR2:
+- Variable-length character data type.
+- Does not pad values to the maximum length.
+- Suitable for values of different lengths.
+- Example: name, email, address, city.
+
+Example comparison:
+
+Value       CHAR(10)        VARCHAR2(10)
+'Hi'        'Hi        '    'Hi'
+'Hello'     'Hello     '    'Hello'
+'Python'    'Python    '    'Python'
+
+5. When to use CHAR?
+
+Use CHAR when values have a fixed length.
+
+Example:
+CREATE TABLE countries (
+    country_code CHAR(2),
+    country_name VARCHAR2(50)
+);
+
+INSERT INTO countries VALUES ('IN', 'India');
+INSERT INTO countries VALUES ('US', 'USA');
+
+8. When to use VARCHAR2?
+
+Use VARCHAR2 when text lengths vary.
+
+Example:
+CREATE TABLE users (
+    user_id NUMBER,
+    username VARCHAR2(30),
+    email VARCHAR2(100),
+    city VARCHAR2(50)
+);
