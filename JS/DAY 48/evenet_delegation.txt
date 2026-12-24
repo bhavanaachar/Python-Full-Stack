@@ -1,0 +1,130 @@
+DAY 48 – JAVASCRIPT EVENT DELEGATION
+
+1. What is Event Delegation?
+
+Event delegation is a technique in JavaScript where we attach a single event listener to a parent element instead of attaching separate event listeners to each child element.
+
+It works using the concept of event bubbling.
+
+2. Why do we use Event Delegation?
+
+- Reduces the number of event listeners.
+- Improves performance.
+- Handles dynamically created elements.
+- Makes code shorter and easier to maintain.
+- Avoids attaching listeners to every child.
+
+3. How does Event Delegation work?
+
+Step 1: User clicks a child element.
+Step 2: The click event is generated.
+Step 3: The event bubbles up to the parent.
+Step 4: The parent event listener executes.
+Step 5: event.target identifies the clicked element.
+
+4. Example without Event Delegation
+
+HTML:
+
+<ul>
+    <li>HTML</li>
+    <li>CSS</li>
+    <li>JavaScript</li>
+</ul>
+
+JavaScript:
+
+const items = document.querySelectorAll("li");
+
+items.forEach(function(item) {
+    item.addEventListener("click", function() {
+        console.log(item.textContent);
+    });
+});
+
+Explanation: Here, each list item has its own event listener. If there are 100 list items, we attach 100 listeners.
+
+5. Example with Event Delegation
+
+HTML:
+
+<ul id="parent">
+    <li>HTML</li>
+    <li>CSS</li>
+    <li>JavaScript</li>
+</ul>
+
+JavaScript:
+
+const parent = document.getElementById("parent");
+
+parent.addEventListener("click", function(event) {
+    if (event.target.tagName === "LI") {
+        console.log(event.target.textContent);
+    }
+});
+
+Output:
+Click HTML       -> HTML
+Click CSS        -> CSS
+Click JavaScript -> JavaScript
+
+Explanation: Only one event listener is attached to the parent. The parent identifies which child was clicked.
+
+6. event.target
+
+Definition: It refers to the element where the event originated.
+
+Example: If we click the CSS list item, event.target refers to that particular list item.
+
+7. Event Delegation with Dynamic Elements
+
+HTML:
+
+<ul id="list">
+    <li>Python</li>
+    <li>JavaScript</li>
+</ul>
+
+<button id="add">Add Item</button>
+
+JavaScript:
+
+const list = document.getElementById("list");
+const add = document.getElementById("add");
+
+list.addEventListener("click", function(event) {
+    if (event.target.tagName === "LI") {
+        console.log(event.target.textContent);
+    }
+});
+
+add.addEventListener("click", function() {
+    const li = document.createElement("li");
+    li.textContent = "React";
+    list.appendChild(li);
+});
+
+Output:
+Click Add Item -> React is added to the list.
+Click React    -> React is printed in console.
+
+Explanation: We do not need to attach a new event listener to the dynamically created React list item.
+
+11. Event Bubbling vs Event Delegation
+
+Event Bubbling: An event propagation mechanism where an event travels from the target to its ancestors.
+
+Event Delegation: A technique where we use event propagation to handle multiple child events through a parent.
+
+12. stopPropagation()
+
+Definition: It prevents an event from propagating further along its event path.
+
+Example:
+
+child.addEventListener("click", function(event) {
+    event.stopPropagation();
+});
+
+If the child stops propagation, the parent's bubbling listener will not receive that event.
