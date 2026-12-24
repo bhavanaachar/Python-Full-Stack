@@ -1,0 +1,223 @@
+DAY 14 - DJANGO MULTILEVEL INHERITANCE
+
+1. DEFINITION
+
+Multilevel inheritance means inheriting a template from another template, which already inherits from a parent template.
+
+Example:
+
+base.html
+    |
+    v
+main.html
+    |
+    +------ home.html
+    |
+    +------ about.html
+
+base.html  -> Parent template
+main.html  -> Child and parent template
+home.html  -> Child template
+about.html -> Child template
+
+We use:
+{% extends %} - To inherit a template.
+{% block %}   - To define a section.
+{% endblock %} - To end a section.
+
+
+2. FOLDER STRUCTURE
+
+myproject/
+|
+|-- manage.py
+|
+|-- myproject/
+|   |-- settings.py
+|   |-- urls.py
+|
+|-- app1/
+|   |-- templates/
+|       |-- app1/
+|           |-- base.html
+|           |-- main.html
+|
+|-- app2/
+    |-- views.py
+    |-- urls.py
+    |-- templates/
+        |-- app2/
+            |-- home.html
+            |-- about.html
+
+
+3. BASE.HTML - LEVEL 1
+
+Location:
+app1/templates/app1/base.html
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}Website{% endblock %}</title>
+</head>
+<body>
+
+    <nav>
+        <a href="{% url 'home' %}">Home</a> |
+        <a href="{% url 'about' %}">About</a>
+    </nav>
+
+    <hr>
+
+    {% block content %}
+    {% endblock %}
+
+    <hr>
+
+    <footer>
+        <p>Copyright 2026</p>
+    </footer>
+
+</body>
+</html>
+
+Explanation: Base.html contains common navigation and footer. All child templates can inherit these sections.
+
+
+4. MAIN.HTML - LEVEL 2
+
+Location: app1/templates/app1/main.html
+
+{% extends 'app1/base.html' %}
+
+{% block content %}
+
+    <h1>My E-Commerce Website</h1>
+
+    {% block page_content %}
+    {% endblock %}
+
+{% endblock %}
+
+Explanation: Main.html inherits base.html. It adds a common heading. It creates another block called page_content.
+
+
+5. HOME.HTML - LEVEL 3
+
+Location: app2/templates/app2/home.html
+
+{% extends 'app1/main.html' %}
+
+{% block title %}Home Page{% endblock %}
+
+{% block page_content %}
+
+    <h2>Welcome to Home Page</h2>
+
+    <ul>
+        <li>Mobiles</li>
+        <li>Laptops</li>
+        <li>Clothes</li>
+        <li>Groceries</li>
+        <li>Accessories</li>
+    </ul>
+
+{% endblock %}
+
+Explanation: Home.html inherits main.html. It also receives base.html through main.html.
+
+
+6. ABOUT.HTML - LEVEL 3
+
+Location: app2/templates/app2/about.html
+
+{% extends 'app1/main.html' %}
+
+{% block title %}About Page{% endblock %}
+
+{% block page_content %}
+
+    <h2>About Us</h2>
+    <p>This is an e-commerce website.</p>
+
+{% endblock %}
+
+
+7. VIEWS.PY
+
+Location: app2/views.py
+
+from django.shortcuts import render
+
+def home(request):
+    return render(request, 'app2/home.html')
+
+def about(request):
+    return render(request, 'app2/about.html')
+
+
+8. APP URLS.PY
+
+Location: app2/urls.py
+
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('', views.home, name='home'),
+    path('about/', views.about, name='about'),
+]
+
+
+9. PROJECT URLS.PY
+
+Location: myproject/urls.py
+
+from django.contrib import admin
+from django.urls import path, include
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('', include('app2.urls')),
+]
+
+
+10. SETTINGS.PY
+
+Location: myproject/settings.py
+
+INSTALLED_APPS = [
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+    'app1',
+    'app2',
+]
+
+11. RUN THE PROJECT
+
+Command: python manage.py runserver
+
+Open:http://127.0.0.1:8000/
+
+14. HOW IT WORKS
+
+Step 1: User opens the home URL.
+
+Step 2: Django calls the home view.
+
+Step 3: The view renders home.html.
+
+Step 4: home.html extends main.html.
+
+Step 5: main.html extends base.html.
+
+Step 6: Django combines the templates.
+
+Step 7: The final page is displayed.
+
+Common navigation and footer come from base.html. Common heading comes from main.html. Page-specific content comes from home.html.
