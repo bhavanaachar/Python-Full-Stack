@@ -1,0 +1,157 @@
+DAY 49 – PYTHON DECORATORS
+
+1. What is a decorator?
+
+A decorator is a callable that adds or changes the behavior of a function without changing the original function's body.
+
+Common uses:
+- Logging
+- Measuring execution time
+- Checking permissions
+- Reusing common behavior
+
+
+2. Basic decorator example
+
+Code:
+
+def my_decorator(func):
+    def wrapper():
+        print("Before function")
+        func()
+        print("After function")
+    return wrapper
+
+@my_decorator
+def greet():
+    print("Hello Python")
+
+greet()
+
+Output:
+
+Before function
+Hello Python
+After function
+
+Explanation:
+- my_decorator receives the greet function.
+- wrapper adds behavior before and after greet.
+- return wrapper returns the function itself.
+- @my_decorator replaces greet with the wrapper.
+
+
+3. How does @ work?
+
+This code:
+
+@my_decorator
+def greet():
+    print("Hello")
+
+Is equivalent to:
+
+def greet():
+    print("Hello")
+
+greet = my_decorator(greet)
+
+Calling greet() now calls the wrapper.
+
+
+4. Decorator with arguments and return values
+
+Use *args and **kwargs to accept arguments. Return the original function's result.
+
+Code:
+
+def my_decorator(func):
+    def wrapper(*args, **kwargs):
+        print("Calculation started")
+        result = func(*args, **kwargs)
+        print("Calculation completed")
+        return result
+    return wrapper
+
+@my_decorator
+def add(a, b):
+    return a + b
+
+print(add(10, 20))
+
+Output:
+
+Calculation started
+Calculation completed
+30
+
+*args collects positional arguments.
+**kwargs collects keyword arguments.
+
+
+5. Real-time example: Execution time
+
+import time
+from functools import wraps
+
+def timer(func):
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        start = time.perf_counter()
+        result = func(*args, **kwargs)
+        end = time.perf_counter()
+        print("Time taken:", end - start)
+        return result
+    return wrapper
+
+@timer
+def task():
+    time.sleep(2)
+    print("Task completed")
+
+task()
+
+Sample output:
+
+Task completed
+Time taken: 2.001
+
+The exact time varies.
+@wraps preserves metadata such as the original function's name and docstring.
+
+6. Multiple decorators
+
+Code:
+
+def first(func):
+    def wrapper():
+        print("First start")
+        func()
+        print("First end")
+    return wrapper
+
+def second(func):
+    def wrapper():
+        print("Second start")
+        func()
+        print("Second end")
+    return wrapper
+
+@first
+@second
+def greet():
+    print("Hello")
+
+greet()
+
+Output:
+
+First start
+Second start
+Hello
+Second end
+First end
+
+Equivalent to:
+greet = first(second(greet))
+
