@@ -1,0 +1,102 @@
+DAY 5 OF SQL NUMBER, DATE, LARGE OBJECTS
+
+4. NUMBER - NUMERIC VALUES
+
+NUMBER is a data type used to store whole numbers and decimal numbers.
+
+Examples:
+100
+-25
+99.50
+0
+
+Syntax:
+        NUMBER
+        NUMBER(precision)
+        NUMBER(precision, scale)
+
+Precision = Maximum number of significant digits.
+Scale     = Number of decimal places when positive.
+
+Example:
+NUMBER(5,2)
+
+Here:
+5 = Total digits allowed.
+2 = Digits after the decimal point.
+
+Maximum positive value: 999.99
+
+Valid values:
+123.45
+99.50
+10.00
+
+5. DATE - DATE AND TIME
+
+Oracle DATE stores year, month, day, hour,minute and second.
+
+It does not store fractional seconds or a time zone.
+
+Format:
+DD   = Day
+MM   = Month
+YYYY = Year
+HH24 = Hour in 24-hour format
+MI   = Minutes
+SS   = Seconds
+
+6. CLOB - CHARACTER LARGE OBJECT
+
+CLOB stores large amounts of character data.
+
+Uses:
+- Blog articles
+- Product descriptions
+- Feedback
+- Long text documents
+
+7. BLOB - BINARY LARGE OBJECT
+
+BLOB stores large amounts of binary data.
+
+Uses:
+- Images
+- Audio files
+- Video files
+- PDF files
+
+8. DIFFERENCE BETWEEN DATA TYPES
+
+NUMBER   -> Numeric values.
+DATE     -> Date and time to the second.
+CLOB     -> Large character data.
+BLOB     -> Large binary data.
+
+VARCHAR2 -> Variable-length text with a specified maximum size.
+CLOB     -> Large text that may exceed the VARCHAR2 size limit.
+
+CLOB vs BLOB:
+CLOB stores text characters.
+BLOB stores raw binary bytes.
+
+9. INTERVIEW QUESTIONS
+
+Q1. What is NUMBER(6,2)?
+Ans: Up to 6 total digits, with 2 decimal places.
+
+Q2. Does Oracle DATE store time?
+Ans: Yes, including hours, minutes and seconds.
+
+Q3. What is SYSDATE?
+Ans: An Oracle function returning the database server's current date and time as a DATE.
+
+Q4. Which data type stores long text?
+Ans: CLOB.
+
+Q5. Which data type stores images?
+Ans: BLOB.
+
+Q6. What is the difference between TO_DATE and TO_CHAR?
+Ans:    TO_DATE converts text to a DATE.
+        TO_CHAR formats a date as text.
