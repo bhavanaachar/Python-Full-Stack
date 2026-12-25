@@ -1,0 +1,148 @@
+DAY 15 OF DJANGO Dynamic URL
+
+1. What is a dynamic URL?
+A dynamic URL accepts a value from the URL and passes it to the view function.
+
+Example:
+http://127.0.0.1:8000/category/1/
+http://127.0.0.1:8000/category/2/
+
+Here, 1 and 2 are dynamic values.
+
+2. Syntax: path('category/<int:category_id>/', views.category)
+
+<int:category_id> - accepts an integer
+<str:name>        - accepts a string
+
+3. Practice: E-commerce categories
+Click a category on the home page to see its products on another page.
+
+PROJECT STRUCTURE
+myproject/
+    manage.py
+    myproject/
+        settings.py
+        urls.py
+    shop/
+        views.py
+        urls.py
+        templates/
+            home.html
+            category.html
+
+myproject/urls.py
+
+from django.contrib import admin
+from django.urls import path, include
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('', include('shop.urls')),
+]
+
+shop/urls.py
+
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('', views.home, name='home'),
+    path('category/<int:category_id>/',
+         views.category, name='category'),
+]
+
+shop/views.py
+
+from django.shortcuts import render
+
+categories = {
+    1: 'Mobile',
+    2: 'Laptop',
+    3: 'Clothes',
+    4: 'Shoes',
+    5: 'Accessories',
+}
+
+products = {
+    1: ['iPhone', 'Samsung', 'OnePlus', 'Pixel', 'Vivo'],
+    2: ['HP', 'Dell', 'Lenovo', 'MacBook', 'Asus'],
+    3: ['Shirt', 'Jeans', 'Top', 'Kurti', 'Jacket'],
+    4: ['Nike', 'Adidas', 'Puma', 'Reebok', 'Boots'],
+    5: ['Watch', 'Belt', 'Bag', 'Cap', 'Sunglasses'],
+}
+
+def home(request):
+    return render(request, 'home.html', {
+        'categories': categories,
+    })
+
+def category(request, category_id):
+    return render(request, 'category.html', {
+        'name': categories.get(category_id, 'Not found'),
+        'products': products.get(category_id, []),
+    })
+
+shop/templates/home.html
+
+<h1>E-commerce Task</h1>
+<h2>Categories</h2>
+
+{% for id, name in categories.items %}
+    <p>
+        <a href="{% url 'category' id %}">{{ name }}</a>
+    </p>
+{% endfor %}
+
+shop/templates/category.html
+
+<h1>{{ name }}</h1>
+
+<ul>
+    {% for product in products %}
+        <li>{{ product }}</li>
+    {% empty %}
+        <li>No products found.</li>
+    {% endfor %}
+</ul>
+
+<a href="{% url 'home' %}">Back to Home</a>
+
+4. Settings In settings.py, add 'shop' to INSTALLED_APPS. Keep the default APP_DIRS = True in TEMPLATES.
+
+5. Run
+python manage.py runserver
+
+Open:
+http://127.0.0.1:8000/
+
+6. Expected output
+
+E-commerce Task
+
+Categories
+Mobile
+Laptop
+Clothes
+Shoes
+Accessories
+
+Click Laptop: URL: http://127.0.0.1:8000/category/2/
+
+Laptop
+- HP
+- Dell
+- Lenovo
+- MacBook
+- Asus
+Back to Home
+
+7. How it works
+Click Laptop
+    -> /category/2/
+    -> urls.py captures 2
+    -> category(request, category_id=2)
+    -> view finds Laptop products
+    -> category.html displays them
+
+{% url 'category' id %}
+This generates the URL using the URL name and ID. No need to hardcode the URL in HTML.
