@@ -1,0 +1,160 @@
+DAY 53 OF JAVASCRIPT Shallow Copy vs Deep Copy
+
+1. WHAT IS SHALLOW COPY?
+
+A shallow copy creates a new outer object or array, but nested objects and arrays are still shared with the original.
+
+Changing a top-level property in the copy does not change the original.
+
+Changing a nested object can affect both.
+
+Example:
+
+let original = {
+    name: "Alex",
+    marks: 80
+};
+
+let copy = { ...original };
+
+copy.name = "Sam";
+
+console.log(original);
+console.log(copy);
+
+Output:
+{ name: "Alex", marks: 80 }
+{ name: "Sam", marks: 80 }
+
+2. SHALLOW COPY WITH NESTED OBJECTS
+
+let original = {
+    name: "Alex",
+    address: {
+        city: "Bangalore"
+    }
+};
+
+let copy = { ...original };
+
+copy.address.city = "Mysore";
+
+console.log(original.address.city);
+console.log(copy.address.city);
+
+Output:
+Mysore
+Mysore
+
+Explanation: Both objects refer to the same nested address object. So changing city through copy also changes what original sees.
+
+original ----> { name, address } ---+
+                                    |
+                                    v
+                              { city: ... }
+                                    ^
+                                    |
+copy --------> { name, address } ---+
+
+3. METHODS OF SHALLOW COPY
+
+For objects:
+
+let obj1 = { a: 10, b: 20 };
+
+let obj2 = { ...obj1 };
+
+        OR
+
+let obj3 = Object.assign({}, obj1);
+
+For arrays:
+
+let arr1 = [10, 20, 30];
+
+let arr2 = [...arr1];
+
+        OR
+
+let arr3 = arr1.slice();
+
+Example:
+
+let arr1 = [10, 20, 30];
+let arr2 = [...arr1];
+
+arr2[0] = 100;
+
+console.log(arr1);
+console.log(arr2);
+
+Output:
+[10, 20, 30]
+[100, 20, 30]
+
+4. WHAT IS DEEP COPY?
+
+A deep copy creates an independent copy of an object, including its nested objects and arrays.
+
+Changing a nested value in the copy does not change the original.
+
+6. DEEP COPY USING JSON
+
+let original = {
+    name: "Alex",
+    marks: {
+        maths: 90
+    }
+};
+
+let copy = JSON.parse(JSON.stringify(original));
+
+copy.marks.maths = 100;
+
+console.log(original.marks.maths);
+console.log(copy.marks.maths);
+
+Output:
+90
+100
+
+JSON.stringify() converts the object into a string.
+JSON.parse() converts the string back into an object.
+
+Limitations:
+- Dates become strings.
+- Undefined and function properties are lost.
+- Circular references cause an error.
+- Map and Set are not preserved correctly.
+
+7. DEEP COPY OF A NESTED ARRAY
+
+let original = [
+    { name: "Laptop", price: 50000 },
+    { name: "Mobile", price: 20000 }
+];
+
+let copy = structuredClone(original);
+
+copy[0].price = 45000;
+
+console.log(original[0].price);
+console.log(copy[0].price);
+
+Output:
+50000
+45000
+
+8. SHALLOW COPY VS DEEP COPY
+
+Shallow Copy:
+- Creates a new outer object or array.
+- Shares nested object references.
+- Usually uses less time and memory.
+- Examples: spread, Object.assign(), slice().
+
+Deep Copy:
+- Copies nested data independently.
+- Usually uses more time and memory.
+- Useful when nested data must be independent.
+- Example: structuredClone().
