@@ -1,0 +1,138 @@
+DAY 51 OF PYTHON Collections Module
+
+1. WHAT IS THE COLLECTIONS MODULE?
+
+The collections module is a built-in Python module that provides specialized container data types.
+
+It helps us perform common operations on lists, dictionaries and other collections more easily.
+
+Important collections:
+1. Counter
+2. defaultdict
+3. deque
+4. namedtuple
+5. OrderedDict
+
+from collections import Counter, defaultdict, deque
+
+2. COUNTER
+
+Counter is used to count how many times each element appears in an iterable.
+
+Example 1: Counting characters
+
+from collections import Counter
+
+text = "banana"
+result = Counter(text)
+
+print(result)
+
+Output:
+Counter({'a': 3, 'n': 2, 'b': 1})
+
+
+Example 2: Counting numbers
+
+from collections import Counter
+
+numbers = [10, 20, 10, 30, 20, 10]
+
+result = Counter(numbers)
+
+print(result)
+
+Output:
+Counter({10: 3, 20: 2, 30: 1})
+
+3. COUNTER METHODS
+
+A. most_common(): Returns elements and their counts, ordered from most frequent to least frequent.
+
+from collections import Counter
+
+c = Counter([1, 2, 2, 3, 3, 3])
+
+print(c.most_common(2))
+
+Output:
+[(3, 3), (2, 2)]
+
+B. elements(): Returns an iterator repeating each element according to its positive count.
+
+from collections import Counter
+
+c = Counter({"a": 2, "b": 3})
+
+print(list(c.elements()))
+
+Output:
+['a', 'a', 'b', 'b', 'b']
+
+
+C. Accessing a count
+
+from collections import Counter
+
+c = Counter("python")
+
+print(c["p"])
+print(c["z"])
+
+Output:
+1
+0
+
+Missing elements return 0.
+
+4. DEFAULTDICT
+
+defaultdict is a dictionary subclass that can automatically create a default value for a missing key when accessed using square brackets.
+
+Normal dictionary:
+
+d = {"name": "Anu"}
+
+print(d["age"])
+
+Output:
+KeyError: 'age'
+
+Using defaultdict:
+
+from collections import defaultdict
+
+d = defaultdict(int)
+
+d["age"] = 21
+
+print(d["age"])
+print(d["marks"])
+
+Output:
+21
+0
+
+int() gives 0 by default.
+
+Common default factories:
+int   -> 0
+list  -> []
+set   -> set()
+str   -> ""
+
+5. DEFAULTDICT WITH LIST
+
+from collections import defaultdict
+
+students = defaultdict(list)
+
+students["IT"].append("Anu")
+students["IT"].append("Ravi")
+students["AI"].append("Neha")
+
+print(dict(students))
+
+Output: {'IT': ['Anu', 'Ravi'], 'AI': ['Neha']}
+
+If the key does not exist, an empty list is created automatically when accessed.
