@@ -1,0 +1,291 @@
+Django - Dynamic URL E-commerce Categories and Products
+
+1. What is a Dynamic URL?
+
+A dynamic URL is a URL in which a part of the path changes depending on what the user clicks.
+
+Example:
+
+http://127.0.0.1:8000/category/mobile/
+http://127.0.0.1:8000/category/laptop/
+http://127.0.0.1:8000/category/shoes/
+
+Here, mobile, laptop and shoes are dynamic values.
+
+We don't need to create a separate view and HTML page for every category.
+
+We can use one dynamic URL, one view function and one category template for all categories.
+
+
+2. Our E-commerce Task
+
+Home Page:
+1. Mobile
+2. Laptop
+3. Shoes
+4. Clothes
+5. Accessories
+
+When we click Mobile, show 5 mobile products.
+When we click Laptop, show 5 laptop products.
+Similarly for the other categories.
+
+3. Project Structure
+
+ecommerce/
+    manage.py
+    ecommerce/
+        __init__.py
+        settings.py
+        urls.py
+        views.py
+        templates/
+            home.html
+            category.html
+
+4. settings.py
+
+Open ecommerce/settings.py.
+
+Find TEMPLATES and change the DIRS line to:
+
+"DIRS": [BASE_DIR / "ecommerce" / "templates"],
+
+Keep the remaining settings as they are.
+
+This tells Django where to find our HTML files.
+
+
+5. urls.py
+
+File: ecommerce/urls.py
+
+from django.contrib import admin
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path("admin/", admin.site.urls),
+    path("", views.home, name="home"),
+    path("category/<str:category_name>/",
+         views.category, name="category"),
+]
+
+Explanation:
+
+path("", views.home, name="home")
+
+This opens the home page.
+
+path("category/<str:category_name>/", ...)
+
+<str:category_name> is the dynamic part.
+
+str           -> Accepts a string in the URL.
+category_name -> Variable passed to the view.
+name          -> Used to generate URLs in HTML.
+
+Example:
+
+URL: /category/mobile/
+category_name = "mobile"
+
+URL: /category/laptop/
+category_name = "laptop"
+
+
+6. views.py
+
+File: ecommerce/views.py
+
+from django.shortcuts import render, get_object_or_404
+from django.http import Http404
+
+products = {
+    "mobile": [
+        "Samsung", "Apple", "OnePlus",
+        "Vivo", "Oppo"
+    ],
+    "laptop": [
+        "Dell", "HP", "Lenovo",
+        "Asus", "Acer"
+    ],
+    "shoes": [
+        "Nike", "Adidas", "Puma",
+        "Reebok", "Bata"
+    ],
+    "clothes": [
+        "Shirt", "T-shirt", "Jeans",
+        "Kurti", "Jacket"
+    ],
+    "accessories": [
+        "Watch", "Bag", "Belt",
+        "Wallet", "Sunglasses"
+    ]
+}
+
+def home(request):
+    return render(request, "home.html", {
+        "categories": products.keys()
+    })
+
+def category(request, category_name):
+    if category_name not in products:
+        raise Http404("Category not found")
+
+    return render(request, "category.html", {
+        "category_name": category_name,
+        "items": products[category_name]
+    })
+
+Explanation:
+
+products.keys(): -> Gives all five category names.
+
+category_name: -> Receives the value from the dynamic URL.
+
+products[category_name]: -> Gets the list of products for that category.
+
+Example:
+
+category_name = "mobile"
+
+products[category_name]
+
+Result: ["Samsung", "Apple", "OnePlus", "Vivo", "Oppo"]
+
+Http404: Shows a page-not-found error if the category does not exist.
+
+
+7. home.html
+
+File: ecommerce/templates/home.html
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>E-commerce</title>
+</head>
+<body>
+    <h1>E-commerce Categories</h1>
+
+    <ul>
+        {% for category in categories %}
+            <li>
+                <a href="{% url 'category' category %}">
+                    {{ category|title }}
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
+
+Important line:
+
+{% url 'category' category %}
+
+'category' -> Name given in urls.py.
+category   -> Value passed into the dynamic URL.
+
+If category = "mobile", Django generates:
+
+/category/mobile/
+
+If category = "laptop", Django generates:
+
+/category/laptop/
+
+
+8. category.html
+
+File: ecommerce/templates/category.html
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Products</title>
+</head>
+<body>
+    <h1>{{ category_name|title }}</h1>
+
+    <ul>
+        {% for item in items %}
+            <li>{{ item }}</li>
+        {% endfor %}
+    </ul>
+
+    <a href="{% url 'home' %}">Back to Home</a>
+</body>
+</html>
+
+Explanation:
+
+{{ category_name|title }}
+-> Displays the selected category with a capitalized first letter.
+
+{% for item in items %}
+-> Displays each product in the list.
+
+{% url 'home' %}
+-> Generates the home page URL.
+
+
+9. Run the Project
+
+Open the terminal in VS Code. Go to the folder containing manage.py.
+
+Command:
+
+python manage.py runserver
+
+Open:
+http://127.0.0.1:8000/
+
+10. How Dynamic URL Works - Step by Step
+
+Step 1:User clicks Mobile.
+
+Step 2:Browser requests /category/mobile/.
+
+Step 3:Django matches the URL pattern:
+
+category/<str:category_name>/
+
+Step 4: Django calls the view with:
+
+category_name = "mobile"
+
+Step 5: The view gets the list using:
+
+products[category_name]
+
+Step 6: The view sends the list to category.html.
+
+Step 7: The HTML for loop displays the five products.
+
+Flow:
+
+home.html
+    |
+    v
+Click Mobile
+    |
+    v
+/category/mobile/
+    |
+    v
+urls.py
+    |
+    v
+views.category(request, "mobile")
+    |
+    v
+products["mobile"]
+    |
+    v
+category.html
+    |
+    v
+Display 5 mobile products
+
