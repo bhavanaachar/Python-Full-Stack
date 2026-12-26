@@ -1,0 +1,90 @@
+Python - Day 50 Dataclasses
+
+1. What is a dataclass?
+
+A dataclass is a class that mainly stores data. The @dataclass decorator automatically creates methods like __init__, __repr__ and __eq__.
+
+Import: from dataclasses import dataclass
+
+2. Basic example
+
+from dataclasses import dataclass
+
+@dataclass
+class Student:
+    name: str
+    age: int
+
+s1 = Student("Riya", 22)
+
+print(s1.name)
+print(s1.age)
+print(s1)
+
+Output:
+Riya
+22
+Student(name='Riya', age=22)
+
+Explanation: We don't need to write __init__ manually. The decorator creates it for us.
+
+
+3. Default values
+
+from dataclasses import dataclass
+
+@dataclass
+class Student:
+    name: str
+    course: str = "Python"
+
+s1 = Student("Riya")
+print(s1)
+
+Output: Student(name='Riya', course='Python')
+
+Note: Fields without default values must come before fields with default values.
+
+4. Comparing two objects
+
+from dataclasses import dataclass
+
+@dataclass
+class Student:
+    name: str
+    age: int
+
+s1 = Student("Riya", 22)
+s2 = Student("Riya", 22)
+s3 = Student("Anu", 21)
+
+print(s1 == s2)
+print(s1 == s3)
+
+Output:
+True
+False
+
+Explanation: By default, dataclasses compare field values when both objects belong to the same class.
+
+5. Frozen dataclass
+
+frozen=True prevents normal reassignment of fields after object creation.
+
+from dataclasses import dataclass
+
+@dataclass(frozen=True)
+class Product:
+    name: str
+    price: int
+
+p1 = Product("Pen", 10)
+print(p1.price)
+
+# p1.price = 20
+# Uncommenting this line raises FrozenInstanceError.
+
+Output:
+10
+
+Note: If a frozen dataclass contains a list, the contents of that list can still change.
