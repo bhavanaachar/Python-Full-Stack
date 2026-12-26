@@ -1,0 +1,167 @@
+SQL - Day 6 Constraints
+
+1. What are Constraints?
+
+Constraints are rules applied to table columns to maintain the accuracy and integrity of data.
+
+They prevent invalid data from being inserted or updated in a table.
+
+Types of Constraints:
+1. UNIQUE
+2. CHECK
+3. NOT NULL
+4. PRIMARY KEY
+5. FOREIGN KEY
+
+
+2. UNIQUE Constraint
+
+The UNIQUE constraint prevents duplicate values in a column or a combination of columns.
+
+Syntax: column_name datatype UNIQUE
+
+Example:
+
+CREATE TABLE Student (
+    student_id NUMBER,
+    email VARCHAR2(100) UNIQUE
+);
+
+INSERT INTO Student VALUES (1, 'a@gmail.com');
+INSERT INTO Student VALUES (2, 'b@gmail.com');
+INSERT INTO Student VALUES (3, 'a@gmail.com');
+
+Output:
+        First two records are inserted.
+        Third record gives a UNIQUE constraint error
+        because the email already exists.
+
+3. CHECK Constraint
+
+The CHECK constraint allows values that satisfy a specified condition. It rejects values that make the condition false.
+
+Syntax: column_name datatype CHECK (condition)
+
+Example:
+
+CREATE TABLE Employee (
+    emp_id NUMBER,
+    age NUMBER CHECK (age >= 18)
+);
+
+INSERT INTO Employee VALUES (1, 22);
+INSERT INTO Employee VALUES (2, 15);
+
+Output:
+        First record is inserted.
+        Second record gives a CHECK constraint error
+        because 15 is less than 18.
+
+Note: CHECK alone allows NULL. Use NOT NULL too if a value must be provided.
+
+
+4. NOT NULL Constraint
+
+The NOT NULL constraint ensures that a column cannot contain a NULL value.
+
+Syntax: column_name datatype NOT NULL
+
+Example:
+
+CREATE TABLE Teacher (
+    teacher_id NUMBER,
+    teacher_name VARCHAR2(50) NOT NULL
+);
+
+INSERT INTO Teacher VALUES (1, 'Anu');
+INSERT INTO Teacher VALUES (2, NULL);
+
+Output:
+        First record is inserted.
+        Second record gives a NOT NULL constraint error
+        because teacher_name cannot be NULL.
+
+
+5. PRIMARY KEY Constraint
+
+A PRIMARY KEY uniquely identifies each row in a table.
+
+Rules:
+- Duplicate values are not allowed.
+- NULL values are not allowed.
+- A table can have only one primary key.
+- A primary key can contain multiple columns.
+
+Syntax: column_name datatype PRIMARY KEY
+
+Example:
+
+CREATE TABLE Department (
+    dept_id NUMBER PRIMARY KEY,
+    dept_name VARCHAR2(50)
+);
+
+INSERT INTO Department VALUES (1, 'IT');
+INSERT INTO Department VALUES (2, 'HR');
+INSERT INTO Department VALUES (1, 'Sales');
+
+Output:
+        First two records are inserted.
+        Third record gives a PRIMARY KEY error because dept_id 1 already exists.
+
+INSERT INTO Department VALUES (NULL, 'Finance');
+
+Output: Error because a primary key cannot be NULL.
+
+
+6. FOREIGN KEY Constraint
+
+A FOREIGN KEY creates a relationship between two tables. It references a PRIMARY KEY or UNIQUE key in the parent table.
+
+Rules:
+- A non-NULL foreign key must match a referenced key value.
+- Duplicate foreign key values are allowed.
+- NULL is allowed unless NOT NULL is applied.
+
+Example:
+
+CREATE TABLE Department (
+    dept_id NUMBER PRIMARY KEY,
+    dept_name VARCHAR2(50)
+);
+
+CREATE TABLE Employee (
+    emp_id NUMBER PRIMARY KEY,
+    emp_name VARCHAR2(50),
+    dept_id NUMBER,
+    FOREIGN KEY (dept_id)
+        REFERENCES Department(dept_id)
+);
+
+INSERT INTO Department VALUES (1, 'IT');
+INSERT INTO Department VALUES (2, 'HR');
+
+INSERT INTO Employee VALUES (101, 'Riya', 1);
+INSERT INTO Employee VALUES (102, 'Anu', 1);
+INSERT INTO Employee VALUES (103, 'Asha', 5);
+
+Output:
+        First two employee records are inserted.
+        Third record gives a foreign key error
+        because dept_id 5 does not exist.
+
+Department is the parent table. Employee is the child table.
+
+
+7. Difference Between Constraints
+
+UNIQUE: Prevents duplicate non-NULL values.
+
+CHECK: Validates data using a condition.
+
+NOT NULL: Prevents NULL values.
+
+PRIMARY KEY: Prevents duplicates and NULL values.
+
+FOREIGN KEY: Maintains relationships between tables.
+
