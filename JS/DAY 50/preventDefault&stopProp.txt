@@ -1,0 +1,98 @@
+JavaScript - Day 51 preventDefault() and stopPropagation()
+
+1. preventDefault()
+
+The preventDefault() method prevents the default action of an event when that action is cancelable.
+
+Syntax: event.preventDefault();
+
+Example:
+
+HTML:
+<a href="https://www.google.com" id="link">
+    Open Google
+</a>
+
+JavaScript:
+let link = document.getElementById("link");
+
+link.addEventListener("click", function(event) {
+    event.preventDefault();
+    console.log("Navigation prevented");
+});
+
+Output: Navigation prevented
+
+Explanation: When we click the link, Google will not open. The default action of the anchor tag is prevented.
+
+
+2. stopPropagation()
+
+The stopPropagation() method stops an event from travelling further through the DOM.
+
+Syntax: event.stopPropagation();
+
+Example:
+
+HTML:
+<div id="parent">
+    <button id="child">Click Me</button>
+</div>
+
+JavaScript:
+let parent = document.getElementById("parent");
+let child = document.getElementById("child");
+
+parent.addEventListener("click", function() {
+    console.log("Parent clicked");
+});
+
+child.addEventListener("click", function(event) {
+    event.stopPropagation();
+    console.log("Child clicked");
+});
+
+Output when clicking the button: Child clicked
+
+Explanation: The click event occurs on the child button.stopPropagation() prevents it from bubbling up to the parent div.
+
+
+3. Using Both Methods Together
+
+HTML:
+<div id="parent">
+    <a href="https://www.google.com" id="child">
+        Open Google
+    </a>
+</div>
+
+JavaScript:
+let parent = document.getElementById("parent");
+let child = document.getElementById("child");
+
+parent.addEventListener("click", function() {
+    console.log("Parent clicked");
+});
+
+child.addEventListener("click", function(event) {
+    event.preventDefault();
+    event.stopPropagation();
+    console.log("Child clicked");
+});
+
+Output: Child clicked
+
+Explanation: preventDefault() -> Google will not open. stopPropagation() -> Parent click listener will not execute.
+
+
+4. Difference Between Both Methods
+
+preventDefault():
+- Prevents the default browser action.
+- Does not stop event bubbling.
+- Example: Preventing a link from opening.
+
+stopPropagation():
+- Stops further event propagation.
+- Does not prevent the default browser action.
+- Example: Preventing a child click from reaching the parent during bubbling.
