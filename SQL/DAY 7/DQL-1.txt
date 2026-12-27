@@ -1,0 +1,205 @@
+DQL - 1 (DATA QUERY LANGUAGE)
+
+1. WHAT IS DQL?
+
+DQL stands for Data Query Language. It is used to retrieve data from a database.
+
+The main command in DQL is SELECT.
+
+Syntax: SELECT column_name FROM table_name;
+
+Example: SELECT * FROM employees;
+
+2. SELECT COMMAND
+
+To display all columns:
+SELECT * FROM employees;
+
+To display specific columns:
+SELECT name, salary FROM employees;
+
+Sample table: employees
+
+id | name  | salary | department
+---|-------|--------|-----------
+1  | Anu   | 30000  | IT
+2  | Ravi  | 40000  | HR
+3  | Neha  | 35000  | IT
+4  | Kiran | 40000  | HR
+
+Query:
+SELECT name, salary FROM employees;
+
+Output:
+name  | salary
+------|-------
+Anu   | 30000
+Ravi  | 40000
+Neha  | 35000
+Kiran | 40000
+
+3. PROJECTION
+
+Projection means selecting specific columns from a table.
+
+There are two common ways of writing projection.
+
+Way 1: Using column names
+
+SELECT name, department FROM employees;
+
+Way 2: Using * for all columns
+
+SELECT * FROM employees;
+
+We can also select columns in a different order:
+
+SELECT salary, name FROM employees;
+
+Output:
+salary | name
+-------|------
+30000  | Anu
+40000  | Ravi
+35000  | Neha
+40000  | Kiran
+
+Projection changes the columns displayed in the result, not the original table.
+
+4. ORDER OF EXECUTION
+
+Written order:
+SELECT name, salary FROM employees;
+
+Logical execution order for a basic query:
+
+1. FROM   - Identify the source table.
+2. SELECT - Evaluate and return the chosen columns.
+
+5. WORKING PRINCIPLE OF PROJECTION
+
+Query:
+SELECT name, department FROM employees;
+
+Step 1: FROM identifies the employees table.
+Step 2: SELECT chooses name and department.
+Step 3: The result displays those columns for every row.
+
+Output:
+name  | department
+------|-----------
+Anu   | IT
+Ravi  | HR
+Neha  | IT
+Kiran | HR
+
+Without DISTINCT, duplicate values are kept.
+
+6. DISTINCT
+
+DISTINCT removes duplicate rows from the selected result.
+
+Syntax:
+SELECT DISTINCT column_name FROM table_name;
+
+Example:
+SELECT department FROM employees;
+
+Output:
+IT
+HR
+IT
+HR
+
+Query:
+SELECT DISTINCT department FROM employees;
+
+Output:
+IT
+HR
+
+The order is not guaranteed without ORDER BY.
+
+DISTINCT with multiple columns:
+
+SELECT DISTINCT department, salary FROM employees;
+
+Output:
+department | salary
+-----------|-------
+IT         | 30000
+HR         | 40000
+IT         | 35000
+
+The duplicate combination (HR, 40000) appears only once. DISTINCT applies to the combination of all selected columns.
+
+7. EXPRESSION
+
+An expression is a calculation or value computed using columns, constants or operators.
+
+Example:
+SELECT name, salary, salary + 5000
+FROM employees;
+
+Output:
+name  | salary | salary + 5000
+------|--------|--------------
+Anu   | 30000  | 35000
+Ravi  | 40000  | 45000
+Neha  | 35000  | 40000
+Kiran | 40000  | 45000
+
+Arithmetic operators:
++  Addition
+-  Subtraction
+*  Multiplication
+/  Division
+
+Example:
+SELECT name, salary * 12 FROM employees;
+
+This calculates annual salary if salary represents monthly pay.
+
+The original table is not modified.
+
+8. ALIAS
+
+An alias is a temporary name given to acolumn or expression in the query result.
+
+Syntax:
+SELECT column_name AS alias_name FROM table_name;
+
+Example:
+SELECT name AS employee_name FROM employees;
+
+Output:
+employee_name
+-------------
+Anu
+Ravi
+Neha
+Kiran
+
+Alias with expression:
+SELECT name, salary + 5000 AS revised_salary FROM employees;
+
+Output:
+name  | revised_salary
+------|---------------
+Anu   | 35000
+Ravi  | 45000
+Neha  | 40000
+Kiran | 45000
+
+In Oracle, AS is optional for column aliases:
+SELECT name, salary * 12 annual_salary FROM employees;
+
+For an alias with spaces in Oracle:
+SELECT name AS "Employee Name" FROM employees;
+
+9. DIFFERENCE
+
+Projection - Chooses columns.
+DISTINCT   - Removes duplicate result rows.
+Expression - Calculates or produces a value.
+Alias      - Gives a temporary result name.
