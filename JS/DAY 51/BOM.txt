@@ -1,0 +1,118 @@
+DAY 51 OF JAVASCRIPT BOM (BROWSER OBJECT MODEL)
+
+BOM stands for Browser Object Model.
+
+It allows JavaScript to interact with the browser window, URL, browser history, and other browser features.
+
+The main object of BOM is the window object.
+
+MAIN OBJECTS OF BOM:
+
+- window     : Represents the browser window.
+- location   : Provides information about the URL.
+- history    : Provides access to session history.
+- navigator  : Provides browser-related information.
+- screen     : Provides information about the screen.
+
+3. WINDOW OBJECT
+
+The window object represents the browser window.It provides methods like alert(), confirm(),prompt(), setTimeout(), and setInterval().
+
+Example:
+
+console.log(window.innerWidth);
+console.log(window.innerHeight);
+
+Output: Width and height of the browser viewport in pixels.
+
+4. ALERT(), CONFIRM(), PROMPT()
+
+alert("Welcome to JavaScript");
+
+Output: Displays a message with an OK button.
+
+const result = confirm("Do you want to continue?");
+console.log(result);
+
+Output:
+        true  - If the user clicks OK.
+        false - If the user clicks Cancel.
+
+const name = prompt("Enter your name:");
+console.log(name);
+
+Output: The entered text, or null if cancelled.
+
+5. LOCATION OBJECT
+
+Used to read or navigate to a URL.
+
+console.log(location.href);     // Full URL
+console.log(location.hostname); // Domain name
+console.log(location.pathname); // URL path
+console.log(location.protocol); // http: or https:
+
+Other methods:
+
+location.reload();        // Reload current page
+location.assign("/home"); // Navigate to home
+
+6. HISTORY OBJECT
+
+Used to navigate the browser's session history.
+
+history.back();    // Go to previous page
+history.forward(); // Go to next page
+history.go(-2);    // Go back two entries
+
+7. NAVIGATOR OBJECT
+
+Provides information about the browser and its environment.
+
+console.log(navigator.language);
+console.log(navigator.onLine);
+console.log(navigator.userAgent);
+
+Output: Browser language, online status, and user agent.
+
+8. SCREEN OBJECT
+
+Provides information about the user's screen.
+
+console.log(screen.width);
+console.log(screen.height);
+console.log(screen.availWidth);
+console.log(screen.availHeight);
+
+Output:
+Screen dimensions in CSS pixels.
+
+9. TIMER METHODS
+
+setTimeout() - Runs a function once after a delay.
+
+setTimeout(function() {
+    console.log("Hello");
+}, 2000);
+
+Output: Hello (after 2 seconds)
+
+setInterval() - Repeats a function at an interval.
+
+const timer = setInterval(function() {
+    console.log("Hello");
+}, 1000);
+
+clearInterval(timer); // Stops the interval
+
+clearTimeout() - Cancels a pending timeout.
+
+10. BOM VS DOM
+
+BOM:
+- Browser window and environment.
+- Examples: location, history, navigator.
+
+DOM:
+- Web page structure and content.
+- Examples: document, querySelector(), getElementById().
