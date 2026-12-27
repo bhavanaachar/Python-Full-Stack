@@ -1,0 +1,154 @@
+DAY 17 OF DJANGO DTL TAGS AND SYNTAX
+
+1. LOAD STATIC TAG
+
+Loads the static tag library to access CSS, JavaScript and image files.
+
+Syntax:
+{% load static %}
+
+Example:
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+
+2. IMAGE TAG USING DTL
+
+Displays an image stored in the static folder.
+
+Syntax:
+<img src="{% static 'images/photo.jpg' %}" alt="Photo">
+
+Example:
+{% load static %}
+<img src="{% static 'images/phone.jpg' %}" alt="Phone">
+
+Output:
+Displays the phone image on the webpage.
+
+Note: img is an HTML tag, and static is a DTL tag.
+
+
+3. LINK TAG USING DTL
+
+Connects an external CSS file to an HTML page.
+
+Syntax:
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+Example:
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+
+Note: link is an HTML tag.
+
+
+4. URL TAG
+
+Generates a URL using the name of a route defined in urls.py.
+
+urls.py:
+path("about/", views.about, name="about")
+
+home.html:
+<a href="{% url 'about' %}">About</a>
+
+Output:
+<a href="/about/">About</a>
+
+Dynamic URL example:
+
+urls.py:
+path("category/<str:name>/", views.category, name="category")
+
+home.html:
+<a href="{% url 'category' 'Mobile' %}">Mobile</a>
+
+Output URL:
+/category/Mobile/
+
+
+5. VARIABLE SYNTAX
+
+Displays dynamic data passed from views.py to the HTML template.
+
+Syntax:
+{{ variable_name }}
+
+views.py:
+def home(request):
+    return render(request, "home.html", {"name": "Anu"})
+
+home.html:
+<h1>Welcome {{ name }}</h1>
+
+Output:
+Welcome Anu
+
+Note: Variables use {{ }}, not {% %}.
+
+
+6. FOR LOOP TAG
+
+Displays each item from a list or collection.
+
+Syntax:
+{% for item in items %}
+    {{ item }}
+{% endfor %}
+
+views.py:
+def home(request):
+    products = ["Mobile", "Laptop", "Watch"]
+    return render(request, "home.html", {"products": products})
+
+home.html:
+{% for product in products %}
+    <p>{{ product }}</p>
+{% endfor %}
+
+Output:
+Mobile
+Laptop
+Watch
+
+
+7. IF, ELIF AND ELSE TAGS
+
+Displays content based on a condition.
+
+Syntax:
+{% if condition %}
+    Content
+{% elif another_condition %}
+    Content
+{% else %}
+    Content
+{% endif %}
+
+Example:
+{% if marks >= 80 %}
+    Excellent
+{% elif marks >= 40 %}
+    Pass
+{% else %}
+    Fail
+{% endif %}
+
+If marks = 90
+
+Output:
+Excellent
+
+8. QUICK REVISION
+
+{% load static %}    - Loads the static library.
+{% static '...' %}   - Generates a static file URL.
+{% url '...' %}      - Generates a named URL.
+{{ variable }}       - Displays a variable.
+{% for %}            - Starts a loop.
+{% endfor %}         - Ends a loop.
+{% if %}             - Checks a condition.
+{% elif %}           - Checks another condition.
+{% else %}           - Handles remaining cases.
+{% endif %}          - Ends the condition.
