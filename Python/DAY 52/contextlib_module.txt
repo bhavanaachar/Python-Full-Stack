@@ -1,0 +1,106 @@
+DAY 52: CONTEXTLIB MODULE IN PYTHON
+
+1. WHAT IS CONTEXTLIB?
+
+Contextlib is a built-in Python module used to create and manage context managers.
+ 
+It makes working with the 'with' statement easier without writing separate classes.
+
+
+2. WHAT IS @contextmanager?
+
+@contextmanager is a decorator available in the contextlib module.
+
+It allows us to create a context manager using a normal function instead of a class.
+
+
+3. SYNTAX
+
+from contextlib import contextmanager
+
+@contextmanager
+def my_context():
+    # Setup code
+    yield
+    # Cleanup code
+
+
+4. SIMPLE EXAMPLE
+
+from contextlib import contextmanager
+
+@contextmanager
+def sample():
+    print("Entering context")
+
+    yield
+
+    print("Exiting context")
+
+
+with sample():
+    print("Inside context")
+
+
+OUTPUT:
+
+Entering context
+Inside context
+Exiting context
+
+
+5. UNDERSTANDING YIELD
+
+yield divides the function into two parts.
+
+BEFORE YIELD:
+- Executes when entering the with block.
+- Used for setup operations.
+
+AFTER YIELD:
+- Executes when leaving the with block.
+- Used for cleanup operations.
+
+
+6. USING TRY AND FINALLY
+
+We use try and finally to ensure cleanup operations are performed.
+
+EXAMPLE:
+
+from contextlib import contextmanager
+
+@contextmanager
+def demo():
+
+    print("Setup")
+
+    try:
+        yield
+    finally:
+        print("Cleanup")
+
+
+with demo():
+    print("Working")
+
+
+OUTPUT:
+
+Setup
+Working
+Cleanup
+
+
+7. DIFFERENCE BETWEEN CONTEXT MANAGER AND @contextmanager
+
+CONTEXT MANAGER:
+- Can be created using a class.
+- Uses __enter__() and __exit__().
+- Manages setup and cleanup operations.
+
+@contextmanager:
+- Uses a normal function.
+- Uses yield.
+- Available in the contextlib module.
+- Makes context manager creation easier.
