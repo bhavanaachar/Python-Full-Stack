@@ -1,0 +1,331 @@
+# DJANGO MOVIE WORLD PROJECT
+
+1. PROJECT OVERVIEW
+
+Movie World is a Django website where users can:
+
+1. View Top Movies.
+2. View All Movies.
+3. Filter movies based on Genre.
+4. View Individual Movie Details.
+5. Navigate between different pages.
+
+### 2. PROJECT FLOW
+
+USER
+  |
+  v
+NAVIGATION BAR
+  |
+  v
+URL (urls.py)
+  |
+  v
+VIEW FUNCTION (views.py)
+  |
+  v
+MOVIE_DATA
+  |
+  v
+FILTER / SELECT DATA
+  |
+  v
+RENDER HTML TEMPLATE
+  |
+  v
+DTL TAGS DISPLAY DATA
+  |
+  v
+USER SEES THE WEBPAGE
+
+3. MAIN COMPONENTS
+
+A. movie_data (views.py)
+
+- Stores all movie information.
+- Each movie is represented as a dictionary.
+- All movie dictionaries are stored inside a list.
+
+Example:
+
+movie_data = [
+    {
+        'id': 1,
+        'name': 'Jailer',
+        'genre': 'Action',
+        'rating': 8.8,
+        'top': True
+    }
+]
+
+B. URLS (urls.py)
+
+- URLs receive user requests.
+- Each URL is connected to a particular view function.
+- Django calls the corresponding function.
+
+Example:
+
+path('', views.home, name='home')
+
+When the user opens the home URL, Django calls home().
+
+C. VIEWS (views.py)
+
+Views contain the application logic.
+
+They:
+- Receive HTTP requests.
+- Process the movie data.
+- Filter the required movies.
+- Send data to HTML templates using render().
+
+4. WORKING OF EACH PAGE
+
+PAGE 1: HOME PAGE
+
+URL:
+/
+
+View function:
+
+def home(request):
+    m = [i for i in movie_data if i['top'] == True]
+
+    return render(request, 'home.html', {'movies': m})
+
+Working:
+
+1. User opens the website.
+2. Django matches the URL with home().
+3. home() executes.
+4. List comprehension checks every movie.
+5. Only movies with top=True are selected.
+6. Selected movies are stored in m.
+7. render() sends m to home.html.
+8. HTML displays the Top Movies.
+
+PAGE 2: ALL MOVIES
+
+URL:
+/movies/
+
+View function:
+
+def all_movies(request):
+    m = movie_data
+
+    return render(request, 'all_movies.html', {'movies': m})
+
+Working:
+
+1. User clicks Movies.
+2. Django calls all_movies().
+3. The complete movie_data list is assigned to m.
+4. render() sends the list to all_movies.html.
+5. FOR loop displays every movie.
+
+PAGE 3: GENRE FILTERING
+
+Example URL:
+/genre/Action/
+
+URL:
+
+path('genre/<str:c>/', views.genre, name='genre')
+
+View function:
+
+def genre(request, c):
+    m = [i for i in movie_data if i['genre'] == c]
+
+    return render(request, 'genre.html', {
+        'movies': m,
+        'g': c
+    })
+
+Working:
+
+1. User clicks Action.
+2. The URL passes Action as the parameter c.
+3. Django calls genre(request, 'Action').
+4. The function checks every movie.
+5. It compares each movie's genre with c.
+6. Matching movies are stored in m.
+7. render() sends movies and genre name to genre.html.
+8. FOR loop displays matching movies.
+
+The same function works for Drama, Sci-fi, Comedy and Horror.
+
+PAGE 4: MOVIE DETAILS
+
+Example URL:
+/movie/Jailer/
+
+URL:
+
+path('movie/<str:name>/', views.movie_details, name='movie_details')
+
+View function:
+
+def movie_details(request, name):
+
+    movie = [i for i in movie_data if i['name'] == name]
+
+    if not movie:
+        return render(request, 'view_details.html', {
+            'movies': None
+        })
+
+    return render(request, 'view_details.html', {
+        'movies': movie[0]
+    })
+
+Working:
+
+1. User clicks View Details.
+2. The movie name is passed through the URL.
+3. Django calls movie_details().
+4. The function searches for the matching movie.
+5. The matching dictionary is selected using movie[0].
+6. render() sends the dictionary to view_details.html.
+7. DTL displays the selected movie's information.
+
+5. TEMPLATE INHERITANCE
+
+We use three important DTL tags.
+
+PARENT TEMPLATE (main.html)
+
+{% block b1 %}
+{% endblock %}
+
+- Defines a block.
+- Other templates can override this block.
+
+CHILD TEMPLATE
+
+{% extends 'main.html' %}
+
+- Inherits the parent template.
+- Reuses its HTML structure.
+
+CHILD BLOCK
+
+{% block b1 %}
+    <h1>Top Movies</h1>
+{% endblock %}
+
+- Inserts child content into the parent's block.
+
+6. TEMPLATE INCLUSION
+
+In main.html:
+
+{% include 'nav.html' %}
+
+Working:
+
+1. Django loads main.html.
+2. INCLUDE inserts nav.html.
+3. Navigation bar appears on every page that extends main.html.
+
+7. STATIC FILES
+
+We use static files for CSS and images.
+
+Load static:
+
+{% load static %}
+
+CSS:
+
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+Images:
+
+<img src="{% static i.image %}">
+
+Working:
+
+1. Django loads the static template library.
+2. STATIC generates the URL for the specified file.
+3. Browser requests the CSS or image.
+4. Browser displays the styling or image.
+
+8. FOR LOOP AND EMPTY TAG
+
+{% for i in movies %}
+
+    <h2>{{ i.name }}</h2>
+
+{% empty %}
+
+    <h3>No Movies Found!</h3>
+
+{% endfor %}
+
+Working:
+
+- FOR iterates through the movies list.
+- Each movie is temporarily represented by i.
+- {{ i.name }} displays the movie name.
+- EMPTY executes when the list contains no items.
+- ENDFOR terminates the loop.
+
+9. DYNAMIC URL TAG
+
+Example:
+
+<a href="{% url 'movie_details' i.name %}">
+    View Details
+</a>
+
+Working:
+
+1. URL tag searches for the URL pattern named movie_details.
+2. Passes i.name as the URL parameter.
+3. Generates the corresponding URL.
+4. When clicked, the browser sends a request to that URL.
+
+10. CSS WORKING
+
+MOVIE CONTAINER:
+
+.movie-container {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+}
+
+- DISPLAY FLEX: Creates a flexible layout.
+- FLEX-DIRECTION ROW: Places movie cards horizontally.
+- FLEX-WRAP WRAP: Moves cards to the next row when space is insufficient.
+- JUSTIFY-CONTENT CENTER: Centers the cards.
+- GAP: Creates spacing between cards.
+
+11. COMPLETE REQUEST-RESPONSE CYCLE
+
+Example: User clicks the Drama link.
+
+STEP 1: Browser sends a request.
+
+STEP 2: Django checks movie/urls.py.
+
+STEP 3: Django matches genre/<str:c>/.
+
+STEP 4: Django calls genre(request, 'Drama').
+
+STEP 5: View function filters movie_data.
+
+STEP 6: Matching movie dictionaries are stored in m.
+
+STEP 7: render() passes m and g to genre.html.
+
+STEP 8: Django processes DTL tags.
+
+STEP 9: HTML response is returned to the browser.
+
+STEP 10: Browser displays Drama movies.
