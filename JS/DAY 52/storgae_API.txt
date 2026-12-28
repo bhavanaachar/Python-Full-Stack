@@ -1,0 +1,121 @@
+DAY 52: WEB STORAGE API IN JAVASCRIPT
+
+1. WHAT IS WEB STORAGE API?
+
+Web Storage API allows us to store data in the browser.
+
+It stores data as KEY-VALUE pairs.
+
+There are two types:
+
+1. Local Storage
+2. Session Storage
+
+
+2. LOCAL STORAGE
+
+Local Storage stores data in the browser without an expiry time.
+
+The data remains even after closing and reopening the browser.
+
+Syntax:
+
+localStorage.setItem("name", "Bhavana");
+
+Methods:
+
+1. setItem()  - Stores data.
+2. getItem()  - Retrieves stored data.
+3. removeItem() - Removes a particular item.
+4. clear() - Removes all stored data.
+5. key() - Returns the key at a given index.
+
+
+Example:
+
+localStorage.setItem("name", "Bhavana");
+
+console.log(localStorage.getItem("name"));
+
+OUTPUT:
+Bhavana
+
+
+3. SESSION STORAGE
+
+Session Storage stores data only for the current browser tab session.
+
+When the tab is closed, the data is removed.
+
+Syntax:
+
+sessionStorage.setItem("course", "JavaScript");
+
+Example:
+
+sessionStorage.setItem("course", "JavaScript");
+
+console.log(sessionStorage.getItem("course"));
+
+OUTPUT:
+JavaScript
+
+
+4. DIFFERENCE BETWEEN LOCAL STORAGE AND SESSION STORAGE
+
+LOCAL STORAGE:
+- Data remains permanently until removed.
+- Data is available across browser tabs on the same origin.
+- Uses localStorage.
+
+SESSION STORAGE:
+- Data remains only during the tab session.
+- Data is separate for each tab.
+- Uses sessionStorage.
+
+
+5. REMOVE DATA
+
+localStorage.removeItem("name");
+
+sessionStorage.removeItem("course");
+
+
+6. CLEAR ALL DATA
+
+localStorage.clear();
+
+sessionStorage.clear();
+
+
+7. IMPORTANT POINT
+
+Web Storage stores data in STRING FORMAT.
+
+To store objects, use:
+
+JSON.stringify() - Converts object into string.
+
+JSON.parse() - Converts string into object.
+
+
+EXAMPLE:
+
+let student = {
+    name: "Bhavana",
+    age: 22
+};
+
+localStorage.setItem(
+    "student",
+    JSON.stringify(student)
+);
+
+let data = JSON.parse(
+    localStorage.getItem("student")
+);
+
+console.log(data.name);
+
+OUTPUT:
+Bhavana
