@@ -1,0 +1,114 @@
+DQL - DATA QUERY LANGUAGE PROJECTION
+
+1. WHAT IS PROJECTION?
+
+Projection is the process of selecting specific columns from a table.
+
+It is performed using the SELECT statement.
+
+It displays only the required columns instead of displaying all columns.
+ 
+
+2. SYNTAX
+
+SELECT column1, column2
+FROM table_name;
+
+
+3. EXAMPLE TABLE: STUDENTS
+
+ID       NAME       AGE       MARKS
+------------------------------------
+1        Ravi       22        85
+2        Priya      21        90
+3        Rahul      23        75
+
+
+4. SELECT ALL COLUMNS
+
+QUERY:
+
+SELECT * FROM students;
+
+OUTPUT:
+
+Displays all columns and all records.
+
+Here, * represents all columns.
+
+
+5. SELECT SPECIFIC COLUMNS
+
+QUERY:
+
+SELECT name, marks
+FROM students;
+
+OUTPUT:
+
+NAME       MARKS
+----------------
+Ravi       85
+Priya      90
+Rahul      75
+
+Only NAME and MARKS columns are displayed.
+
+
+6. WORKING PRINCIPLE OF PROJECTION
+
+1. SELECT specifies the required columns.
+2. FROM identifies the table.
+3. Database accesses the specified table.
+4. Required columns are selected.
+5. The result is displayed to the user.
+
+Projection works on COLUMNS.
+
+
+7. PROJECTION USING EXPRESSIONS
+
+We can also perform calculations while selecting columns.
+
+QUERY:
+
+SELECT name, marks + 5
+FROM students;
+
+OUTPUT:
+
+NAME       MARKS+5
+------------------
+Ravi       90
+Priya      95
+Rahul      80
+
+
+8. PROJECTION USING ALIAS
+
+Alias gives a temporary name to a selected column.
+
+QUERY:
+
+SELECT name, marks AS total_marks
+FROM students;
+
+OUTPUT:
+
+NAME       TOTAL_MARKS
+----------------------
+Ravi       85
+Priya      90
+Rahul      75
+
+
+9. PROJECTION USING DISTINCT
+
+DISTINCT eliminates duplicate values from the selected column.
+
+QUERY:
+
+SELECT DISTINCT age
+FROM students;
+
+It displays unique age values only.
