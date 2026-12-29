@@ -1,0 +1,157 @@
+DAY 53 – PYTHON ZIP() FUNCTION
+
+### 1. WHAT IS ZIP()?
+
+Definition:
+
+zip() is a built-in Python function that combines multiple iterables element by element and returns an iterator of tuples.
+
+It combines elements based on their corresponding positions.
+
+2. SYNTAX
+
+zip(iterable1, iterable2, ...)
+
+Parameters:
+- iterable1 – First iterable.
+- iterable2 – Second iterable.
+- Additional iterables – Any number of additional iterables.
+
+Return value: Returns a zip object (iterator).
+
+3. BASIC EXAMPLE
+
+names = ["Ram", "Sam", "John"]
+ages = [22, 23, 24]
+
+result = zip(names, ages)
+
+print(list(result))
+
+Output: [('Ram', 22), ('Sam', 23), ('John', 24)]
+
+Explanation:
+- Ram is combined with 22.
+- Sam is combined with 23.
+- John is combined with 24.
+
+4. ZIP WITH FOR LOOP
+
+We can directly unpack the tuples returned by zip() inside a for loop.
+
+names = ["Ram", "Sam", "John"]
+marks = [85, 90, 95]
+
+for name, mark in zip(names, marks):
+    print(name, mark)
+
+Output:
+
+Ram 85
+Sam 90
+John 95
+
+5. ZIP WITH THREE ITERABLES
+
+zip() can combine more than two iterables.
+
+names = ["Ram", "Sam", "John"]
+ages = [22, 23, 24]
+cities = ["Bangalore", "Mysore", "Chennai"]
+
+result = list(zip(names, ages, cities))
+
+print(result)
+
+Output:
+[
+ ('Ram', 22, 'Bangalore'),
+ ('Sam', 23, 'Mysore'),
+ ('John', 24, 'Chennai')
+]
+
+6. ZIP WITH UNEQUAL LENGTHS
+
+By default, zip() stops when the shortest iterable is exhausted.
+
+a = [10, 20, 30, 40]
+b = [1, 2]
+
+result = list(zip(a, b))
+
+print(result)
+
+Output: [(10, 1), (20, 2)]
+
+40 and 30 are not included because the second list has only two elements.
+
+7. ZIP WITH STRINGS
+
+a = "PYTHON"
+b = "ABC"
+
+result = list(zip(a, b))
+
+print(result)
+
+Output:
+
+[
+ ('P', 'A'),
+ ('Y', 'B'),
+ ('T', 'C')
+]
+
+8. ZIP WITH DICTIONARIES
+
+When dictionaries are passed directly to zip(), their keys are used.
+
+a = {"name": "Ram", "age": 22}
+b = {"city": "Bangalore", "course": "Python"}
+
+result = list(zip(a, b))
+
+print(result)
+
+Output: [('name', 'city'), ('age', 'course')]
+
+9. UNZIPPING USING ZIP()
+
+We can separate zipped elements using the * unpacking operator.
+
+data = [
+    ("Ram", 22),
+    ("Sam", 23),
+    ("John", 24)
+]
+
+names, ages = zip(*data)
+
+print(names)
+print(ages)
+
+Output:
+        ('Ram', 'Sam', 'John')
+        (22, 23, 24)
+
+10. ZIP WITH DICTIONARY CREATION
+
+We can create a dictionary using zip() and dict().
+
+keys = ["name", "age", "city"]
+values = ["Ram", 22, "Bangalore"]
+
+result = dict(zip(keys, values))
+
+print(result)
+
+Output: {'name': 'Ram', 'age': 22, 'city': 'Bangalore'}
+
+12. ZIP VS ENUMERATE
+
+|                       zip()                      |                  enumerate()                        |
+|--------------------------------------------------|-----------------------------------------------------|
+| Combines multiple iterables                      | Adds index to an iterable                           |
+| Returns tuples of corresponding elements         | Returns index-value pairs                           |
+| Works with multiple iterables                    | Works with one iterable                             |
+| Used to combine related data                     | Used to access index and value                      |
