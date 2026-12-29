@@ -1,0 +1,190 @@
+DAY 9 – SQL SELECTION AND WHERE CLAUSE
+
+1. WHAT IS SELECTION?
+
+Selection is a relational algebra operation used to retrieve specific rows (records) from a table based on a given condition.
+
+- Selection works on rows.
+- It filters records based on conditions.
+- It is represented by the symbol σ (Sigma).
+- SQL uses the WHERE clause to perform selection.
+
+Example:
+
+Consider an Employee table.
+
+| ID    | NAME    | DEPARTMENT   | SALARY   |
+|-------|---------|--------------|----------|
+| 1     | Ram     | IT           | 30000    |
+| 2     | Sam     | HR           | 25000    |
+| 3     | John    | IT           | 40000    |
+| 4     | Ravi    | Sales        | 20000    |
+
+Requirement: Display employees whose salary is greater than 25000.
+
+SELECT *
+FROM Employee
+WHERE SALARY > 25000;
+
+Output:
+
+| ID      | NAME    | DEPARTMENT   | SALARY   |
+|---------|---------|--------------|----------|
+| 1       | Ram     | IT           | 30000    |
+| 3       | John    | IT           | 40000    |
+
+Only the rows satisfying the condition are selected.
+
+2. WAY OF WRITING SELECTION
+
+Selection is represented using relational algebra.
+
+Syntax:
+
+σ condition (Relation)
+
+Example: σ SALARY > 25000 (Employee)
+
+SQL representation:
+
+SELECT *
+FROM Employee
+WHERE SALARY > 25000;
+
+3. ORDER OF WRITING SQL QUERY
+
+The logical order of writing a basic SQL query is:
+
+1. SELECT
+2. FROM
+3. WHERE
+
+Example:
+
+SELECT NAME, SALARY
+FROM Employee
+WHERE SALARY > 25000
+ORDER BY SALARY DESC;
+
+4. ORDER OF EXECUTION IN SQL
+
+SQL does not execute clauses in the same order in which we write them.
+
+The simplified logical processing order is:
+
+1. FROM – Identifies the source table.
+2. WHERE – Filters rows.
+3. SELECT – Selects the required expressions and columns
+
+5. WHAT IS WHERE CLAUSE?
+
+Definition:
+
+WHERE is a filtering clause in SQL used to retrieve only those rows that satisfy a specified condition.
+
+Syntax:
+
+SELECT column_name
+FROM table_name
+WHERE condition;
+
+Example:
+
+SELECT *
+FROM Employee
+WHERE DEPARTMENT = 'IT';
+
+Output:
+
+| ID | NAME | DEPARTMENT | SALARY |
+|----|------|------------|--------|
+| 1  | Ram  | IT         | 30000  |
+| 3  | John | IT         |  40000 |
+
+6. CHARACTERISTICS OF WHERE CLAUSE
+
+1. WHERE is used for row-level filtering.
+2. It filters records based on specified conditions.
+3. It can be used with SELECT, UPDATE and DELETE.
+4. It can contain multiple conditions.
+5. It supports comparison operators.
+6. It supports logical operators.
+7. It supports special operators such as IN, BETWEEN and LIKE.
+8. It can filter NULL values using IS NULL and IS NOT NULL.
+9. WHERE is processed before GROUP BY in logical query processing.
+10. WHERE cannot directly use aggregate functions such as SUM(), AVG() and COUNT() as group filters. HAVING is used for that purpose.
+
+7. FORMAT OF WRITING FILTER CONDITIONS
+
+A filter condition generally follows this format:
+
+column_name operator value;
+
+Examples:
+
+1. Equal to (=): 
+
+WHERE SALARY = 30000;
+
+2. Not equal to (!= or <>)
+
+WHERE SALARY <> 30000;
+
+3. Greater than (>)
+
+WHERE SALARY > 25000;
+
+4. Less than (<)
+
+WHERE SALARY < 30000;
+
+5. Greater than or equal to (>=)
+
+WHERE SALARY >= 30000;
+
+6. Less than or equal to (<=)
+
+WHERE SALARY <= 30000;
+
+7. AND operator: Both conditions must be TRUE.
+
+WHERE DEPARTMENT = 'IT' AND SALARY > 25000;
+
+8. OR operator: At least one condition must be TRUE.
+
+WHERE DEPARTMENT = 'IT' OR DEPARTMENT = 'HR';
+
+9. NOT operator: Reverses a condition.
+
+WHERE NOT DEPARTMENT = 'IT';
+
+10. IN operator: Checks whether a value matches any value in a specified list.
+
+WHERE DEPARTMENT IN ('IT', 'HR');
+
+11. BETWEEN operator: Checks whether a value falls within an inclusive range.
+
+WHERE SALARY BETWEEN 20000 AND 40000;
+
+12. LIKE operator: Used for pattern matching.
+
+WHERE NAME LIKE 'R%';
+
+This retrieves names starting with R.
+
+13. IS NULL operator: Checks for NULL values.
+
+WHERE DEPARTMENT IS NULL;
+
+14. IS NOT NULL operator: Checks for non-NULL values.
+
+WHERE DEPARTMENT IS NOT NULL;
+
+9. DIFFERENCE BETWEEN SELECTION AND PROJECTION
+
+| Selection               | Projection                  |
+|-------------------------|-----------------------------|
+| Retrieves specific rows | Retrieves specific columns  |
+| Uses WHERE clause       | Uses SELECT column list     |
+| Filters records         | Chooses attributes          |
+| Represented by σ        | Represented by π            |
