@@ -1,0 +1,162 @@
+DAY 19 – DJANGO MODELS
+
+1. WHAT IS A DJANGO MODEL?
+
+A Django Model is a Python class that represents a database table. Fields inside the model represent columns, and each model object represents one row.
+
+Example:
+    from django.db import models
+
+    class Student(models.Model):
+        name = models.CharField(max_length=100)
+        age = models.IntegerField()
+        email = models.EmailField()
+
+Explanation:
+- Student is the model.
+- name, age and email are fields.
+- Each field becomes a database column.
+- Each Student object represents one database record.
+
+2. WHY DO WE USE MODELS?
+
+1. To define database table structures using Python.
+2. To store application data permanently.
+3. To retrieve, update and delete records.
+4. To connect related data across tables.
+5. To use Django ORM instead of writing SQL manually for every common operation.
+
+3. WHERE DO WE CREATE MODELS?
+
+Models are normally written in the models.py file inside a Django app.
+
+Example:
+    myproject/
+        manage.py
+        myproject/
+            settings.py
+            urls.py
+        base/
+            models.py
+            views.py
+            admin.py
+
+Write your model class in base/models.py.
+
+4. HOW TO CREATE A MODEL
+
+Step 1: Import models.
+
+    from django.db import models
+
+Step 2: Create a class inheriting from models.Model.
+
+    class Student(models.Model):
+        name = models.CharField(max_length=100)
+        age = models.IntegerField()
+        email = models.EmailField()
+
+models.Model is the base class that makes Student a Django model.
+
+5. COMMON MODEL FIELD TYPES
+
+CharField:Stores short text.
+    name = models.CharField(max_length=100)
+
+TextField:Stores longer text.
+    description = models.TextField()
+
+IntegerField:Stores whole numbers.
+    age = models.IntegerField()
+
+PositiveIntegerField:
+Stores positive whole numbers and zero.
+    marks = models.PositiveIntegerField()
+
+FloatField:Stores floating-point numbers.
+    percentage = models.FloatField()
+
+DecimalField:Stores fixed-precision decimal values, useful for prices.
+    price = models.DecimalField(max_digits=8, decimal_places=2)
+
+BooleanField:Stores True or False.
+    is_active = models.BooleanField(default=True)
+
+DateField:Stores a date.
+    joining_date = models.DateField()
+
+DateTimeField:Stores date and time.
+    created_at = models.DateTimeField(auto_now_add=True)
+
+EmailField:Stores an email address and provides email-format validation.
+    email = models.EmailField()
+
+URLField:Stores a URL.
+    website = models.URLField()
+
+ImageField:Stores the path of an uploaded image.
+    photo = models.ImageField(upload_to='students/')
+
+FileField:Stores the path of an uploaded file.
+    document = models.FileField(upload_to='documents/')
+
+6. FIELD OPTIONS
+
+max_length:Sets the maximum text length.
+    name = models.CharField(max_length=100)
+
+default:Sets a default value.
+    is_active = models.BooleanField(default=True)
+
+null=True:Allows the database column to store SQL NULL.
+    age = models.IntegerField(null=True)
+
+blank=True:Allows the field to be empty during validation.
+    middle_name = models.CharField(max_length=50, blank=True)
+
+unique=True:Prevents duplicate values in the database.
+    email = models.EmailField(unique=True)
+
+primary_key=True:Makes a field the primary key.
+    student_code = models.CharField(max_length=20, primary_key=True)
+
+IMPORTANT: null VS blank
+- null=True controls whether the database stores NULL.
+- blank=True controls whether validation allows an empty value.
+- Text fields commonly use blank=True without null=True to avoid two ways of representing empty text.
+
+7. PRIMARY KEY AND AUTOMATIC ID
+
+A primary key uniquely identifies every record in a table.
+
+If you do not define a primary key, Django automatically adds one. Its exact field type depends on the project's default auto-field setting.
+
+Example:
+    class Student(models.Model):
+        name = models.CharField(max_length=100)
+
+Example table:
+    id     name
+    1      Anu
+    2      Ravi
+    3      Priya
+
+11. HOW A MODEL BECOMES A DATABASE TABLE
+
+Step 1: Create the model in base/models.py.
+
+    from django.db import models
+
+    class Student(models.Model):
+        name = models.CharField(max_length=100)
+        age = models.IntegerField()
+        email = models.EmailField(unique=True)
+
+Step 2: In the terminal, run:
+    python manage.py makemigrations
+
+Step 3: Apply the migration: 
+    python manage.py migrate
+
+Step 4: Django creates or updates the database table.
+Step 5: Use Django ORM to work with the records.
