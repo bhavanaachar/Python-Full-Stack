@@ -1,0 +1,128 @@
+DAY 54 – JAVASCRIPT COOKIES
+
+1. WHAT ARE COOKIES?
+
+Cookies are small pieces of data stored in the browser by websites.
+
+They are used to remember user information, preferences, login sessions and other website-related information.
+
+2. HOW TO CREATE COOKIES?
+
+We use `document.cookie` to create cookies using JavaScript.
+
+Example:
+
+document.cookie = "username=Bhavana";
+
+console.log(document.cookie);
+
+Output: username=Bhavana
+
+3. COOKIE ATTRIBUTES
+
+Cookie attributes control how cookies behave.
+
+1. Expires – Defines the expiration date.
+2. Max-Age – Defines the lifetime of a cookie in seconds.
+3. Path – Defines the URL path where the cookie is available.
+4. Domain – Defines the domain where the cookie is available.
+5. Secure – Sends the cookie only over HTTPS.
+6. SameSite – Controls whether cookies are sent with cross-site requests.
+7. HttpOnly – Prevents JavaScript from accessing the cookie.
+
+4. EXPIRES ATTRIBUTE
+
+The Expires attribute specifies the exact date and time when a cookie expires.
+
+Example:
+
+document.cookie = "username=Bhavana; expires=Fri, 01 Jan 2027 00:00:00 GMT";
+
+5. MAX-AGE ATTRIBUTE
+
+Max-Age specifies how long a cookie remains valid in seconds.
+
+Example:
+
+document.cookie = "username=Bhavana; max-age=3600";
+
+The cookie expires after 3600 seconds (1 hour).
+
+6. PATH ATTRIBUTE
+
+The Path attribute specifies the URL path where the cookie is available.
+
+Example:
+
+document.cookie = "username=Bhavana; path=/";
+
+The cookie is available throughout the website.
+
+7. SECURE ATTRIBUTE
+
+The Secure attribute ensures that the cookie is sent only through secure HTTPS connections.
+
+Example:
+
+document.cookie = "username=Bhavana; Secure";
+
+8. SAMESITE ATTRIBUTE
+
+SameSite controls whether cookies are sent with cross-site requests.
+
+Three values:
+
+1. Strict – Cookie is sent only in same-site contexts.
+2. Lax – Allows cookies in certain cross-site navigations.
+3. None – Allows cross-site cookie sending; requires Secure.
+
+Example:
+
+document.cookie = "username=Bhavana; SameSite=Lax";
+
+9. HTTPONLY ATTRIBUTE
+
+HttpOnly prevents JavaScript from accessing a cookie through document.cookie.
+
+It helps protect sensitive cookies against theft through malicious JavaScript.
+
+IMPORTANT: HttpOnly cookies must be created by the server, not JavaScript.
+
+10. HOW TO READ COOKIES?
+
+document.cookie returns the cookies accessible to JavaScript for the current document.
+
+Example:
+
+document.cookie = "name=Bhavana";
+document.cookie = "course=JavaScript";
+
+console.log(document.cookie);
+
+Output:
+
+name=Bhavana; course=JavaScript
+
+11. HOW TO UPDATE COOKIES?
+
+To update a cookie, assign a new value using the same cookie name and matching scope.
+
+Example:
+
+document.cookie = "username=Bhavana";
+
+document.cookie = "username=Developer";
+
+console.log(document.cookie);
+
+Output:
+
+username=Developer
+
+12. HOW TO DELETE COOKIES?
+
+A cookie can be deleted by setting its Max-Age to zero or its expiration date in the past, using the same Path and Domain scope.
+
+Example:
+
+document.cookie = "username=; max-age=0; path=/";
