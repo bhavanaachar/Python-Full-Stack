@@ -1,0 +1,75 @@
+JAVASCRIPT HISTORY API
+
+1. What is History API?
+
+The History API is a browser API that allows JavaScript to interact with the browser's session history.
+
+It helps us:
+- Navigate backward and forward.
+- Move between previously visited pages.
+- Add new entries to browser history.
+- Modify the current history entry.
+- Build single-page applications (SPA).
+
+Example:
+
+When we visit:
+
+Google → YouTube → Instagram
+
+The browser maintains a history of these navigation entries.
+
+JavaScript can interact with this history using the History API.
+
+2. What is the History Object?
+
+The history object is available through the window object.
+
+Syntax: window.history
+
+Example: console.log(window.history);
+
+It provides methods and properties to control browser session history.
+
+3. Important History API Properties
+
+A. history.length: Returns the number of entries in the current browser session history.
+
+Example: console.log(history.length);
+
+Output: The number of history entries.
+
+B. history.state: Returns the state associated with the current history entry.
+
+Example: console.log(history.state);
+
+Output:null
+
+4. Important History API Methods
+
+A. history.back(): Moves the browser to the previous history entry.
+
+Example: history.back();
+
+It works similarly to clicking the browser's Back button.
+
+B. history.forward() : Moves the browser to the next history entry.
+
+Example: history.forward();
+
+It works similarly to clicking the browser's Forward button.
+
+C. history.go(): Moves a specified number of entries backward or forward.
+
+Syntax: history.go(number);
+
+Examples:
+
+history.go(-1);  // One page backward
+
+history.go(1);   // One page forward
+
+history.go(-2);  // Two pages backward
+
+history.go(0);   // Reloads the current page
+
