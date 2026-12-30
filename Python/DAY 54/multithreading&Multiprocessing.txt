@@ -1,0 +1,250 @@
+# PYTHON MULTITHREADING AND MULTIPROCESSING
+
+1. What is Concurrency?
+
+Concurrency means executing multiple tasks during overlapping periods of time.
+
+Python can manage multiple tasks without necessarily executing all of them simultaneously.
+
+Example:
+- Downloading a file.
+- Reading a file.
+- Handling user requests.
+
+2. What is a Process?
+
+A process is an independent program that is currently executing.
+
+Every process has:
+- Its own memory space.
+- Its own resources.
+- Its own execution environment.
+
+Example: Opening Chrome and VS Code creates separate processes.
+
+3. What is a Thread?
+
+A thread is the smallest unit of execution within a process.
+
+Multiple threads can exist inside one process.
+
+Threads share the memory and resources of their parent process.
+
+Example:
+
+A browser can use different threads for:
+- Handling user interactions.
+- Loading resources.
+- Performing background operations.
+
+4. What is Multithreading?
+
+Multithreading means running multiple threads within a single process.
+
+Python provides the threading module to implement multithreading.
+
+Syntax: import threading
+
+Example:
+
+import threading
+
+def task():
+    print("Task is running")
+
+t1 = threading.Thread(target=task)
+
+t1.start()
+
+Output:
+
+Task is running
+
+Explanation:
+
+1. Import threading module.
+2. Define a function.
+3. Create a Thread object.
+4. Pass the function using target.
+5. Call start() to execute the thread.
+
+IMPORTANT:
+
+start() creates and starts a new thread.
+
+Calling run() directly executes the target function in the current thread.
+
+5. Creating Multiple Threads
+
+Example:
+
+import threading
+
+def display():
+    print("Hello Python")
+
+t1 = threading.Thread(target=display)
+t2 = threading.Thread(target=display)
+
+t1.start()
+t2.start()
+
+Output:
+
+Hello Python
+Hello Python
+
+Both threads execute the same function.
+
+The order of output is not guaranteed when multiple threads are running.
+
+6. What is join()?
+
+join() makes the main thread wait until the specified thread finishes execution.
+
+Example:
+
+import threading
+import time
+
+def task():
+    print("Task started")
+    time.sleep(2)
+    print("Task completed")
+
+t1 = threading.Thread(target=task)
+
+t1.start()
+
+t1.join()
+
+print("Main thread completed")
+
+Output:
+
+Task started
+Task completed
+Main thread completed
+
+Without join(), the main thread does not have to wait for t1 to finish.
+
+7. What is the Main Thread?
+
+The main thread is the initial thread created when a Python program starts.
+
+Other threads can be created from the main thread.
+
+Example:
+
+import threading
+
+print(threading.current_thread().name)
+
+Output:
+
+MainThread
+
+8. What is the GIL?
+
+GIL stands for Global Interpreter Lock.
+
+In traditional CPython builds, the GIL allows only one thread at a time to execute Python bytecode within a process.
+
+This affects CPU-bound multithreading.
+
+Important:
+
+- Threads can still be useful for I/O-bound tasks.
+- Traditional GIL-enabled CPython limits parallel execution of Python bytecode across threads.
+- Modern CPython also offers optional free-threaded builds.
+
+9. CPU-Bound Tasks
+
+CPU-bound tasks require heavy processor computation.
+
+Examples:
+- Mathematical calculations.
+- Image processing.
+- Complex data processing.
+- Large numerical computations.
+
+For CPU-bound tasks, multiprocessing can often provide better parallelism.
+
+10. I/O-Bound Tasks
+
+I/O-bound tasks spend much of their time waiting for input/output operations.
+
+Examples:
+- Downloading files.
+- API requests.
+- Database operations.
+- Reading files.
+
+Multithreading is often useful for I/O-bound tasks because threads can make progress while another thread waits.
+
+11. What is Multiprocessing?
+
+Multiprocessing means running multiple processes to execute tasks.
+
+Python provides the multiprocessing module.
+
+Each process has its own memory space.
+
+Example:
+
+import multiprocessing
+
+def task():
+    print("Process is running")
+
+if __name__ == "__main__":
+
+    p1 = multiprocessing.Process(target=task)
+
+    p1.start()
+    p1.join()
+
+Output:
+
+Process is running
+
+IMPORTANT:
+
+The if __name__ == "__main__": guard is especially important on platforms that use the spawn process-start method, including Windows.
+
+12. Creating Multiple Processes
+
+import multiprocessing
+
+def display():
+    print("Hello from process")
+
+if __name__ == "__main__":
+
+    p1 = multiprocessing.Process(target=display)
+    p2 = multiprocessing.Process(target=display)
+
+    p1.start()
+    p2.start()
+
+    p1.join()
+    p2.join()
+
+Output:
+
+Hello from process
+Hello from process
+
+The execution order is not guaranteed.
+
+13. Difference Between Multithreading and Multiprocessing
+
+| Multithreading                        | Multiprocessing                             |
+|---------------------------------------|---------------------------------------------|
+| Multiple threads                      | Multiple processes                          |
+| Shared process memory                 | Separate process memory                     |
+| Lower creation overhead               | Higher creation overhead                    |
+| Useful for I/O-bound tasks            | Useful for CPU-bound tasks                  |
+| Affected by GIL in traditional CPython| Can execute in parallel                     |
+| Uses threading module                 | Uses multiprocessing module                 |
+
