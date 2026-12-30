@@ -1,0 +1,233 @@
+SQL OPERATORS
+
+1. WHAT ARE SQL OPERATORS?
+
+Definition:
+
+SQL Operators are special symbols or keywords used to perform operations on data stored in database tables.
+
+They are used to:
+- Perform mathematical calculations.
+- Compare values.
+- Combine conditions.
+- Join strings.
+- Filter records.
+- Check specific conditions.
+- Work with subqueries.
+
+Types of SQL Operators:
+
+1. Arithmetic Operators
+2. Comparison Operators
+3. Relational Operators
+4. Concatenation Operators
+5. Logical Operators
+6. Special Operators
+7. Subquery Operators
+
+2. ARITHMETIC OPERATORS: Arithmetic operators are used to perform mathematical calculations on numeric values in SQL.
+
+Types:
+
+| Operator | Meaning        |
+|----------|----------------|
+| +        | Addition       |
+| -        | Subtraction    |
+| *        | Multiplication |
+| /        | Division       |
+| %        | Modulus        |
+
+Example: SELECT 20 + 10 AS Addition;
+
+Output:
+
+Addition
+30
+
+Example 2:
+
+SELECT
+    20 + 10 AS Addition,
+    20 - 10 AS Subtraction,
+    20 * 10 AS Multiplication,
+    20 / 10 AS Division,
+    MOD(20, 3) AS Remainder;
+
+Output:
+
+Addition: 30
+Subtraction: 10
+Multiplication: 200
+Division: 2
+Remainder: 2
+
+3. COMPARISON OPERATORS
+
+Comparison operators are used to compare two values. They return TRUE, FALSE or UNKNOWN when used in SQL conditions.
+
+Types:
+
+| Operator           | Meaning                 |
+|--------------------|-------------------------|
+| =                  | Equal to                |
+| !=                 | Not equal to            |
+| <>                 | Not equal to            |
+| >                  | Greater than            |
+| <                  | Less than               |
+| >=                 | Greater than or equal to|
+| <=                 | Less than or equal to   |
+
+Example Table: STUDENT
+
+| ID | NAME | MARKS |
+|----|------|-------|
+| 1  | Ravi | 90    |
+| 2  | Priya| 75    |
+| 3  | Rahul| 60    |
+| 4  | Anu  | 85    |
+
+Example 1: Equal to
+
+SELECT * FROM STUDENT WHERE MARKS = 90;
+
+Output: 1 | Ravi | 90
+
+Example 2: Not equal to
+
+SELECT * FROM STUDENT WHERE MARKS <> 90;
+
+Output: Priya, Rahul, Anu
+
+Example 3: Greater than
+
+SELECT * FROM STUDENT WHERE MARKS > 75;
+
+Output: Ravi, Anu
+
+Example 4: Less than
+
+SELECT * FROM STUDENT WHERE MARKS < 75;
+
+Output: Rahul
+
+Example 5: Greater than or equal to
+
+SELECT * FROM STUDENT WHERE MARKS >= 85;
+
+Output: Ravi, Anu
+
+Example 6: Less than or equal to
+
+SELECT * FROM STUDENT WHERE MARKS <= 75;
+
+Output:
+
+Priya, Rahul
+
+4. RELATIONAL OPERATORS: Relational operators are used to establish relationships between two expressions or values.
+
+Examples: =, <>, !=, >, <, >=, <=
+
+Example:
+
+SELECT * FROM STUDENT WHERE MARKS >= 80;
+
+This retrieves students whose marks are greater than or equal to 80.
+
+5. CONCATENATION OPERATORS: Concatenation means combining two or more strings into a single string.
+
+Operator: ||
+
+Example 1:
+
+SELECT 'HELLO' || ' WORLD' AS RESULT FROM DUAL;
+
+Output: HELLO WORLD
+
+Example 2:
+
+SELECT 'PYTHON' || ' ' || 'DEVELOPER' AS JOB FROM DUAL;
+
+Output: PYTHON DEVELOPER
+
+Example 3: Concatenating table columns
+
+SELECT FIRST_NAME || ' ' || LAST_NAME AS FULL_NAME FROM EMPLOYEE;
+
+This combines first name and last name into one column.
+
+6. LOGICAL OPERATORS: Logical operators are used to combine multiple conditions or reverse a condition in SQL.
+
+Types:
+
+1. AND
+2. OR
+3. NOT
+
+A. AND Operator: AND returns TRUE only when all specified conditions are TRUE.
+
+Syntax:
+
+SELECT * FROM STUDENT WHERE condition1 AND condition2;
+
+Example:
+
+SELECT * FROM STUDENT WHERE MARKS > 70 AND MARKS < 90;
+
+Output:
+
+Priya | 75
+Anu | 85
+
+Both conditions must be satisfied.
+
+B. OR Operator: OR returns TRUE when at least one condition is TRUE.
+
+Example:
+
+SELECT * FROM STUDENT WHERE MARKS = 90 OR MARKS = 60;
+
+Output:
+
+Ravi | 90
+Rahul | 60
+
+C. NOT Operator: NOT reverses the logical result of a condition.
+
+Example:
+
+SELECT * FROM STUDENT WHERE NOT MARKS = 90;
+
+Output:
+
+Priya | 75
+Rahul | 60
+Anu   | 85
+
+Truth Table
+
+AND:
+
+| A      | B      | Result  |
+|--------|--------|---------|
+| TRUE   | TRUE   | TRUE    |
+| TRUE   | FALSE  | FALSE   |
+| FALSE  | TRUE   | FALSE   |
+| FALSE  | FALSE  | FALSE   |
+
+OR:
+
+| A      | B       | Result |
+|--------|---------|--------|
+| TRUE   | TRUE    | TRUE   |
+| TRUE   | FALSE   | TRUE   |
+| FALSE  | TRUE    | TRUE   |
+| FALSE  | FALSE   | FALSE  |
+
+NOT:
+
+| A      | Result |
+|--------|--------|
+| TRUE   | FALSE  |
+| FALSE  | TRUE   |
+
