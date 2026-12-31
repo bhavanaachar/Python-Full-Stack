@@ -1,0 +1,193 @@
+DAY 55 – ADVANCED JAVASCRIPT CONCEPTS
+
+1. PROTOTYPE: A prototype is an object from which another JavaScript object can inherit properties and methods.
+
+JavaScript uses prototypes to support inheritance.
+
+EXAMPLE:
+
+const person = {
+    greet: function() {
+        console.log("Hello!");
+    }
+};
+
+const student = Object.create(person);
+
+student.greet();
+
+OUTPUT: Hello!
+
+EXPLANATION:
+- person contains the greet() method.
+- Object.create(person) creates a new object.
+- student inherits the greet() method from person.
+
+2. PROTOTYPE CHAIN: The prototype chain is the mechanism JavaScript uses to search for properties and methods in an object and its prototype objects.
+
+If a property is not found in the current object, JavaScript searches its prototype.
+
+EXAMPLE:
+
+const animal = {
+    eat() {
+        console.log("Eating");
+    }
+};
+
+const dog = Object.create(animal);
+
+dog.bark = function() {
+    console.log("Barking");
+};
+
+dog.eat();
+dog.bark();
+
+OUTPUT:
+Eating
+Barking
+
+EXPLANATION:
+- dog has its own bark() method.
+- dog inherits eat() from animal.
+- JavaScript searches the prototype when a property is not found in dog.
+
+3. CONSTRUCTOR FUNCTIONS: A constructor function is a regular function used with the new keyword to create multiple objects with similar properties.
+
+EXAMPLE:
+
+function Student(name, age) {
+    this.name = name;
+    this.age = age;
+}
+
+const s1 = new Student("Bhavana", 22);
+const s2 = new Student("Rahul", 23);
+
+console.log(s1.name);
+console.log(s2.name);
+
+OUTPUT:
+Bhavana
+Rahul
+
+EXPLANATION:
+- this refers to the newly created object.
+- new creates a new object.
+- Constructor functions help create multiple objects using the same structure.
+
+4. FACTORY FUNCTIONS: A factory function is a function that creates and returns an object.
+
+It does not require the new keyword.
+
+EXAMPLE:
+
+function createStudent(name, age) {
+    return {
+        name: name,
+        age: age
+    };
+}
+
+const student1 = createStudent("Bhavana", 22);
+
+console.log(student1.name);
+console.log(student1.age);
+
+OUTPUT:
+Bhavana
+22
+
+EXPLANATION:
+- createStudent() accepts name and age.
+- It creates and returns an object.
+- student1 stores the returned object.
+
+5. SYMBOL DATA TYPE: Symbol is a primitive data type used to create unique identifiers.
+
+Even if two symbols have the same description, they are always different.
+
+EXAMPLE:
+
+const id1 = Symbol("id");
+const id2 = Symbol("id");
+
+console.log(id1 === id2);
+
+OUTPUT:
+false
+
+EXPLANATION:
+- Both symbols have the same description.
+- Each Symbol() call creates a unique value.
+- Therefore, the comparison returns false.
+
+IMPORTANT: Symbol is commonly used as a unique object property key.
+
+6. BIGINT: BigInt is a primitive data type used to represent integers larger than the maximum safe integer supported by the Number data type.
+
+It is created by adding n at the end of an integer or using BigInt().
+
+EXAMPLE:
+
+let num1 = 12345678901234567890n;
+
+console.log(num1);
+console.log(typeof num1);
+
+OUTPUT:
+12345678901234567890n
+bigint
+
+ANOTHER EXAMPLE:
+
+let a = 100n;
+let b = 200n;
+
+console.log(a + b);
+
+OUTPUT:
+300n
+
+IMPORTANT:
+- BigInt is used for very large integers.
+- BigInt cannot be directly mixed with Number in arithmetic operations.
+- BigInt does not support decimal values.
+
+7. MAP: Map is a built-in JavaScript collection that stores data in key-value pairs.
+
+Keys can be of any data type.
+
+EXAMPLE:
+
+const student = new Map();
+
+student.set("name", "Bhavana");
+student.set("age", 22);
+student.set("marks", 90);
+
+console.log(student.get("name"));
+console.log(student.get("age"));
+console.log(student.has("marks"));
+console.log(student.size);
+
+OUTPUT:
+Bhavana
+22
+true
+3
+
+IMPORTANT MAP METHODS:
+
+1. set(key, value): Adds or updates a key-value pair.
+
+2. get(key): Returns the value associated with a key.
+
+3. has(key): Checks whether a key exists.
+
+4. delete(key): Removes a particular key-value pair.
+
+5. clear(): Removes all entries.
+
+6. size: Returns the number of entries.
