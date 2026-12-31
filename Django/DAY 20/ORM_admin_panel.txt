@@ -1,0 +1,180 @@
+DJANGO ADMIN PANEL
+
+1. REGISTER THE MODEL IN ADMIN PANEL
+
+STEP 1: Open the admin.py file inside your app.
+
+Example:
+myapp/admin.py
+
+STEP 2: Add the following code:
+
+    from django.contrib import admin
+    from .models import Student
+
+    admin.site.register(Student)
+
+EXPLANATION:
+- admin is used to access Django Admin functionality.
+- Student is the model we want to register.
+- admin.site.register() displays the Student model in Admin Panel.
+
+2. CREATE AN ADMIN USER (SUPERUSER)
+
+STEP 1: Open the VS Code terminal.
+
+STEP 2: Make sure you are in the folder containing manage.py.
+
+STEP 3: Execute this command:
+
+    python manage.py createsuperuser
+
+STEP 4: Enter the required details:
+
+    Username: admin
+    Email address: admin@gmail.com
+    Password: ********
+    Password (again): ********
+
+NOTE: The password will not be visible while typing. This is normal.
+
+After successful creation, Django displays:
+
+    Superuser created successfully.
+
+
+3. START THE DEVELOPMENT SERVER
+
+STEP 1: Execute the following command in the terminal:
+
+    python manage.py runserver
+
+STEP 2: Django starts the development server.
+
+You will see an output similar to:
+
+    Starting development server at
+    http://127.0.0.1:8000/
+
+NOTE: Keep the terminal running. Do not close it while using the website.
+
+
+4. OPEN THE ADMIN URL IN THE BROWSER
+
+STEP 1: Open Google Chrome or any browser.
+
+STEP 2: Enter the following URL:
+
+    http://127.0.0.1:8000/admin/
+
+STEP 3: The Django Administration login page will appear.
+
+STEP 4: Enter the superuser credentials created earlier.
+
+    Username: admin
+    Password: Your password
+
+STEP 5: Click Log in.
+
+RESULT: You will enter the Django Admin Dashboard.
+
+Your registered Student model will appear under your app name.
+
+
+5. PERFORM CRUD OPERATIONS IN ADMIN PANEL
+
+CRUD stands for:
+
+C - CREATE
+R - READ
+U - UPDATE
+D - DELETE
+
+A. CREATE OPERATION
+
+Create means adding a new record to the database.
+
+STEPS:
+1. Open the Django Admin Dashboard.
+2. Click on the Student model.
+3. Click the "ADD STUDENT" button.
+4. Enter the student details.
+
+Example:
+
+    Name: Rahul
+    Age: 22
+    Email: rahul@gmail.com
+    City: Bangalore
+
+5. Click "SAVE".
+
+RESULT: A new student record is created and stored in the database.
+
+
+B. READ OPERATION
+
+Read means retrieving and viewing existing records from the database.
+
+STEPS:
+1. Open the Student model in Admin Panel.
+2. You will see the list of student records.
+3. Click any student record to view its details.
+
+RESULT: You can view the saved student information.
+
+
+C. UPDATE OPERATION
+
+Update means modifying the details of an existing record.
+
+STEPS:
+1. Open the Student model.
+2. Click the student record you want to modify.
+3. Change the required information.
+
+Example:
+
+    Old City: Bangalore
+    New City: Mysore
+
+4. Click "SAVE".
+
+RESULT: The existing student record is updated in the database.
+
+
+D. DELETE OPERATION
+
+Delete means removing an existing record from the database.
+
+STEPS:
+1. Open the Student model.
+2. Select the student record you want to delete.
+3. Click "DELETE".
+4. Django displays a confirmation page.
+5. Confirm by clicking "YES, I'M SURE".
+
+RESULT: The selected student record is deleted from the database.
+
+
+6. IMPORTANT DJANGO COMMANDS
+
+Create an admin user:
+
+    python manage.py createsuperuser
+
+Start development server:
+
+    python manage.py runserver
+
+Create migration files:
+
+    python manage.py makemigrations
+
+Apply migrations:
+
+    python manage.py migrate
+
+Open admin panel:
+
+    http://127.0.0.1:8000/admin/
