@@ -1,0 +1,239 @@
+7. SPECIAL OPERATORS
+
+Special operators are used to perform specific filtering and searching operations in SQL.
+
+Important special operators:
+
+1. BETWEEN
+2. IN
+3. LIKE
+4. IS NULL
+5. IS NOT NULL
+6. EXISTS
+7. ANY
+8. ALL
+
+A. BETWEEN Operator
+
+BETWEEN checks whether a value falls within a specified range.
+
+Syntax:
+
+SELECT * FROM STUDENT
+WHERE MARKS BETWEEN 60 AND 90;
+
+Output:
+
+Ravi  | 90
+Priya | 75
+Rahul | 60
+Anu   | 85
+
+IMPORTANT: BETWEEN includes both boundary values.
+
+B. IN Operator
+
+IN checks whether a value matches any value in a specified list.
+
+Example:
+
+SELECT * FROM STUDENT
+WHERE MARKS IN (60, 90);
+
+Output:
+
+Ravi  | 90
+Rahul | 60
+
+C. LIKE Operator
+
+LIKE is used to search for a specified pattern in a column.
+
+Wildcards:
+
+% = Represents zero or more characters.
+
+_ = Represents exactly one character.
+
+Example 1:
+
+SELECT * FROM STUDENT
+WHERE NAME LIKE 'R%';
+
+Output:
+
+Ravi
+Rahul
+
+Example 2:
+
+SELECT * FROM STUDENT
+WHERE NAME LIKE '%a';
+
+Output:
+
+Priya
+Anu
+
+Example 3:
+
+SELECT * FROM STUDENT
+WHERE NAME LIKE '_a%';
+
+Finds names where the second character is 'a'.
+
+D. IS NULL
+
+IS NULL checks whether a column contains a NULL value.
+
+Example:
+
+SELECT * FROM STUDENT
+WHERE PHONE IS NULL;
+
+E. IS NOT NULL
+
+IS NOT NULL checks whether a column does not contain a NULL value.
+
+Example:
+
+SELECT * FROM STUDENT
+WHERE PHONE IS NOT NULL;
+
+IMPORTANT: We cannot use = NULL to check NULL values.
+
+F. EXISTS Operator
+
+EXISTS checks whether a subquery returns at least one row.
+
+Example:
+
+SELECT *
+FROM DEPARTMENT D
+WHERE EXISTS (
+    SELECT 1
+    FROM EMPLOYEE E
+    WHERE E.DEPT_ID = D.DEPT_ID
+);
+
+This displays departments that have at least one employee.
+
+--------------------------------------------
+
+8. SUBQUERY OPERATORS
+
+Subquery operators are used with subqueries to compare values or check results returned by another SQL query.
+
+A subquery is a query written inside another SQL query.
+
+Important operators:
+
+1. IN
+2. ANY
+3. ALL
+4. EXISTS
+5. NOT EXISTS
+
+A. IN with Subquery
+
+IN checks whether a value matches any value returned by a subquery.
+
+Example:
+
+SELECT *
+FROM EMPLOYEE
+WHERE DEPT_ID IN (
+    SELECT DEPT_ID
+    FROM DEPARTMENT
+    WHERE LOCATION = 'BANGALORE'
+);
+
+Explanation:
+
+1. Inner query finds departments located in Bangalore.
+2. Outer query finds employees belonging to those departments.
+
+B. ANY Operator
+
+ANY compares a value with at least one value returned by a subquery.
+
+Example:
+
+SELECT *
+FROM EMPLOYEE
+WHERE SALARY > ANY (
+    SELECT SALARY
+    FROM EMPLOYEE
+    WHERE DEPT_ID = 10
+);
+
+Meaning: Returns employees whose salary is greater than at least one salary in department 10.
+
+C. ALL Operator
+
+ALL compares a value with every value returned by a subquery.
+
+Example:
+
+SELECT *
+FROM EMPLOYEE
+WHERE SALARY > ALL (
+    SELECT SALARY
+    FROM EMPLOYEE
+    WHERE DEPT_ID = 10
+);
+
+Meaning: Returns employees whose salary is greater than every salary in department 10.
+
+D. EXISTS Operator
+
+EXISTS checks whether the subquery returns one or more rows.
+
+Example:
+
+SELECT *
+FROM DEPARTMENT D
+WHERE EXISTS (
+    SELECT 1
+    FROM EMPLOYEE E
+    WHERE E.DEPT_ID = D.DEPT_ID
+);
+
+E. NOT EXISTS Operator
+
+NOT EXISTS checks whether the subquery returns no rows.
+
+Example:
+
+SELECT *
+FROM DEPARTMENT D
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM EMPLOYEE E
+    WHERE E.DEPT_ID = D.DEPT_ID
+);
+
+Meaning: Displays departments that do not have employees.
+
+
+9. DIFFERENCE BETWEEN ANY AND ALL
+
+| ANY                                                 | ALL                                                      |
+|-----------------------------------------------------|----------------------------------------------------------|
+| At least one condition must be satisfied            | Every comparison must be satisfied                       |
+| Uses OR-like comparison logic                       | Uses AND-like comparison logic                           |
+| > ANY means greater than at least one value         | > ALL means greater than every value                     |
+
+Example:
+
+Suppose salaries are:
+
+10000, 20000, 30000
+
+SALARY > ANY:
+
+Returns salaries greater than at least one value.
+
+SALARY > ALL:
+
+Returns salaries greater than all three values.
