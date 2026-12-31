@@ -1,0 +1,300 @@
+DAY 55 – ADVANCED PYTHON CONCEPTS
+
+1. DECORATORS
+
+A decorator is a function that modifies or extends the behaviour of another function without changing its original source code.
+
+EXAMPLE:
+
+def decorator(func):
+    def wrapper():
+        print("Before execution")
+        func()
+        print("After execution")
+    return wrapper
+
+
+@decorator
+def greet():
+    print("Hello Python")
+
+
+greet()
+
+OUTPUT:
+
+Before execution
+Hello Python
+After execution
+
+2. CLOSURES
+
+A closure is a function that remembers variables from its enclosing function even after the enclosing function has finished executing.
+
+EXAMPLE:
+
+def outer():
+    message = "Welcome"
+
+    def inner():
+        print(message)
+
+    return inner
+
+
+result = outer()
+result()
+
+OUTPUT:
+
+Welcome
+
+3. GENERATORS
+
+A generator is a special function that produces values one at a time using the yield keyword.
+
+It helps save memory because values are generated only when required.
+
+EXAMPLE:
+
+def numbers():
+    yield 10
+    yield 20
+    yield 30
+
+
+for num in numbers():
+    print(num)
+
+OUTPUT:
+
+10
+20
+30
+
+4. ITERATORS
+
+An iterator is an object that allows us to access elements one at a time using the next() function.
+
+It implements the __iter__() and __next__() methods.
+
+EXAMPLE:
+
+numbers = [10, 20, 30]
+
+result = iter(numbers)
+
+print(next(result))
+print(next(result))
+print(next(result))
+
+OUTPUT:
+
+10
+20
+30
+
+5. CONTEXT MANAGERS
+
+A context manager manages resources by handling their setup and cleanup automatically.
+
+The with statement is commonly used with context managers.
+
+EXAMPLE:
+
+with open("sample.txt", "w") as file:
+    file.write("Hello Python")
+
+print("File saved successfully")
+
+OUTPUT:
+
+File saved successfully
+
+The file is automatically closed after the with block finishes.
+
+
+6. MULTIPLE INHERITANCE
+
+Multiple inheritance is a type of inheritance in which one child class inherits properties and methods from more than one parent class.
+
+EXAMPLE:
+
+class Father:
+    def gardening(self):
+        print("Gardening")
+
+
+class Mother:
+    def cooking(self):
+        print("Cooking")
+
+
+class Child(Father, Mother):
+    pass
+
+
+obj = Child()
+
+obj.gardening()
+obj.cooking()
+
+OUTPUT:
+
+Gardening
+Cooking
+
+7. METHOD RESOLUTION ORDER (MRO)
+
+MRO determines the order in which Python searches for methods and attributes in an inheritance hierarchy.
+
+Python uses the C3 linearization algorithm.
+
+EXAMPLE:
+
+class A:
+    def show(self):
+        print("Class A")
+
+
+class B(A):
+    def show(self):
+        print("Class B")
+
+
+class C(A):
+    def show(self):
+        print("Class C")
+
+
+class D(B, C):
+    pass
+
+
+obj = D()
+
+obj.show()
+
+print(D.mro())
+
+OUTPUT:
+
+Class B
+
+[<class '__main__.D'>,
+ <class '__main__.B'>,
+ <class '__main__.C'>,
+ <class '__main__.A'>,
+ <class 'object'>]
+
+8. METACLASSES
+
+A metaclass is a class that creates and controls other classes.
+
+The default metaclass in Python is type.
+
+EXAMPLE:
+
+class Student:
+    pass
+
+
+print(type(Student))
+
+OUTPUT:
+
+<class 'type'>
+
+9. ENUM
+
+Enum is used to create a collection of named constant values.
+
+It makes programs more readable and organised.
+
+EXAMPLE:
+
+from enum import Enum
+
+
+class Status(Enum):
+    PENDING = 1
+    APPROVED = 2
+    REJECTED = 3
+
+
+print(Status.PENDING.name)
+print(Status.APPROVED.value)
+
+OUTPUT:
+
+PENDING
+2
+
+10. DATACLASSES
+
+A dataclass is a special Python class that automatically generates common methods such as __init__() and __repr__().
+
+It is useful for storing structured data.
+
+EXAMPLE:
+
+from dataclasses import dataclass
+
+
+@dataclass
+class Student:
+    name: str
+    age: int
+
+
+s1 = Student("Bhavana", 22)
+
+print(s1)
+
+OUTPUT:
+
+Student(name='Bhavana', age=22)
+
+11. TYPE HINTS
+
+Type hints specify the expected data types of variables, function parameters and return values.
+
+They improve code readability and help static type-checking tools.
+
+EXAMPLE:
+
+def add(a: int, b: int) -> int:
+    return a + b
+
+
+print(add(10, 20))
+
+OUTPUT:
+
+30
+
+12. ASYNCHRONOUS PROGRAMMING
+
+Asynchronous programming allows a program to perform other tasks while waiting for an operation to complete.
+
+Python uses async and await keywords for asynchronous programming.
+
+EXAMPLE:
+
+import asyncio
+
+
+async def greet():
+    print("Hello")
+
+    await asyncio.sleep(1)
+
+    print("Welcome")
+
+
+asyncio.run(greet())
+
+OUTPUT:
+
+Hello
+Welcome
